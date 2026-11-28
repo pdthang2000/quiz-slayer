@@ -159,6 +159,23 @@ Status: `open` / `answered` (move the answer into the context file, then mark an
 | T-b | A track = one tag, or a combination of tags? | answered: one tag per track; must-have / must-not-have filters later → DP-11, B-16 |
 | T-c | Tags on a group or on each question? | answered: on the group → QB-08 |
 
+## Offline app (plan-offline.md, ADR-015..017)
+Asked 2026-11-28. Each has a recommendation; none is decided.
+
+| ID | Question | Status |
+|---|---|---|
+| O-01 | Import backup on a phone that already has data. Example: the phone has 820 cards, the file has 812. (a) Refuse unless the app is empty; (b) **replace everything after a confirm that shows both counts ("Replace 820 cards, 3 tracks… with the backup's 812 cards, 3 tracks…?")** (recommended: also covers "restore after a mistake"); (c) merge by id (newer version wins), which needs new rules for every table. First launch on an empty app: show "Import backup" and "Start empty"? (recommended: yes) | open |
+| O-02 | Export backup: where does the file go and what is it called? Recommended: Settings → Backup → Export opens the share sheet (Files, AirDrop, Drive, mail); name `quizslayer-backup-2026-11-28.json`; plain JSON, not encrypted (anyone with the file can read cards and notes); no automatic backup and no reminder in v1 (a reminder could go to the backlog). | open |
+| O-03 | "Today" comes from the phone's clock now, not the server's (DP-05, ADR-013). Example: setting the phone to yesterday lets a missed day be done and keeps the streak (DP-06). (a) **Accept: one user, his own phone** (recommended); (b) refuse a clock that goes back in time compared with the last answer, with a message; (c) something else. | open |
+| O-04 | Questions with an image or audio URL (DP-07, DP-25) need the network. Example: a single audio quiz served in airplane mode. (a) **Show the quiz; where the media does not load, show "Audio not available offline" and still allow answering** (recommended for v1; the seed has no media); (b) leave audio kinds out of offline pools; (c) carry media files inside the backup (bigger file, later). | open |
+| O-05 | After the move, how do new questions reach the phone? Today quiz sets come from the server's seed and import (`import-quiz-set`). (a) **None in v1: the phone has the quiz sets of the migration; new ones wait for Phase 7 Content Ingestion** (recommended); (b) an "Import quiz set" JSON file on the phone now (Phase 7 pulled forward; DP-51 `QuestionsDeleted` then applies on the phone); (c) re-export from Postgres and replace (loses what the phone changed since). | open |
+| O-06 | After the migration, which copy is Jackkie's? Example: a card added on the phone in December is not in Postgres, and a card added through `apps/mobile` is not on the phone. Recommended: the phone is Jackkie's only copy; Postgres stays for development and friends' testing, and `/quizlet-import` writes to Postgres only (its cards reach the phone only through O-05 (c) or a later tool). | open |
+| O-07 | (technical, decided in ADR-016, for review) The backup carries only undelivered outbox events, so a `QuizAnswered` not yet applied is applied after import. | provisional, in ADR-016 |
+| O-08 | Backup texts. Proposed: "Export backup" · "Import backup" · "Start empty" · "Replace everything on this phone with this backup?" · "Backup imported: 812 cards, 64 tags, 3 tracks." · "This file is not a QuizSlayer backup." · "This backup was made by a newer version. Update the app first." · "Import failed. Nothing was changed." | open |
+| O-09 | Where do Export and Import live? Recommended: a "Backup" section in Settings (UI-17's Settings item), with the counts of what is on the phone. | open |
+| O-10 | Conflict messages that mention another device ("Rex was changed on another device", `PracticeChanged` "Changed on another device. Refresh.") can still show in the offline app when two screens are out of date. Keep the texts, or use device-free wording in the offline app (e.g. "This card changed. Showing the latest.")? Recommended: device-free wording in `apps/offline` only. | open |
+| O-11 | Screens: copy `apps/mobile` into `apps/offline` (only the data layer differs), or a shared `packages/ui` now (needs `apps/mobile` changed, against decision 1)? Recommended: copy now, extract `packages/ui` later when both apps are stable (plan-offline.md, O4). | open |
+
 ## Infrastructure
 | ID | Question | Status |
 |---|---|---|

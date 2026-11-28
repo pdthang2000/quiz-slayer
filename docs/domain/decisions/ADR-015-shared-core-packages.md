@@ -1,0 +1,83 @@
+# ADR-015: Domain and use cases move to shared packages; a second app runs them on the phone
+
+- Date: 2026-11-28
+- Status: proposed (written by Claude Code from Jackkie's brief of 2026-11-26; Jackkie confirms)
+- Amends: ADR-006 (the app is UI only, online-only), ADR-007 (domain lives in `apps/api`, `packages/` never holds domain code)
+
+## Context
+Jackkie decided (2026-11-26, brief in `docs/briefs/2026-11-26-offline-app.md`) to build a second Expo app, `apps/offline`: one user, no server, all data in a SQLite file on the phone. The Nest API and `apps/mobile` keep working unchanged. Both runtimes must run the **same** business rules, so the domain is moved, not copied.
+
+What the code looks like today (checked 2026-11-28):
+- `apps/api/src/*/domain/` (~2,500 lines) imports nothing from Nest, Prisma or Node. It is already portable.
+- `apps/api/src/*/application/` (~2,250 lines) is not: 23 use cases use `@Injectable` / `@Inject` from `@nestjs/common`, and 5 files call `randomUUID` from `node:crypto` (`create-card`, `card-tags`, `track-commands`, `start-daily-session`, `import-quiz-set`). Some use cases are injected by class (e.g. `StartDailySession` takes `ListPoolQuizIds`, `GetQuizzesForPractice`, `SessionReader` without a token), which only works because of the Nest decorators.
+- DI tokens live in `apps/api/src/<context>/<context>.tokens.ts` and are imported by use cases.
+
+## Decision
+
+### Layout
+```
+packages/
+  domain/          @quizslayer/domain        pure TypeScript, depends on nothing
+    src/card-library/  src/daily-practice/  src/question-bank/
+  application/     @quizslayer/application   use cases, ports, query interfaces, read types, application errors
+    src/card-library/  src/daily-practice/  src/question-bank/  src/shared/   depends on domain only
+  sqlite/          @quizslayer/sqlite        SQLite repositories, queries, transaction runner, outbox, backup (ADR-016, ADR-017)
+                                             depends on domain + application ports/queries; talks to SQLite through a small SqlDriver interface
+  contract-tests/  @quizslayer/contract-tests  dev only: shared repository and query suites (plan-offline.md, O2)
+apps/
+  api/       Nest: api/ (controllers, DTOs, filters), Prisma infrastructure, module wiring, Node adapters
+  mobile/    unchanged
+  offline/   Expo: screens, the expo-sqlite driver, the composition root
+```
+- The per-context folder layout of CLAUDE.md stays the same inside the packages (`domain/` and `application/` per context), so moved files keep their relative imports.
+- Package boundaries enforce what ESLint enforced before: `@quizslayer/domain` has no dependencies at all, `@quizslayer/application` depends only on `@quizslayer/domain`. ESLint `no-restricted-imports` stays as a second guard (below).
+
+### Use cases are plain classes; each runtime wires them
+- No decorators in `packages/`. A use case is a class whose constructor takes its ports, e.g. `new StartDailySession(transactions, tracks, sessions, progress, outbox, clock, ids, pool, quizzes, reader)`.
+- **Nest** builds them with factory providers in `<context>.module.ts`. A small helper keeps that short:
+  ```ts
+  useCase(StartDailySession, [TRANSACTION_RUNNER, TRACK_REPOSITORY, DAILY_SESSION_REPOSITORY,
+    QUIZ_PROGRESS_REPOSITORY, OUTBOX, CLOCK, ID_GENERATOR, ListPoolQuizIds, GetQuizzesForPractice, SessionReader])
+  // → { provide: StartDailySession, useFactory: (...deps) => new StartDailySession(...deps), inject: [...] }
+  ```
+  Tokens (`*.tokens.ts`) move from the contexts into `apps/api`: only Nest needs them.
+- **apps/offline** builds them by hand in one composition root (`src/core/compose.ts`), with no DI library.
+
+### Ports the application layer needs
+| Port | Today | Node / Nest (apps/api) | Phone (apps/offline) | Tests |
+|---|---|---|---|---|
+| `Clock` | exists | `systemClock` | `systemClock` (phone clock, see O-03) | fixed clock |
+| `IdGenerator` (new) | `node:crypto` in 5 files | `randomUUID` from `node:crypto` | `Crypto.randomUUID()` from `expo-crypto` | sequential ids |
+| `TransactionRunner` | exists | `PrismaTransactionRunner` (ADR-008) | `SqliteTransactionRunner` (ADR-017) | in-memory / better-sqlite3 |
+| `Outbox` + `OutboxHandlers` | exist | `OutboxRelay` (ADR-014) | `SqliteOutbox` drained after each command (ADR-017) | same as runtime |
+| `EventPublisher` | exists (logging) | `LoggingEventPublisher` | console logger | no-op |
+| Repository interfaces (domain) | exist | `Prisma*Repository` | `Sqlite*Repository` | contract suites |
+| Query interfaces (`application/*-queries.ts`) | exist | `Prisma*Queries` | `Sqlite*Queries` | contract suites |
+- The phone's timezone is an input of the use cases today (`X-Time-Zone` → `timeZone`), not a port. The offline app passes `Intl.DateTimeFormat().resolvedOptions().timeZone`. No new port.
+- The current user is an input too (`userId`). The offline app has one local user id (ADR-016).
+
+### ESLint guards (new paths)
+- `packages/domain/**`: refuses `@nestjs/*`, `@prisma/*`, `class-validator`, `class-transformer`, `expo*`, `react*`, `node:*`, and `@quizslayer/*` other than itself.
+- `packages/application/**`: refuses the same list except `@quizslayer/domain`.
+- `packages/sqlite/**`: refuses `@nestjs/*`, `@prisma/*`, `expo*`, `react*`, `node:*` (the driver is passed in), and application use cases (only `application/*-queries` and `shared/` ports, the same rule as `infrastructure/` today).
+- `apps/api` keeps its Prisma and cross-context rules; its `domain/` rule is removed once its `domain/` folders are empty.
+- The `reconstitute()` rule (only mappers may call it) also covers `packages/sqlite/**` mappers.
+- `apps/offline/**` refuses `apps/api` and `apps/mobile` imports, and `@quizslayer/sqlite` internals other than its public entry.
+
+### What changes in ADR-006 and ADR-007 (and CLAUDE.md, once this is accepted)
+- ADR-006: "The app is UI only" stays true for `apps/mobile`. `apps/offline` is UI **plus** a composition root that runs the shared use cases on the phone. Its screens still contain no business rules: every rule is in `packages/domain` or `packages/application`. "Online-only in v1" stays true for `apps/mobile`.
+- ADR-007: "`packages/` never holds domain code" becomes "domain code lives **only** in `packages/domain`, use cases only in `packages/application`". `apps/api` keeps the HTTP layer, Prisma and Nest wiring.
+- CLAUDE.md sections to update after acceptance: Repo layout, Folder layout per bounded context, Keep the framework out of the domain (paths), Stack (add `apps/offline`), and a new `apps/offline/CLAUDE.md`.
+
+## Options considered
+- **Copy the domain into `apps/offline`**: fastest start; two copies of every rule drift apart, and every rule fix is two commits. Ruled out by Jackkie (decision 2).
+- **One package `packages/core` (domain + application)**: one package to set up; the domain → application direction would rest on ESLint only. Two packages make the direction a dependency fact for the price of one more `package.json`.
+- **Keep Nest decorators in the shared classes** (ship `@nestjs/common` and `reflect-metadata` to the phone): works in Metro, but puts the framework back into the core the CLAUDE.md rules keep it out of.
+- **A DI container on the phone** (tsyringe, inversify): needs decorators or metadata too; ~25 use cases are easy to wire by hand.
+
+## Consequences
+- Every use case gets an explicit factory provider in Nest. More lines in `*.module.ts`, no magic.
+- `rules:coverage` must scan `packages/*` tests as well as `apps/api` tests.
+- Packages are built with TypeScript project references (`tsc -b`) to `dist/` for Node; Metro (pnpm workspaces, SDK 58) and Jest read the same output or the source through `exports`. Exact setup is decided in slice O1.1.
+- The domain must run on Hermes (the phone's JS engine) as well as Node. Risk: `String.prototype.normalize`, Unicode property regexes (`\p{Nd}`, TAG-01), `Intl.DateTimeFormat` with `timeZone` (`LocalDate`) and `Intl.Collator`. Slice O0 checks them in Expo Go before anything moves.
+- The move is done in small commits with no behaviour change (plan-offline.md, Phase O1): the API's unit, integration and e2e tests must stay green after each one.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 — Offline app planned (docs only)
+- Jackkie's brief (2026-11-26) stored in `docs/briefs/2026-11-26-offline-app.md`: a second Expo app, `apps/offline`, for one user, no server, data in SQLite on the phone; the domain moves to `packages/`; everything in Postgres moves to the phone once through a backup file.
+- Proposed (not accepted): ADR-015 (domain and use cases in `packages/domain` and `packages/application`, Nest wires them with factory providers; amends ADR-006 and ADR-007), ADR-016 (SQLite tables mirror Prisma; backup = one deterministic, versioned JSON file; import is the one place that writes rows outside aggregates), ADR-017 (one queue for every core call on the phone; transactions without AsyncLocalStorage; outbox drained after each command, at start and on foreground; amends ADR-008 and ADR-014).
+- New plan `docs/plan-offline.md`, phases O0 (Hermes check) → O1 (move) → O2 (SQLite + contract tests) → O3 (backup) → O4 (screens) → O5 (real data).
+- Checked: `expo-sqlite`, `expo-file-system`, `expo-document-picker`, `expo-sharing`, `expo-crypto` are all "Included in Expo Go" (SDK 58 docs).
+- Open questions O-01..O-11 (import replace, export, phone clock, offline media, new content, which copy is Jackkie's, texts, screen reuse).
+
 ## 2026-11-07 — Quizlet import tool
 - Dev tool, no business rules: `/quizlet-import` (`.claude/skills/quizlet-import/`) imports a Quizlet set as cards with one tag through `POST /cards`.
 - Card text goes from Quizlet's Export through the clipboard to a file, never retyped by the agent. Cards that are empty, over the CARD-02 limits or refused by the API go to `quizlet-invalid-cards.json` (gitignored) for Jackkie to edit; the rest import without stopping.
