@@ -26,6 +26,26 @@ Jackkie's daily routine (2026-11-28), all offline: create / edit / delete cards 
 
 Rules for every slice (CLAUDE.md): one slice = one commit on a branch, PR to main. Before the commit: tests, lint, `tsc`, `rules:coverage` pass, plus `test:int` and `test:e2e` while the API is touched (O1, O3.3); `/ddd-review` on the staged diff. Phase O1 changes no behaviour: no test is edited except its imports.
 
+
+## Progress (update with every slice)
+Where the work stands; the next unticked box is where to resume. 🔍 = Jackkie's checkpoint: work stops there until he ticks it.
+
+- [ ] **O0 Hermes + unzip check** — branch `offline/o0-self-check`
+  - [ ] O0.1 Scaffold `apps/offline` + Self-check screen; checks pass in Node (jest)
+  - [ ] 🔍 Checkpoint O0: every check ✓ on the iPhone in Expo Go (Jackkie)
+- [ ] **O1 Move logic → packages/**
+  - [ ] O1.1 Workspace · [ ] O1.2 IdGenerator · [ ] O1.3 Nest-free use cases · [ ] O1.4 Card Library domain · [ ] O1.5 QB + DP domain · [ ] O1.6 Shared ports + Card Library application · [ ] O1.7 QB + DP application · [ ] O1.8 Clean-up
+  - [ ] 🔍 Checkpoint O1
+- [ ] **O2 SQLite wrapper**
+  - [ ] O2.1 Driver, schema, runner, queue · [ ] O2.2 Card Library repositories · [ ] O2.3 Card Library queries · [ ] O2.4 QB + DP · [ ] O2.5 Outbox · [ ] O2.6 Headless core
+  - [ ] 🔍 Checkpoint O2
+- [ ] **O3 Backup** — [ ] O3.1 Format · [ ] O3.2 SQLite export/import · [ ] O3.3 Postgres exporter · [ ] 🔍 Checkpoint O3
+- [ ] **O4 Screens** — [ ] O4.1 Composition root · [ ] O4.2 Card Library · [ ] O4.3 Daily Practice · [ ] O4.4 Backup · [ ] 🔍 Checkpoint O4
+- [ ] **O5 Imports** (needs QI-01..08, IC-01..03 answered) — [ ] O5.1 ImportCards · [ ] O5.2 Import cards screen · [ ] O5.3 `/quizlet-import --out` · [ ] O5.4 Unzip + media · [ ] O5.5 Import quiz set screen · [ ] O5.6 Sample TOEIC set · [ ] 🔍 Checkpoint O5
+- [ ] **O6 Real data** — [ ] export → import on the iPhone · [ ] 🔍 Checkpoint O6 (a week of use)
+
+Gate before O1: ADR-015..ADR-018 accepted (Jackkie). O0 needs no rule and no ADR: it only tests the phone.
+
 ---
 
 ## Phase O0 — Hermes check (S)
