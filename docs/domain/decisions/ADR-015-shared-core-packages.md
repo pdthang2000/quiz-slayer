@@ -21,14 +21,14 @@ packages/
     src/card-library/  src/daily-practice/  src/question-bank/
   application/     @quizslayer/application   use cases, ports, query interfaces, read types, application errors
     src/card-library/  src/daily-practice/  src/question-bank/  src/shared/   depends on domain only
-  sqlite/          @quizslayer/sqlite        SQLite repositories, queries, transaction runner, outbox, backup (ADR-016, ADR-017)
-                                             depends on domain + application ports/queries; talks to SQLite through a small SqlDriver interface
-  contract-tests/  @quizslayer/contract-tests  dev only: shared repository and query suites (plan-offline.md, O2)
 apps/
   api/       Nest: api/ (controllers, DTOs, filters), Prisma infrastructure, module wiring, Node adapters
   mobile/    unchanged
-  offline/   Expo: screens, the expo-sqlite driver, the composition root
+  offline/   Expo: screens, the composition root, and the SQLite wrapper (ADR-016, ADR-017):
+    src/infrastructure/sqlite/   repositories, queries, transaction runner, outbox, backup, SqlDriver
 ```
+- **Only the logic is shared.** The SQLite wrapper belongs to the offline app alone and is not a package (Jackkie, 2026-11-28). The API never sees it; the Prisma adapters stay in `apps/api`.
+- **Data fork.** After the one-time import (ADR-016), the offline app's data has nothing to do with Postgres: no sync, no second copy, Postgres is not Jackkie's data any more (O-06). The code still shares one domain, so a rule change reaches both apps and both test suites.
 - The per-context folder layout of CLAUDE.md stays the same inside the packages (`domain/` and `application/` per context), so moved files keep their relative imports.
 - Package boundaries enforce what ESLint enforced before: `@quizslayer/domain` has no dependencies at all, `@quizslayer/application` depends only on `@quizslayer/domain`. ESLint `no-restricted-imports` stays as a second guard (below).
 
@@ -51,18 +51,18 @@ apps/
 | `TransactionRunner` | exists | `PrismaTransactionRunner` (ADR-008) | `SqliteTransactionRunner` (ADR-017) | in-memory / better-sqlite3 |
 | `Outbox` + `OutboxHandlers` | exist | `OutboxRelay` (ADR-014) | `SqliteOutbox` drained after each command (ADR-017) | same as runtime |
 | `EventPublisher` | exists (logging) | `LoggingEventPublisher` | console logger | no-op |
-| Repository interfaces (domain) | exist | `Prisma*Repository` | `Sqlite*Repository` | contract suites |
-| Query interfaces (`application/*-queries.ts`) | exist | `Prisma*Queries` | `Sqlite*Queries` | contract suites |
+| Repository interfaces (domain) | exist | `Prisma*Repository` (existing int tests) | `Sqlite*Repository` | SQLite suites in `apps/offline` |
+| Query interfaces (`application/*-queries.ts`) | exist | `Prisma*Queries` (existing int tests) | `Sqlite*Queries` | SQLite suites in `apps/offline` |
 - The phone's timezone is an input of the use cases today (`X-Time-Zone` → `timeZone`), not a port. The offline app passes `Intl.DateTimeFormat().resolvedOptions().timeZone`. No new port.
 - The current user is an input too (`userId`). The offline app has one local user id (ADR-016).
 
 ### ESLint guards (new paths)
 - `packages/domain/**`: refuses `@nestjs/*`, `@prisma/*`, `class-validator`, `class-transformer`, `expo*`, `react*`, `node:*`, and `@quizslayer/*` other than itself.
 - `packages/application/**`: refuses the same list except `@quizslayer/domain`.
-- `packages/sqlite/**`: refuses `@nestjs/*`, `@prisma/*`, `expo*`, `react*`, `node:*` (the driver is passed in), and application use cases (only `application/*-queries` and `shared/` ports, the same rule as `infrastructure/` today).
+- `apps/offline/src/infrastructure/sqlite/**`: refuses `react*` and screen code, and application use cases (only `application/*-queries` and `shared/` ports, the same rule as `infrastructure/` in the API). `expo-sqlite` is imported only by the driver file.
 - `apps/api` keeps its Prisma and cross-context rules; its `domain/` rule is removed once its `domain/` folders are empty.
-- The `reconstitute()` rule (only mappers may call it) also covers `packages/sqlite/**` mappers.
-- `apps/offline/**` refuses `apps/api` and `apps/mobile` imports, and `@quizslayer/sqlite` internals other than its public entry.
+- The `reconstitute()` rule (only mappers may call it) also covers the offline app's SQLite mappers.
+- `apps/offline/**` refuses `apps/api` and `apps/mobile` imports; screens refuse `src/infrastructure/**` (they call the core through the queue only).
 
 ### What changes in ADR-006 and ADR-007 (and CLAUDE.md, once this is accepted)
 - ADR-006: "The app is UI only" stays true for `apps/mobile`. `apps/offline` is UI **plus** a composition root that runs the shared use cases on the phone. Its screens still contain no business rules: every rule is in `packages/domain` or `packages/application`. "Online-only in v1" stays true for `apps/mobile`.
@@ -70,6 +70,7 @@ apps/
 - CLAUDE.md sections to update after acceptance: Repo layout, Folder layout per bounded context, Keep the framework out of the domain (paths), Stack (add `apps/offline`), and a new `apps/offline/CLAUDE.md`.
 
 ## Options considered
+- **A shared `packages/sqlite` with contract suites run against Prisma too**: proves both adapters equal, but ties the offline app's storage to the server's tests. Not wanted: the offline app is a data fork; only the logic is shared (Jackkie, 2026-11-28).
 - **Copy the domain into `apps/offline`**: fastest start; two copies of every rule drift apart, and every rule fix is two commits. Ruled out by Jackkie (decision 2).
 - **One package `packages/core` (domain + application)**: one package to set up; the domain → application direction would rest on ESLint only. Two packages make the direction a dependency fact for the price of one more `package.json`.
 - **Keep Nest decorators in the shared classes** (ship `@nestjs/common` and `reflect-metadata` to the phone): works in Metro, but puts the framework back into the core the CLAUDE.md rules keep it out of.

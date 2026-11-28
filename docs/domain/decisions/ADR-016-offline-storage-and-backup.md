@@ -1,10 +1,10 @@
 # ADR-016: Offline storage in SQLite, and one backup format (versioned JSON)
 
 - Date: 2026-11-28
-- Status: proposed (written by Claude Code from Jackkie's brief of 2026-11-26; Jackkie confirms). Behaviour choices are open questions O-01..O-10, not decided here.
+- Status: proposed (written by Claude Code from Jackkie's brief of 2026-11-26; Jackkie confirms). Behaviour choices are O-01..O-10 in open-questions.md (provisional answers, 2026-11-28).
 
 ## Context
-`apps/offline` keeps all data in one SQLite file on the phone (ADR-015). Jackkie's current data lives in Postgres and must reach the phone once, completely (brief decision 5): cards, tags, card–tag links, trashed cards, quiz sets, quizzes, questions, quiz tags, tracks, daily sessions, quiz progress, question notes. Streaks are not stored (ADR-013): they come back with the daily sessions. The same file format is used for the phone's own Export / Import backup (decision 4). With no server, a backup file is the only second copy of the data.
+`apps/offline` keeps all data in one SQLite file on the phone (ADR-015). Jackkie's current data lives in Postgres and must reach the phone once, completely (brief decision 5): cards, tags, card–tag links, trashed cards, quiz sets, quizzes, questions, quiz tags, tracks, daily sessions, quiz progress, question notes. Streaks are not stored (ADR-013): they come back with the daily sessions. This is a one-time move: afterwards the phone's data is a fork with no link to Postgres (O-06). The same file format is used for the phone's own Export / Import backup (decision 4). With no server, a backup file is the only second copy of the data.
 
 Expo Go (SDK 58) includes every native module this needs (checked on docs.expo.dev, 2026-11-28, each page shows "Included in Expo Go"): `expo-sqlite`, `expo-file-system`, `expo-document-picker`, `expo-sharing`, `expo-crypto`.
 
@@ -12,7 +12,7 @@ Expo Go (SDK 58) includes every native module this needs (checked on docs.expo.d
 
 ### Storage on the phone
 - One database file opened with `expo-sqlite` (`openDatabaseAsync('quizslayer.db')`), `PRAGMA foreign_keys = ON`, WAL journal.
-- Schema migrations: ordered SQL scripts in `@quizslayer/sqlite`, applied at app start; the schema version is `PRAGMA user_version`. Migrations are additive like the Postgres ones; one that drops data needs Jackkie first (CLAUDE.md).
+- Schema migrations: ordered SQL scripts in the offline app's SQLite wrapper (`apps/offline/src/infrastructure/sqlite/`), applied at app start; the schema version is `PRAGMA user_version`. Migrations are additive like the Postgres ones; one that drops data needs Jackkie first (CLAUDE.md).
 - The tables mirror the Prisma models one to one (same table and column names), so mappers, contract tests and the backup line up:
 
 | Postgres | SQLite |
@@ -68,17 +68,17 @@ Expo Go (SDK 58) includes every native module this needs (checked on docs.expo.d
 
 ### Import
 - Reads the file, checks format, version, counts, ownership, shapes (enums, JSON fields, references between tables), then inserts every row in **one transaction**. Any failure rolls back; the phone is unchanged.
-- Rows are inserted by the backup importer in `@quizslayer/sqlite`, not through aggregate methods. This is an exception to "no writes behind an aggregate's back" (CLAUDE.md): a restore copies data that already passed the domain rules when it was written, and replaying it through commands would lose ids, versions and timestamps (decision 5 says no loss). The importer is the only place allowed to do this; the exception is recorded here and needs Jackkie's confirmation.
+- Rows are inserted by the backup importer in the offline app's SQLite wrapper, not through aggregate methods. This is an exception to "no writes behind an aggregate's back" (CLAUDE.md): a restore copies data that already passed the domain rules when it was written, and replaying it through commands would lose ids, versions and timestamps (decision 5 says no loss). The importer is the only place allowed to do this; the exception is recorded here and needs Jackkie's confirmation.
 - Whether import may replace existing data, and what the user sees, is O-01.
 
 ### Export
 - Phone: the exporter reads every table in one read transaction, writes the file to the cache directory with `expo-file-system`, and hands it to the share sheet (`expo-sharing`). Import picks a file with `expo-document-picker`. Where the file goes and what it is called: O-02.
-- Server (one-time migration): `pnpm --filter @quizslayer/api backup:export --out <file>` reads Postgres in one read-only transaction through a `PrismaBackupExporter` in `apps/api` infrastructure. It refuses if the database holds more than one user's rows (other than System content), because the file holds one user.
+- Server (one-time migration, O5): the API writes the format with its own small types and never imports `apps/offline`; a golden file in `docs/` keeps both sides equal. `pnpm --filter @quizslayer/api backup:export --out <file>` reads Postgres in one read-only transaction through a `PrismaBackupExporter` in `apps/api` infrastructure. It refuses if the database holds more than one user's rows (other than System content), because the file holds one user.
 
 ## Options considered
 | | Versioned JSON (chosen) | Copy of the SQLite file |
 |---|---|---|
-| Postgres → phone | Postgres exporter writes JSON | the server must build a SQLite file (possible with better-sqlite3 and `@quizslayer/sqlite`) |
+| Postgres → phone | Postgres exporter writes JSON | the server must build a SQLite file with the phone's schema, which would tie the API to the offline app's storage |
 | Tied to the schema | no: the format has its own version | yes: an old file needs the phone's migrations run on it |
 | Check before import | easy: parse, validate, count | open it, run checks in SQL |
 | Round-trip test | byte comparison of two JSON files | compare table by table |
@@ -88,7 +88,7 @@ Expo Go (SDK 58) includes every native module this needs (checked on docs.expo.d
 - The size is the cost of JSON. 11 MB a year parses on a phone in well under a second; if it grows, a later format version can gzip the file.
 
 ## Consequences
-- The backup is the only copy outside the phone. Export reminders and automatic backups are not in v1 (O-02).
+- The backup is the only copy outside the phone. Settings → Backup shows when the last export was made; reminders and automatic backups are not in v1 (O-02).
 - The file is plain text, including notes and cards. Anyone who gets the file can read it (O-02).
 - Every schema change on either side updates the backup format (or its upgrade code) in the same commit, with a round-trip test.
-- Media URLs (`imageUrl`, `audioUrl`) are carried as text; the files themselves are not (O-04).
+- Media URLs (`imageUrl`, `audioUrl`) are carried as text; the files themselves are not. Offline, media that does not load shows "Audio not available offline" (O-04).

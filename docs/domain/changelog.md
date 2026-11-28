@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28 — Offline app: data fork, SQLite only in the app
+- Jackkie: the logic moves to `packages/domain` (and `packages/application`); the SQLite wrapper lives only in `apps/offline/src/infrastructure/sqlite/`, not in a shared package; after the one-time import the phone's data has no link to Postgres.
+- ADR-015/016/017 and `docs/plan-offline.md` updated: no `packages/sqlite` or contract suites run against Prisma; SQLite tests live in `apps/offline`; a golden backup file in `docs/` ties the one-time Postgres exporter to the phone's importer; new Phase O6 "Import quiz set" on the phone.
+- O-01..O-11 answered provisionally at Jackkie's request (he confirms). Backlog B-24..B-26.
+
 ## 2026-11-28 — Offline app planned (docs only)
 - Jackkie's brief (2026-11-26) stored in `docs/briefs/2026-11-26-offline-app.md`: a second Expo app, `apps/offline`, for one user, no server, data in SQLite on the phone; the domain moves to `packages/`; everything in Postgres moves to the phone once through a backup file.
 - Proposed (not accepted): ADR-015 (domain and use cases in `packages/domain` and `packages/application`, Nest wires them with factory providers; amends ADR-006 and ADR-007), ADR-016 (SQLite tables mirror Prisma; backup = one deterministic, versioned JSON file; import is the one place that writes rows outside aggregates), ADR-017 (one queue for every core call on the phone; transactions without AsyncLocalStorage; outbox drained after each command, at start and on foreground; amends ADR-008 and ADR-014).

@@ -51,5 +51,5 @@ The shared use cases (ADR-015) call `transactions.run(...)` and `outbox.add(...)
 
 ## Consequences
 - Every core call from a screen is `await core.run(...)`. A slow job (backup import of a large file) delays the next screen read; the import screen shows progress and nothing else runs.
-- `ADR-008` and `ADR-014` stay the server's design; this ADR adds the phone's. Each runtime passes the same contract suites (plan-offline.md, O2).
+- `ADR-008` and `ADR-014` stay the server's design; this ADR adds the phone's. The SQLite side lives only in `apps/offline` and has its own tests (plan-offline.md, O2); the server's Prisma tests are unchanged.
 - Integration tests for the SQLite side cover the ADR-014 list again: event stored with the answer, crash before delivery (drop the drain, reopen), rollback, double delivery, failing handler with backoff.

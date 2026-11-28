@@ -26,3 +26,6 @@ Ideas agreed for later. Not v1 unless moved.
 | B-21 | Decide where system-provided content comes from (original, licensed or public domain) before adding any; official IELTS/TOEIC/HSK material belongs to its publishers | Question Bank | 2026-11-03 (Q-12) |
 | B-22 | Daily reminder notification (local, works in Expo Go without a paid Apple account) | Mobile | 2026-11-03 (G-6) |
 | B-23 | "My notes" page listing all of the user's notes | Daily Practice | 2026-11-06 (R-12) |
+| B-24 | Offline app: media files (images, audio) imported next to a quiz set's JSON and kept on the phone | Offline app | 2026-11-28 (O-04, O-05) |
+| B-25 | Offline app: import Quizlet cards on the phone (today `/quizlet-import` goes through the API) | Offline app | 2026-11-28 (O-05) |
+| B-26 | Offline app: backup reminder when the last export is old | Offline app | 2026-11-28 (O-02) |
