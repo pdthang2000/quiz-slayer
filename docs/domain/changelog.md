@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 — Offline app: importing cards and quiz sets with audio
+- Jackkie's routine, all offline: edit cards and tags, import new cards and HSK / TOEIC quiz sets, study and practise.
+- Confirmed (Jackkie): IMPORT-01 "Import cards" from a JSON file, each card through `createCard`; IMPORT-02 invalid cards are listed, the rest imported; IMPORT-03 ask first when a tag already has cards; IMPORT-04 "Import cards" and "Import quiz set" are separate. Quiz sets come with their audio and images (O-04, O-05 answered).
+- Proposed: ADR-018 (one ZIP per quiz set with today's JSON format + `media/`; streaming unzip with `fflate` in Expo Go; media stored per quiz set; `media:` references in the existing fields; backups become a ZIP with the media).
+- Plan: new Phase O5 (imports) before the real data move (now O6); O0 also checks unzip of a 100 MB ZIP on the iPhone.
+- Glossary drafts: Import cards, Import quiz set, Media file. Open: IC-01..IC-03, QI-01..QI-08. Backlog: B-24, B-25 moved into v1; B-27 added.
+
 ## 2026-11-28 — Offline app: data fork, SQLite only in the app
 - Jackkie: the logic moves to `packages/domain` (and `packages/application`); the SQLite wrapper lives only in `apps/offline/src/infrastructure/sqlite/`, not in a shared package; after the one-time import the phone's data has no link to Postgres.
 - ADR-015/016/017 and `docs/plan-offline.md` updated: no `packages/sqlite` or contract suites run against Prisma; SQLite tests live in `apps/offline`; a golden backup file in `docs/` ties the one-time Postgres exporter to the phone's importer; new Phase O6 "Import quiz set" on the phone.

@@ -34,7 +34,7 @@ Expo Go (SDK 58) includes every native module this needs (checked on docs.expo.d
 - The offline app has one local user. Its id is stored in a `meta` table. A fresh install without an import uses the demo user id `00000000-0000-4000-8000-000000000001` (the API's `DEMO_USER_ID`); importing a backup into an empty app adopts the backup's user id, so every `user_id` column stays as it was.
 - System content (Quiz Sets with `owner_user_id` NULL, QB-10) stays System.
 
-### Backup format v1: one JSON file
+### Backup format v1: `backup.json` (inside a ZIP with the media files, ADR-018)
 ```jsonc
 {
   "format": "quizslayer-backup",
@@ -73,7 +73,7 @@ Expo Go (SDK 58) includes every native module this needs (checked on docs.expo.d
 
 ### Export
 - Phone: the exporter reads every table in one read transaction, writes the file to the cache directory with `expo-file-system`, and hands it to the share sheet (`expo-sharing`). Import picks a file with `expo-document-picker`. Where the file goes and what it is called: O-02.
-- Server (one-time migration, O5): the API writes the format with its own small types and never imports `apps/offline`; a golden file in `docs/` keeps both sides equal. `pnpm --filter @quizslayer/api backup:export --out <file>` reads Postgres in one read-only transaction through a `PrismaBackupExporter` in `apps/api` infrastructure. It refuses if the database holds more than one user's rows (other than System content), because the file holds one user.
+- Server (one-time migration, O6): the API writes the format with its own small types and never imports `apps/offline`; a golden file in `docs/` keeps both sides equal. `pnpm --filter @quizslayer/api backup:export --out <file>` reads Postgres in one read-only transaction through a `PrismaBackupExporter` in `apps/api` infrastructure. It refuses if the database holds more than one user's rows (other than System content), because the file holds one user.
 
 ## Options considered
 | | Versioned JSON (chosen) | Copy of the SQLite file |
@@ -91,4 +91,4 @@ Expo Go (SDK 58) includes every native module this needs (checked on docs.expo.d
 - The backup is the only copy outside the phone. Settings → Backup shows when the last export was made; reminders and automatic backups are not in v1 (O-02).
 - The file is plain text, including notes and cards. Anyone who gets the file can read it (O-02).
 - Every schema change on either side updates the backup format (or its upgrade code) in the same commit, with a round-trip test.
-- Media URLs (`imageUrl`, `audioUrl`) are carried as text; the files themselves are not. Offline, media that does not load shows "Audio not available offline" (O-04).
+- Media fields are carried as text (`media:` references or URLs). The media files themselves travel next to `backup.json` in the backup ZIP (ADR-018).

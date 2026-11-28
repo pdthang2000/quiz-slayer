@@ -1,6 +1,6 @@
 # QuizSlayer offline — build plan (apps/offline)
 
-Status (2026-11-28): **planned, not started.** Waiting for Jackkie's review of ADR-015, ADR-016, ADR-017. The O-* questions in `docs/domain/open-questions.md` have provisional answers chosen at Jackkie's request (2026-11-28); he confirms them. Brief: `docs/briefs/2026-11-26-offline-app.md`.
+Status (2026-11-28): **planned, not started.** Waiting for Jackkie's review of ADR-015..ADR-018. The O-* questions in `docs/domain/open-questions.md` have provisional answers chosen at Jackkie's request (2026-11-28); he confirms them. Brief: `docs/briefs/2026-11-26-offline-app.md`.
 Sizes as in `docs/plan.md`: S = a sitting, M = a few sittings, L = a week or more of evenings.
 
 Why a separate file: `docs/plan.md` tracks the online app and still has open checkpoints (4 and 6). The offline app is a second track with its own phases; mixing them would make both harder to read. `docs/plan.md` points here.
@@ -8,7 +8,7 @@ Why a separate file: `docs/plan.md` tracks the online app and still has open che
 ## What "offline" means (Jackkie, 2026-11-28)
 - **Shared logic.** The business rules and use cases move to `packages/domain` and `packages/application`; the API and the offline app both run them (ADR-015).
 - **Own storage.** The offline app has its own SQLite wrapper in `apps/offline/src/infrastructure/sqlite/`. It is written for this app only: not a package, not tested against Prisma.
-- **Data fork.** Postgres is used once, to bring Jackkie's data to the phone (O5). After that the phone is the only copy; nothing syncs (O-06).
+- **Data fork.** Postgres is used once, to bring Jackkie's data to the phone (O6). After that the phone is the only copy; nothing syncs (O-06).
 
 ```
 apps/mobile  → HTTP → apps/api (Nest) → Prisma*Repository ─→ Postgres
@@ -17,10 +17,12 @@ apps/offline ──────────────────────�
 ```
 
 ```
-O0 Hermes check ─► O1 Move logic → packages/ ─► O2 SQLite wrapper (apps/offline)
-                                                        │
-       O6 Import quiz set ◄─ O5 Real data ◄─ O4 Screens ◄─ O3 Backup format
+O0 Hermes + unzip check ─► O1 Move logic → packages/ ─► O2 SQLite wrapper (apps/offline)
+                                                                 │
+   O6 Real data ◄─ O5 Import cards + quiz sets with audio ◄─ O4 Screens ◄─ O3 Backup format
 ```
+
+Jackkie's daily routine (2026-11-28), all offline: create / edit / delete cards and tags; import new cards (IMPORT-01..04) and HSK / TOEIC quiz sets with audio (ADR-018); study cards and do the daily sets.
 
 Rules for every slice (CLAUDE.md): one slice = one commit on a branch, PR to main. Before the commit: tests, lint, `tsc`, `rules:coverage` pass, plus `test:int` and `test:e2e` while the API is touched (O1, O3.3); `/ddd-review` on the staged diff. Phase O1 changes no behaviour: no test is edited except its imports.
 
@@ -37,6 +39,7 @@ The domain has only ever run on Node. Before moving anything, prove the JS featu
   - `Intl.DateTimeFormat().resolvedOptions().timeZone` returns an IANA name
   - `Intl.Collator('und', { sensitivity: 'base' })` order of `Animals, apple, động vật, dog` (READ-04)
   - `Crypto.randomUUID()` (expo-crypto), and open / write / read an `expo-sqlite` database
+  - ADR-018: unzip a 100 MB ZIP (one MP3 of 40 MB inside) with `fflate` in streaming mode through `expo-file-system` `FileHandle`, memory staying flat; play the unzipped MP3 with `expo-audio` from a file URI
 - The test vectors are copied from the domain tests, not imported (the domain has not moved yet).
 
 🔍 **Checkpoint O0**
@@ -90,8 +93,8 @@ No behaviour change. The API is the proof: its unit, integration and e2e tests p
 
 ## Phase O3 — Backup format, export and import (M)
 ADR-016.
-- **O3.1 Format (S)** — `docs/backup-format.md` (the v1 field list, value formats, ordering, ownership rules) and a golden file `docs/backup-format.example.json` (every table filled: trashed cards, a closed set, a note, an undelivered event). The TypeScript types + validator live in `apps/offline/src/infrastructure/sqlite/backup/`.
-- **O3.2 SQLite export and import (M)** — deterministic exporter, validating importer (one transaction, all or nothing), upgrade hook per `formatVersion`. Tests: import the golden file → export → byte-identical to the golden file; a broken file (bad enum, foreign user id, missing reference, wrong count) changes nothing; an undelivered `QuizAnswered` is applied after import.
+- **O3.1 Format (S)** — a ZIP holding `backup.json` and `media/` (ADR-016, ADR-018); `docs/backup-format.md` (the v1 field list, value formats, ordering, ownership rules) and a golden file `docs/backup-format.example.json` (every table filled: trashed cards, a closed set, a note, an undelivered event). The TypeScript types + validator live in `apps/offline/src/infrastructure/sqlite/backup/`.
+- **O3.2 SQLite export and import (M)** — deterministic exporter, validating importer (one transaction, all or nothing; media through staging, ADR-018), upgrade hook per `formatVersion`. Media files compared by SHA-256 in the round trip. Tests: import the golden file → export → byte-identical to the golden file; a broken file (bad enum, foreign user id, missing reference, wrong count) changes nothing; an undelivered `QuizAnswered` is applied after import.
 - **O3.3 One-time Postgres exporter (M)** — `PrismaBackupExporter` in `apps/api` infrastructure and `pnpm --filter @quizslayer/api backup:export --out <file>`. It writes the format with its own small types (the API never imports `apps/offline`). Integration test: seed Postgres with the golden file's data → export → byte-identical to the golden file. Together with O3.2 this proves Postgres → file → SQLite → file loses nothing.
 
 🔍 **Checkpoint O3**
@@ -110,7 +113,7 @@ ADR-016.
 Slices:
 - **O4.1 Composition root (M)** — open the database, run migrations, `composeCore` with `ExpoSqliteDriver`, `systemClock`, `expo-crypto` ids, the local user id; drain the outbox at start and on foreground (ADR-017). A loading screen while it starts.
 - **O4.2 Card Library screens (M)** — Cards, Tags, Trash, Study, Settings; local `src/api/` for them.
-- **O4.3 Daily Practice screens (M)** — Today, quiz, result, History, Tracks; Save as card through the local `CreateCard`; "Audio not available offline" where media does not load (O-04).
+- **O4.3 Daily Practice screens (M)** — Today, quiz, result, History, Tracks; Save as card through the local `CreateCard`; audio and images from `media:` references (ADR-018), "Audio not available" when neither the file nor the URL loads.
 - **O4.4 Backup screens (M)** — Settings → Backup: counts on the phone, "Last backup: 12 days ago", Export (share sheet), Import (document picker, replace after a confirm with both counts); an empty app's first screen offers "Import backup" and "Start empty" (O-01, O-02, O-08, O-09).
 
 🔍 **Checkpoint O4**
@@ -122,23 +125,33 @@ Slices:
 
 ---
 
-## Phase O5 — Move the real data, once (S)
+## Phase O5 — Import cards and quiz sets with audio (M–L)
+Part of v1: without it no new content reaches the phone. Rules: IMPORT-01..04 (confirmed), QI-01..QI-08 and IC-01..IC-03 (asked before O5 starts). Design: ADR-018.
+- **O5.1 `ImportCards` use case (S)** — in `packages/application/card-library`: calls `createCard` once per card (IMPORT-01), collects the invalid ones with their reason (IMPORT-02), and a query "which of these tags already have cards, and how many" for the question of IMPORT-03. Tests by rule ID; runs on Prisma too, though only the offline app uses it.
+- **O5.2 Import cards screen (S)** — Settings → Import cards: pick a JSON file, ask IMPORT-03's question when needed, progress "120 / 500", result with the copyable list (IMPORT-02).
+- **O5.3 `/quizlet-import --out` (S)** — the Mac dev tool writes `cards.json` in IMPORT-01's format instead of calling the API. AirDrop or Files brings it to the phone.
+- **O5.4 Unzip and media storage (M)** — streaming unzip into staging, checks, rename, start-up clean-up (ADR-018). Tests in Node with a generated ZIP.
+- **O5.5 Import quiz set screen (M)** — Settings → Import quiz set: pick a `.zip` or `.json`, run `ImportQuizSet` on SQLite with `media:` references; re-import, bad files and missing media as QI-01..QI-03 decide; progress while unzipping.
+- **O5.6 Sample TOEIC set (S)** — an original sample (not official material, B-21) with a reading group and an audio group with a short generated MP3, to test the whole path.
+
+🔍 **Checkpoint O5**
+- [ ] Airplane mode: import a Quizlet `cards.json`; 2 invalid cards listed, the rest in the Cards list.
+- [ ] Airplane mode: import the sample TOEIC ZIP; add a track; the daily set plays the audio; History plays it again the next day.
+- [ ] Kill the app during a quiz set import; reopen; no half set, no leftover files.
+- [ ] Export a backup with media, delete the app, reinstall, import: the audio plays.
+- [ ] Tag `offline-o5`.
+
+---
+
+## Phase O6 — Move the real data, once (S)
 - Jackkie exports from Postgres (`backup:export`), puts the file on the iPhone (AirDrop or Files), opens the offline app, imports.
 - Compare the counts line with Settings → Backup; spot-check 5 cards, a trashed card, a note, today's streak and the best streak.
 - Keep the file and a `pg_dump` until a week of offline use has passed. From then on Postgres is not Jackkie's data (O-06).
 
-🔍 **Checkpoint O5**
+🔍 **Checkpoint O6**
 - [ ] Counts match; streaks and best streaks show what `apps/mobile` showed the day before.
-- [ ] A week of real use offline. Friction goes into `open-questions.md` or `backlog.md`.
+- [ ] A week of real use offline, including one card import and one quiz set import. Friction goes into `open-questions.md` or `backlog.md`.
 - [ ] Tag `offline-v1`.
-
----
-
-## Phase O6 — Import a quiz set on the phone (M, after v1)
-With no server, this is the only way new questions reach the phone (O-05).
-- "Import quiz set" in Settings: pick a JSON file in today's quiz set format (`apps/api/prisma/seed/questions/hsk4-sample.json`), run the shared `ImportQuizSet` use case on SQLite. Re-importing a set updates by id; questions it drops raise `QuestionsDeleted`, which deletes their notes (DP-51).
-- Media files next to the JSON, and importing Quizlet cards on the phone, are backlog (B-24, B-25).
-- Behaviour of this screen (texts, errors, replace vs update) is asked before O6 starts.
 
 ---
 
@@ -158,20 +171,22 @@ Checked rule by rule against `daily-practice.md` and ADR-013. Nothing in the dom
 | DP-19 / DP-65 / DP-69 streaks, best streak | computed from `daily_session` rows | the same rows, imported | — |
 | DP-52 / DP-63 finish yesterday's set | phone zone at answer time | same | — |
 | DP-10 / DP-40 / DP-64 Save as card | Card Library `CreateCard` | the same use case, locally | — |
-| DP-51 `QuestionsDeleted` | raised by a re-import on the server | raised by "Import quiz set" on the phone | O6 (O-05) |
-| DP-07 / DP-25 image and audio questions | URLs served from the network | URLs need the network | "Audio not available offline" (O-04) |
+| DP-51 `QuestionsDeleted` | raised by a re-import on the server | raised by a re-import on the phone, if QI-01 keeps "update in place" | O5 (QI-01) |
+| DP-07 / DP-25 image and audio questions | URLs served from the network | media files on the phone, imported with the quiz set; replay any number of times (DP-25) | ADR-018 |
 | QB-10 pool = System + own | `owner_user_id` NULL / user | the same, imported | — |
 | CONFLICT-01 texts ("changed on another device") | two devices | one device | device-free wording (O-10) |
 
 ---
 
 ## Top risks
-1. **Hermes differs from Node** for `normalize`, Unicode regexes, `Intl` time zones or collation, and a rule breaks only on the phone. Mitigation: Phase O0 before any move; O4's checkpoint repeats the scenarios on the device.
+1. **Hermes and Expo Go limits**: the domain's JS features, or streaming unzip of a large ZIP, fail on the phone. Mitigation: O0 checks both before any move.
+   Details: **Hermes differs from Node** for `normalize`, Unicode regexes, `Intl` time zones or collation, and a rule breaks only on the phone. Mitigation: Phase O0 before any move; O4's checkpoint repeats the scenarios on the device.
 2. **Postgres-only reads redone in SQLite behave differently** (accent-insensitive search, A–Z order, Unicode `lower`, arrays, dates). Mitigation: SQLite tests use the results the API gives today as expected values.
-3. **Data loss: the phone is the only copy.** No server, no sync; a lost phone loses everything since the last export. Mitigation: golden-file round-trip tests, all-or-nothing import, "Last backup: N days ago" in Settings, the Postgres dump kept for a week after O5.
+3. **Data loss: the phone is the only copy** (and media makes backups large, ~40 MB per TOEIC test). No server, no sync; a lost phone loses everything since the last export. Mitigation: golden-file round-trip tests, all-or-nothing import, "Last backup: N days ago" in Settings, the Postgres dump kept for a week after O5.
 
 Also watched: the move (O1) breaking the API — small, behaviour-free commits; large backup files on the phone (~11 MB a year, ADR-016).
 
 ## Decisions needed before coding starts
-- ADR-015, ADR-016, ADR-017: accept, change or reject.
-- Confirm or change the provisional answers to O-01..O-11 (`open-questions.md`).
+- ADR-015..ADR-018: accept, change or reject.
+- Confirm or change the provisional answers to O-01..O-11.
+- Before O5: answer QI-01..QI-08 and IC-01..IC-03 (`open-questions.md`).

@@ -21,6 +21,7 @@ Status: `confirmed` = decided by Jackkie, `draft` = proposed.
 | Delete permanently | Remove a trashed card and its CardTags for good. No undo. | | confirmed |
 | Study session | Flipping through a snapshot of the cards the list showed when Study was pressed (STUDY-01, STUDY-02). Nothing is stored in v1. | Study #HSK1 → 50 cards | confirmed |
 | Tag color | A key from a fixed palette, stored on the tag (TAG-12, TAG-13). Code: `TagColor`. | `blue` | confirmed |
+| Import cards | Create many cards at once from a JSON file (IMPORT-01..04). Code: `ImportCards`. | 50 Quizlet cards → 48 imported | draft |
 
 ### Card Library events (C-16)
 | Event | Raised when | Status |
@@ -116,3 +117,5 @@ Names confirmed 2026-10-22. How each error is handled: card-library.md → Error
 | Passage / Audio | The shared material of a group (QB-06). | confirmed |
 | Question | One multiple-choice question: 2–6 choices, one correct (DP-07). | confirmed |
 | Answer Key | The correct choice of a question. | confirmed |
+| Import quiz set | Add a Quiz Set, with its media files, from a ZIP file on the phone (ADR-018). Code: `ImportQuizSet` (exists). | draft |
+| Media file | An audio or image file a question or group uses, stored on the phone with its Quiz Set (ADR-018), e.g. `media/p3-32.mp3`. | draft |

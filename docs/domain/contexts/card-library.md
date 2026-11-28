@@ -421,6 +421,26 @@ At 12 / 50 → Shuffle → cards 1–12 unchanged, 13–50 in a new random order
 
 How a session loads (technical, C): the app first loads only the matching card ids (small even for thousands of cards), orders or shuffles them on the phone, then fetches card content 20 at a time, fetching the next batch before it is needed.
 
+### Import cards (offline app, 2026-11-28)
+Jackkie's routine: cards made elsewhere (e.g. a Quizlet set turned into a file by `/quizlet-import` on the Mac) reach the phone as a file.
+```
+Mac:   /quizlet-import <url> CN_Vocab_10 --out cards.json
+Phone: Settings → Import cards → cards.json → "Imported 48 cards · 2 not imported"
+File:  [{ "front": "你好", "back": "hello", "tags": ["CN_Vocab_10"] }, …]
+```
+**IMPORT-01** `confirmed` — "Import cards" reads a JSON file: a list of cards, each with a front, a back and tag names. Every card is created by `createCard`, so it follows the same rules as a card typed in the editor (CARD-01, CARD-02, CARD-05, TAG-01, TAG-05, CARDTAG-03, CARDTAG-06). Order: the file's order. (Jackkie, 2026-11-28)
+
+**IMPORT-02** `confirmed` — An invalid card never stops the import: the valid cards are imported, and the invalid ones are listed with their reason, as text the user can copy. (Jackkie, 2026-11-28: answer 1.a)
+```
+50 cards, 2 with a back over 3,000 → 48 imported · list: "#12 back is 3,412 characters (max 3,000)", "#31 front is empty"
+```
+
+**IMPORT-03** `confirmed` — If a tag named in the file already has cards, the app asks first, e.g. "#CN_Vocab_10 already has 48 cards. Import anyway?"; yes imports every card, no imports nothing. (Jackkie, 2026-11-28: answer 2.a)
+
+**IMPORT-04** `confirmed` — Importing cards and importing a quiz set are two separate items in Settings: "Import cards" and "Import quiz set". (Jackkie, 2026-11-28: answer 3.a)
+
+Each card is its own `createCard` (one aggregate per transaction, CLAUDE.md), which is what makes IMPORT-02 possible. Texts and the open details are in open-questions.md (IC-01..IC-03).
+
 ## Error handling
 
 Every rule violation throws a named domain error (never a plain `Error` or `HttpException`). An exception filter in `api/` maps each error to an HTTP status; the app maps it to a message.
