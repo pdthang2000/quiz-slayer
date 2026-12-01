@@ -1,7 +1,7 @@
 # ADR-006: Mobile frontend — React Native with Expo, iPhone first
 
 - Date: 2026-10-22
-- Status: accepted
+- Status: accepted. Amended by ADR-015 (2026-12-01): see its section "What changes in ADR-006 and ADR-007".
 
 ## Context
 Flashcards and "10 Quizzes per day" are phone habits (short sessions, audio, reminders). v1 is for Jackkie's own use, installed outside the app stores. Web comes later (B-08).

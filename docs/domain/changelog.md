@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-01 — Offline app Phase O1: the logic lives in packages/
+- No rule changed. The domain of all three contexts moved to `packages/domain`, their use cases, query interfaces and the shared ports to `packages/application` (ADR-015). `apps/api/src` keeps only `api/`, `infrastructure/`, the Nest modules, DI tokens and Node adapters.
+- New port `IdGenerator` (new ids without `node:crypto`). Use cases are plain classes without Nest decorators; Nest wires them with `useCase(Class, [deps])`.
+- The offline app's Self-check runs the real `TagName`, `LocalDate` and `checkTimeZone` on the phone.
+- CLAUDE.md (Stack, Repo layout, Folder layout, Keep the framework out of the domain), `apps/offline/CLAUDE.md`, ADR-006 and ADR-007 (amended by ADR-015) updated.
+- Found on the way: the DP-03 integration test used today's date on a fixed session day and had failed since 2026-11-09 (fixed).
+
 ## 2026-12-01 — Offline app: Checkpoint O0 passed, ADR-015..018 accepted
 - Jackkie ran the Self-check in Expo Go on the iPhone: 15 / 15 ✓ (Hermes Unicode, Intl time zones and Collator, randomUUID, SQLite transactions, 100 MB ZIP streaming, audio playback).
 - Jackkie accepted ADR-015 (shared core packages), ADR-016 (offline storage and backup), ADR-017 (SQLite transactions and outbox), ADR-018 (quiz set import with media). The gate before Phase O1 is open.

@@ -5,7 +5,7 @@ import globals from 'globals';
 import { builtinModules } from 'node:module';
 import tseslint from 'typescript-eslint';
 
-// Prisma stays in infrastructure/; contexts do not reach into each other's domain.
+// Prisma stays in infrastructure/.
 const CONTEXTS = ['card-library', 'daily-practice', 'question-bank'];
 
 const outsideInfrastructure = [
@@ -17,11 +17,6 @@ const outsideInfrastructure = [
   {
     group: ['**/prisma/prisma.service'],
     message: 'Only repositories (infrastructure/) use PrismaService.',
-  },
-  {
-    group: ['../../*/domain', '../../*/domain/**'],
-    message:
-      "Contexts talk through public application services or events, never through each other's domain.",
   },
 ];
 
@@ -80,7 +75,6 @@ export default tseslint.config(
   {
     // Prisma stays in infrastructure/ (CLAUDE.md): no Prisma types elsewhere, and only
     // repositories touch PrismaService. src/prisma/ is PrismaService itself.
-    // Must come before the domain block: for domain files that block replaces this one.
     files: ['src/**/*.ts'],
     ignores: ['src/**/infrastructure/**', 'src/prisma/**'],
     rules: {
@@ -139,54 +133,6 @@ export default tseslint.config(
               group: ['**/api', '**/api/**'],
               message:
                 'infrastructure/ may import domain/ and application/*-queries only.',
-            },
-            {
-              group: ['../../*/domain', '../../*/domain/**'],
-              message:
-                "Contexts talk through public application services or events, never through each other's domain.",
-            },
-          ],
-        },
-      ],
-    },
-  },
-  {
-    // Keep the framework out of the domain (CLAUDE.md). Never disable this rule.
-    // The '../../' patterns assume domain/ stays flat. If it gets subfolders,
-    // switch to eslint-plugin-boundaries or dependency-cruiser.
-    files: ['src/**/domain/**/*.ts'],
-    rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              group: [
-                '@nestjs/*',
-                '@prisma/*',
-                'class-validator',
-                'class-transformer',
-                'express',
-              ],
-              message:
-                'domain/ must be pure TypeScript: no Nest, Prisma, Express or validation libraries.',
-            },
-            {
-              group: [
-                '**/application',
-                '**/application/**',
-                '**/infrastructure',
-                '**/infrastructure/**',
-                '**/api',
-                '**/api/**',
-              ],
-              message:
-                'domain/ must not import from application/, infrastructure/ or api/. Dependencies point inward.',
-            },
-            {
-              group: ['../../*', '../../**'],
-              message:
-                'domain/ must not leave its bounded context. Talk to other contexts through public application services or events.',
             },
           ],
         },

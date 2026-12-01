@@ -1,7 +1,7 @@
 # ADR-007: One repo (pnpm workspaces) for API, mobile app and docs
 
 - Date: 2026-10-22
-- Status: accepted
+- Status: accepted. Amended by ADR-015 (2026-12-01): see its section "What changes in ADR-006 and ADR-007".
 
 ## Context
 QuizSlayer has a NestJS API, an Expo mobile app, and domain docs that both depend on. Jackkie is the only developer and works with Claude Code.

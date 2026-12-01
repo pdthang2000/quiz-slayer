@@ -9,7 +9,7 @@ Reviews **only what is staged**. The pass belongs to that exact diff: stage anyt
 
 ## 1. Scope
 - `git diff --cached --name-only`. Nothing staged → stop and say "Stage the files first."
-- Group the files: each `apps/api/src/<context>/`, `apps/mobile/`, `docs/`.
+- Group the files: each context (`packages/domain/src/<context>/`, `packages/application/src/<context>/`, `apps/api/src/<context>/`), `apps/mobile/`, `apps/offline/`, `docs/`.
 - No file under `apps/` or `packages/` → no review needed. Say so and stop (the gate lets docs-only commits through).
 
 ## 2. Read

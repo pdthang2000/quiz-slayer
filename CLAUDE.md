@@ -27,39 +27,46 @@ QuizSlayer is a study app with two main features: flashcards (Card Library) and 
 - NestJS + Prisma + PostgreSQL, TypeScript. One app, one Nest module per bounded context (modular monolith). No microservices.
 
 - Mobile app: React Native with Expo (ADR-006). The app is UI only: it calls the API and contains no business rules.
+- Offline app: Expo, one user, SQLite on the phone, no server (ADR-015..ADR-018, `docs/plan-offline.md`). It runs the shared use cases from `packages/` on the phone; its screens contain no business rules.
 
-## Repo layout (ADR-007: one repo, pnpm workspaces)
+## Repo layout (ADR-007 one repo, pnpm workspaces; ADR-015 shared core)
 ```
 QuizSlayer/
-  apps/api/        NestJS backend — the domain lives here
-  apps/mobile/     Expo app — UI only (has its own CLAUDE.md once created)
-  packages/        shared packages, only if needed (e.g. generated API types). Never domain code.
-  docs/            domain docs, plan
+  packages/domain/       @quizslayer/domain: business rules (aggregates, value objects, events, errors, repository interfaces). Depends on nothing.
+  packages/application/  @quizslayer/application: use cases, ports, query interfaces, read types. Depends only on @quizslayer/domain.
+  apps/api/              NestJS backend: HTTP layer, Prisma infrastructure, Nest wiring, Node adapters
+  apps/mobile/           Expo app, online: UI only (own CLAUDE.md)
+  apps/offline/          Expo app, offline: screens + SQLite wrapper + composition root (own CLAUDE.md)
+  docs/                  domain docs, plans
   docker-compose.yml
 ```
-- `apps/mobile` must never import from `apps/api`. If shared API types are needed, generate them from the API's OpenAPI spec into `packages/`.
+- Domain code lives **only** in `packages/domain`, use cases only in `packages/application`. Both run on Node (the API) and on Hermes (the offline app), so they are pure TypeScript: no Nest, Prisma, Expo, React or Node modules (ESLint guards in `packages/eslint-guards.mjs`).
+- `apps/mobile` and `apps/offline` never import from `apps/api`, and not from each other. If shared API types are needed, generate them from the API's OpenAPI spec into `packages/`.
 - Keep API changes backward compatible: an installed app can be older than the server.
 
 ## Folder layout per bounded context
 ```
+packages/domain/src/<context>/        aggregates, value objects, domain events, domain errors, repository interfaces
+packages/application/src/<context>/   use cases (one class per command/query), transactions, query interfaces + read types (screen data)
+packages/application/src/shared/      ports used by every context: Clock, IdGenerator, TransactionRunner, Outbox, EventPublisher
 apps/api/src/<context>/
-  domain/           aggregates, value objects, domain events, domain errors, repository interfaces
-  application/      use cases (one class per command/query), transactions, query interfaces + read types (screen data)
   infrastructure/   Prisma repositories + mappers
   api/              Nest controllers, DTOs, exception filters
-  <context>.module.ts
+  <context>.module.ts, <context>.tokens.ts   Nest wiring: useCase(Class, [deps]) providers, DI tokens
+apps/offline/src/infrastructure/sqlite/      SQLite repositories, queries, mappers (offline app only, from Phase O2)
 ```
-Dependencies point inward only: api → application → domain; infrastructure → domain, plus the application/ query interfaces (`application/*-queries.ts`) it implements, nothing else from application/. Never domain → anything else. Enforced by ESLint `no-restricted-imports` on `domain/` and `infrastructure/`.
+Import them by path: `@quizslayer/domain/card-library/card`, `@quizslayer/application/shared/clock`.
+Dependencies point inward only: api → application → domain; infrastructure → domain, plus the application query interfaces (`*-queries.ts`) it implements, nothing else from application. Never domain → anything else. A context never imports another context's domain. Enforced by ESLint `no-restricted-imports` in `packages/*` and on `infrastructure/` in the apps.
 
 ## Keep the framework out of the domain (strict)
 NestJS and Prisma make it tempting to mix framework code into the domain. Don't:
-- `domain/` must not import `@nestjs/*`, `@prisma/client`, `class-validator`, `class-transformer`, or anything from `application/`, `infrastructure/`, `api/`. Enforced by an ESLint `no-restricted-imports` rule on `apps/api/src/**/domain/**`; never disable it.
-- No decorators on domain classes: no `@Injectable`, `@Entity`, `@IsString`, `@ApiProperty`.
+- `packages/domain` and `packages/application` must not import `@nestjs/*`, `@prisma/*`, `class-validator`, `class-transformer`, Expo, React or Node modules; the domain must not import the application package. Enforced by ESLint `no-restricted-imports` (`packages/eslint-guards.mjs`); never disable it.
+- No decorators in `packages/`: no `@Injectable`, `@Inject`, `@Entity`, `@IsString`, `@ApiProperty`. Use cases are plain classes; Nest builds them with `useCase(Class, [deps])` factory providers (`apps/api/src/shared/use-case.provider.ts`), the offline app by hand.
 - A domain entity is not a Prisma model. Repositories never return Prisma types; a mapper converts rows ↔ domain objects.
 - DTOs (`class-validator`) live in `api/` and only check request shape. Business rules (e.g. TAG-01 tag name) live in value objects, even if the DTO also checks length.
 - The domain throws domain errors (e.g. `CardIsTrashed`), never `HttpException` or plain `Error`. An exception filter in `api/` maps domain errors to HTTP status codes.
 - Only repositories touch `PrismaService`. Controllers and use cases never do.
-- Repository interfaces are defined in `domain/`, implemented in `infrastructure/`, bound with Nest DI tokens.
+- Repository interfaces are defined in `packages/domain`, implemented in each app's `infrastructure/`, bound with Nest DI tokens in the API (tokens live in `apps/api`, never in `packages/`).
 - No business logic in controllers, Prisma middleware/extensions, or DB triggers.
 
 ## Code rules
@@ -67,7 +74,7 @@ NestJS and Prisma make it tempting to mix framework code into the domain. Don't:
 - One command changes one aggregate in one transaction. Other aggregates react to domain events.
 - Exception: when the business needs a change across many aggregates to be all-or-nothing, it may run in one transaction, still through each aggregate's methods. Only with an ADR (e.g. ADR-004: tag merge).
 - Every rule ID (e.g. `TAG-03`) has at least one test whose name starts with the rule ID: `it('TAG-03: rejects a duplicate tag name for the same user')`.
-- Domain tests are plain unit tests: no Nest testing module, no DB.
+- Domain tests are plain unit tests: no Nest testing module, no DB. They live next to the code in `packages/`.
 - Reads that return or count cards must say which card state they want (`findActive`, `findTrashed`). No `findAll`.
 - All times are stored and compared in UTC. The app converts to local time for display.
 - A new or changed use case follows `docs/use-case-checklist.md`.

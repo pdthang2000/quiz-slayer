@@ -33,7 +33,7 @@ int_db_reachable() {
 }
 
 needs_int=false
-if touches '^apps/api/(prisma/|src/prisma/|src/events/|src/(.*/)?infrastructure/|src/.*/domain/events\.ts$|src/shared/application/(outbox|event-publisher)\.ts$)|^packages/(domain/src/.*/events|application/src/shared/(outbox|event-publisher))\.ts$'; then
+if touches '^apps/api/(prisma/|src/prisma/|src/events/|src/(.*/)?infrastructure/)|^packages/(domain/src/.*/events|application/src/shared/(outbox|event-publisher))\.ts$'; then
   needs_int=true
   if ! int_db_reachable; then
     echo 'pre-commit: Postgres is not reachable, and the staged files need the integration tests. Start it with: docker compose up -d' >&2
