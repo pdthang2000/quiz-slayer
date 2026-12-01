@@ -6,9 +6,9 @@ import { type OutboxHandlers } from '@quizslayer/application/shared/outbox';
 import { OUTBOX_HANDLERS } from '../shared/shared.tokens';
 import { PracticeController } from './api/practice.controller';
 import { PracticeErrorFilter } from './api/practice-error.filter';
-import { AnswerQuiz } from './application/answer-quiz';
-import { ApplyQuizAnswered } from './application/apply-quiz-answered';
-import { DeleteNotesOfQuestions } from './application/delete-notes-of-questions';
+import { AnswerQuiz } from '@quizslayer/application/daily-practice/answer-quiz';
+import { ApplyQuizAnswered } from '@quizslayer/application/daily-practice/apply-quiz-answered';
+import { DeleteNotesOfQuestions } from '@quizslayer/application/daily-practice/delete-notes-of-questions';
 import {
   GetDailySession,
   GetToday,
@@ -16,16 +16,16 @@ import {
   ListTrackHistory,
   ListTrackOptions,
   ListTracks,
-} from './application/queries';
-import { SaveQuestionAsCard } from './application/save-question-as-card';
-import { SessionReader } from './application/session-reader';
-import { StartDailySession } from './application/start-daily-session';
+} from '@quizslayer/application/daily-practice/queries';
+import { SaveQuestionAsCard } from '@quizslayer/application/daily-practice/save-question-as-card';
+import { SessionReader } from '@quizslayer/application/daily-practice/session-reader';
+import { StartDailySession } from '@quizslayer/application/daily-practice/start-daily-session';
 import {
   AddTrack,
   ChangeTrackSettings,
   RemoveTrack,
-} from './application/track-commands';
-import { WriteQuestionNote } from './application/write-question-note';
+} from '@quizslayer/application/daily-practice/track-commands';
+import { WriteQuestionNote } from '@quizslayer/application/daily-practice/write-question-note';
 import {
   DAILY_PRACTICE_QUERIES,
   DAILY_SESSION_REPOSITORY,
@@ -50,7 +50,7 @@ import {
   GetQuizzesForPractice,
   ListPoolQuizIds,
   ListQuestionTags,
-} from '../question-bank/application/queries';
+} from '@quizslayer/application/question-bank/queries';
 import { CreateCard } from '@quizslayer/application/card-library/create-card';
 
 /** Daily Practice (core). ADR-013. Uses Question Bank (pools) and Card Library (createCard). */

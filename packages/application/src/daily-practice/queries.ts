@@ -1,5 +1,5 @@
-import { ListQuestionTags } from '../../question-bank/application/queries';
-import { type Clock } from '@quizslayer/application/shared/clock';
+import { ListQuestionTags } from '../question-bank/queries';
+import { type Clock } from '../shared/clock';
 import type {
   DailySessionId,
   TrackId,

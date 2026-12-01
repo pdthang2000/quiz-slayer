@@ -1,5 +1,5 @@
-import { CreateCard } from '@quizslayer/application/card-library/create-card';
-import { type TransactionRunner } from '@quizslayer/application/shared/transaction-runner';
+import { CreateCard } from '../card-library/create-card';
+import { type TransactionRunner } from '../shared/transaction-runner';
 import type {
   DailySessionId,
   QuestionId,

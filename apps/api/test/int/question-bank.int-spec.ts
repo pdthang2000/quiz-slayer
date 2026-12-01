@@ -6,7 +6,7 @@ import { PrismaTransactionRunner } from '../../src/prisma/prisma-transaction-run
 import {
   type ImportFile,
   ImportQuizSet,
-} from '../../src/question-bank/application/import-quiz-set';
+} from '@quizslayer/application/question-bank/import-quiz-set';
 import { QuizId, UserId } from '@quizslayer/domain/question-bank/ids';
 import { PrismaQuestionBankQueries } from '../../src/question-bank/infrastructure/prisma-question-bank.queries';
 import { OutboxRelay } from '../../src/prisma/outbox-relay';

@@ -5,7 +5,7 @@ import type {
   QuestionBankQueries,
   QuestionTagWithCount,
   QuizContent,
-} from '../application/question-bank-queries';
+} from '@quizslayer/application/question-bank/question-bank-queries';
 import { QuizId, type UserId } from '@quizslayer/domain/question-bank/ids';
 import type { QuizKind } from '@quizslayer/domain/question-bank/quiz-kind';
 import { toDbKind, toKind, toQuestion } from './quiz-set.mapper';

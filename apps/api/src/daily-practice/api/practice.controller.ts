@@ -12,7 +12,7 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from '../../shared/api/current-user.decorator';
 import { IfMatchVersion } from '../../shared/api/if-match-version.decorator';
-import { AnswerQuiz } from '../application/answer-quiz';
+import { AnswerQuiz } from '@quizslayer/application/daily-practice/answer-quiz';
 import {
   GetDailySession,
   GetToday,
@@ -20,15 +20,15 @@ import {
   ListTrackHistory,
   ListTrackOptions,
   ListTracks,
-} from '../application/queries';
-import { SaveQuestionAsCard } from '../application/save-question-as-card';
-import { StartDailySession } from '../application/start-daily-session';
-import { WriteQuestionNote } from '../application/write-question-note';
+} from '@quizslayer/application/daily-practice/queries';
+import { SaveQuestionAsCard } from '@quizslayer/application/daily-practice/save-question-as-card';
+import { StartDailySession } from '@quizslayer/application/daily-practice/start-daily-session';
+import { WriteQuestionNote } from '@quizslayer/application/daily-practice/write-question-note';
 import {
   AddTrack,
   ChangeTrackSettings,
   RemoveTrack,
-} from '../application/track-commands';
+} from '@quizslayer/application/daily-practice/track-commands';
 import {
   DailySessionId,
   QuestionId,

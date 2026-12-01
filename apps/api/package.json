@@ -22,7 +22,7 @@
     "prisma:migrate": "prisma migrate dev",
     "rules:coverage": "node scripts/rules-coverage.mjs",
     "test:int": "jest --config ./test/jest-int.json --runInBand",
-    "seed": "ts-node prisma/seed/seed.ts",
+    "seed": "pnpm --filter @quizslayer/application build && ts-node prisma/seed/seed.ts",
     "build:packages": "pnpm --filter @quizslayer/application build"
   },
   "dependencies": {

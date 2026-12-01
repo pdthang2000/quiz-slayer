@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { AnswerQuiz } from '../../src/daily-practice/application/answer-quiz';
-import { ApplyQuizAnswered } from '../../src/daily-practice/application/apply-quiz-answered';
+import { AnswerQuiz } from '@quizslayer/application/daily-practice/answer-quiz';
+import { ApplyQuizAnswered } from '@quizslayer/application/daily-practice/apply-quiz-answered';
 import type { QuizAnswered } from '@quizslayer/domain/daily-practice/events';
 import { QuizAlreadyAnswered } from '@quizslayer/domain/daily-practice/errors';
 import {

@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '../../src/app.module';
-import { ImportQuizSet, type ImportFile } from '../../src/question-bank/application/import-quiz-set';
+import { ImportQuizSet, type ImportFile } from '@quizslayer/application/question-bank/import-quiz-set';
 
 async function main() {
   const app = await NestFactory.createApplicationContext(AppModule, { logger: ['error'] });

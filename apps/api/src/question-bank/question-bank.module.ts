@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
-import { ImportQuizSet } from './application/import-quiz-set';
+import { ImportQuizSet } from '@quizslayer/application/question-bank/import-quiz-set';
 import {
   GetQuizzesForPractice,
   ListPoolQuizIds,
   ListQuestionTags,
-} from './application/queries';
+} from '@quizslayer/application/question-bank/queries';
 import { PrismaQuestionBankQueries } from './infrastructure/prisma-question-bank.queries';
 import { PrismaQuizSetRepository } from './infrastructure/prisma-quiz-set.repository';
 import {

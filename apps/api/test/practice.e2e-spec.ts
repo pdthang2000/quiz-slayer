@@ -9,14 +9,14 @@ import { configureApp } from '../src/app.setup';
 import type {
   DailySessionView,
   QuizView,
-} from '../src/daily-practice/application/views';
-import type { TodayView } from '../src/daily-practice/application/queries';
+} from '@quizslayer/application/daily-practice/views';
+import type { TodayView } from '@quizslayer/application/daily-practice/queries';
 import { OutboxRelay } from '../src/prisma/outbox-relay';
 import { PrismaService } from '../src/prisma/prisma.service';
 import {
   type ImportFile,
   ImportQuizSet,
-} from '../src/question-bank/application/import-quiz-set';
+} from '@quizslayer/application/question-bank/import-quiz-set';
 import { CLOCK } from '../src/shared/shared.tokens';
 import { resetDb, resetPracticeDb } from './int/db';
 

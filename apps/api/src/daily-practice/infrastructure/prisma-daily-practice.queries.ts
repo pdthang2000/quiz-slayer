@@ -3,7 +3,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import type {
   DailyPracticeQueries,
   FinishedDay,
-} from '../application/daily-practice-queries';
+} from '@quizslayer/application/daily-practice/daily-practice-queries';
 import type { DailySession } from '@quizslayer/domain/daily-practice/daily-session';
 import { TrackId, type UserId } from '@quizslayer/domain/daily-practice/ids';
 import type { LocalDate } from '@quizslayer/domain/daily-practice/local-date';
