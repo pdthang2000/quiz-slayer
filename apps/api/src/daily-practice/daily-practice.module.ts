@@ -43,6 +43,17 @@ import {
   PrismaQuizProgressRepository,
   PrismaTrackRepository,
 } from './infrastructure/prisma-practice.repositories';
+import { useCase } from '../shared/use-case.provider';
+import { CLOCK } from '../shared/application/clock';
+import { ID_GENERATOR } from '../shared/application/id-generator';
+import { OUTBOX } from '../shared/application/outbox';
+import { TRANSACTION_RUNNER } from '../shared/application/transaction-runner';
+import {
+  GetQuizzesForPractice,
+  ListPoolQuizIds,
+  ListQuestionTags,
+} from '../question-bank/application/queries';
+import { CreateCard } from '../card-library/application/create-card';
 
 /** Daily Practice (core). ADR-013. Uses Question Bank (pools) and Card Library (createCard). */
 @Module({
@@ -64,22 +75,61 @@ import {
     },
     { provide: DAILY_PRACTICE_QUERIES, useClass: PrismaDailyPracticeQueries },
     { provide: APP_FILTER, useClass: PracticeErrorFilter },
-    ApplyQuizAnswered,
-    DeleteNotesOfQuestions,
-    SessionReader,
-    AnswerQuiz,
-    WriteQuestionNote,
-    StartDailySession,
-    SaveQuestionAsCard,
-    AddTrack,
-    RemoveTrack,
-    ChangeTrackSettings,
-    GetToday,
-    GetDailySession,
-    GetTrackBestStreak,
-    ListTrackHistory,
-    ListTracks,
-    ListTrackOptions,
+    useCase(ApplyQuizAnswered, [QUIZ_PROGRESS_REPOSITORY]),
+    useCase(DeleteNotesOfQuestions, [QUESTION_NOTE_REPOSITORY]),
+    useCase(SessionReader, [QUESTION_NOTE_REPOSITORY]),
+    useCase(AnswerQuiz, [
+      TRANSACTION_RUNNER,
+      DAILY_SESSION_REPOSITORY,
+      OUTBOX,
+      CLOCK,
+    ]),
+    useCase(WriteQuestionNote, [
+      TRANSACTION_RUNNER,
+      DAILY_SESSION_REPOSITORY,
+      QUESTION_NOTE_REPOSITORY,
+    ]),
+    useCase(StartDailySession, [
+      TRANSACTION_RUNNER,
+      TRACK_REPOSITORY,
+      DAILY_SESSION_REPOSITORY,
+      QUIZ_PROGRESS_REPOSITORY,
+      OUTBOX,
+      CLOCK,
+      ID_GENERATOR,
+      ListPoolQuizIds,
+      GetQuizzesForPractice,
+      SessionReader,
+    ]),
+    useCase(SaveQuestionAsCard, [
+      TRANSACTION_RUNNER,
+      DAILY_SESSION_REPOSITORY,
+      QUESTION_NOTE_REPOSITORY,
+      CreateCard,
+    ]),
+    useCase(AddTrack, [
+      TRANSACTION_RUNNER,
+      TRACK_REPOSITORY,
+      OUTBOX,
+      ID_GENERATOR,
+      ListQuestionTags,
+    ]),
+    useCase(RemoveTrack, [TRANSACTION_RUNNER, TRACK_REPOSITORY, OUTBOX]),
+    useCase(ChangeTrackSettings, [
+      TRANSACTION_RUNNER,
+      TRACK_REPOSITORY,
+      OUTBOX,
+    ]),
+    useCase(GetToday, [DAILY_PRACTICE_QUERIES, CLOCK]),
+    useCase(GetDailySession, [DAILY_SESSION_REPOSITORY, CLOCK, SessionReader]),
+    useCase(GetTrackBestStreak, [DAILY_PRACTICE_QUERIES, TRACK_REPOSITORY]),
+    useCase(ListTrackHistory, [
+      DAILY_PRACTICE_QUERIES,
+      TRACK_REPOSITORY,
+      CLOCK,
+    ]),
+    useCase(ListTracks, [DAILY_PRACTICE_QUERIES]),
+    useCase(ListTrackOptions, [DAILY_PRACTICE_QUERIES, ListQuestionTags]),
   ],
 })
 export class DailyPracticeModule implements OnModuleInit {

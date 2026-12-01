@@ -1,12 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
-import {
-  TRANSACTION_RUNNER,
-  type TransactionRunner,
-} from '../../shared/application/transaction-runner';
-import {
-  DAILY_SESSION_REPOSITORY,
-  QUESTION_NOTE_REPOSITORY,
-} from '../daily-practice.tokens';
+import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import type { DailySessionId, QuestionId, UserId } from '../domain/ids';
 import { QuestionNote } from '../domain/question-note';
 import type {
@@ -20,14 +12,10 @@ import { DailySessionNotFound } from './errors';
  * set (DP-68). DP-46: empty text removes it. DP-50: `version` is the one the screen showed.
  * The session is only read; the note is the one aggregate changed.
  */
-@Injectable()
 export class WriteQuestionNote {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(DAILY_SESSION_REPOSITORY)
     private readonly sessions: DailySessionRepository,
-    @Inject(QUESTION_NOTE_REPOSITORY)
     private readonly notes: QuestionNoteRepository,
   ) {}
 

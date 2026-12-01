@@ -1,17 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
-import {
-  EVENT_PUBLISHER,
-  type EventPublisher,
-} from '../../shared/application/event-publisher';
-import {
-  TRANSACTION_RUNNER,
-  type TransactionRunner,
-} from '../../shared/application/transaction-runner';
-import {
-  CARD_LIBRARY_QUERIES,
-  CARD_REPOSITORY,
-  TAG_REPOSITORY,
-} from '../card-library.tokens';
+import { type EventPublisher } from '../../shared/application/event-publisher';
+import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import type { CardLibraryQueries } from './card-library-queries';
 import type { CardRepository } from '../domain/card-repository';
 import { TagId, UserId } from '../domain/ids';
@@ -32,15 +20,13 @@ import type { TagVersion } from './versions';
  * TAG-11 rename, TAG-14 same name → no-op. An existing name means a merge
  * (TAG-08): never silent (TAG-15), then one transaction (TAG-10, ADR-004).
  */
-@Injectable()
 export class RenameTag {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(TAG_REPOSITORY) private readonly tags: TagRepository,
-    @Inject(CARD_REPOSITORY) private readonly cards: CardRepository,
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-    @Inject(EVENT_PUBLISHER) private readonly events: EventPublisher,
+    private readonly tags: TagRepository,
+    private readonly cards: CardRepository,
+    private readonly queries: CardLibraryQueries,
+    private readonly events: EventPublisher,
   ) {}
 
   /** Returns the tag that carries the name afterwards (the target after a merge) and its version. */

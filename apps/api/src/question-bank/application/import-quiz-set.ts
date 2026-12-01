@@ -1,15 +1,9 @@
-import { Inject, Injectable } from '@nestjs/common';
-import {
-  ID_GENERATOR,
-  type IdGenerator,
-} from '../../shared/application/id-generator';
-import { OUTBOX, type Outbox } from '../../shared/application/outbox';
+import { type IdGenerator } from '../../shared/application/id-generator';
+import { type Outbox } from '../../shared/application/outbox';
 import type { TransactionRunner } from '../../shared/application/transaction-runner';
-import { TRANSACTION_RUNNER } from '../../shared/application/transaction-runner';
 import { QuestionId, QuizId, QuizSetId, type UserId } from '../domain/ids';
 import { QuizSet, type QuizInput } from '../domain/quiz-set';
 import type { QuizSetRepository } from '../domain/quiz-set-repository';
-import { QUIZ_SET_REPOSITORY } from '../question-bank.tokens';
 
 /** One quiz as it appears in an import file (v1: the seed file, content-ingestion.md). */
 export type ImportedQuiz = {
@@ -91,14 +85,12 @@ function toQuizInput(
  * Imports a Quiz Set file (v1: the seed script). Re-importing the same set (same owner and
  * name) replaces its quizzes and keeps the ids of quizzes with the same file id.
  */
-@Injectable()
 export class ImportQuizSet {
   constructor(
-    @Inject(QUIZ_SET_REPOSITORY) private readonly quizSets: QuizSetRepository,
-    @Inject(TRANSACTION_RUNNER)
+    private readonly quizSets: QuizSetRepository,
     private readonly transactions: TransactionRunner,
-    @Inject(OUTBOX) private readonly outbox: Outbox,
-    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
+    private readonly outbox: Outbox,
+    private readonly ids: IdGenerator,
   ) {}
 
   async execute(

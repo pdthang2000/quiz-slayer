@@ -1,15 +1,7 @@
-import { Inject, Injectable } from '@nestjs/common';
 import { ListQuestionTags } from '../../question-bank/application/queries';
-import {
-  ID_GENERATOR,
-  type IdGenerator,
-} from '../../shared/application/id-generator';
-import { OUTBOX, type Outbox } from '../../shared/application/outbox';
-import {
-  TRANSACTION_RUNNER,
-  type TransactionRunner,
-} from '../../shared/application/transaction-runner';
-import { TRACK_REPOSITORY } from '../daily-practice.tokens';
+import { type IdGenerator } from '../../shared/application/id-generator';
+import { type Outbox } from '../../shared/application/outbox';
+import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import { TrackId, type UserId } from '../domain/ids';
 import type { TrackRepository } from '../domain/repositories';
 import { Track } from '../domain/track';
@@ -21,14 +13,12 @@ import { toTrackView, type TrackView } from './views';
  * a removed track becomes Active with its history and settings (DP-15); an Active one is
  * returned unchanged (G-10).
  */
-@Injectable()
 export class AddTrack {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(TRACK_REPOSITORY) private readonly tracks: TrackRepository,
-    @Inject(OUTBOX) private readonly outbox: Outbox,
-    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
+    private readonly tracks: TrackRepository,
+    private readonly outbox: Outbox,
+    private readonly ids: IdGenerator,
     private readonly questionTags: ListQuestionTags,
   ) {}
 
@@ -63,13 +53,11 @@ export class AddTrack {
 }
 
 /** DP-15: removing keeps the history. DP-53: from an outdated screen → TrackChanged. */
-@Injectable()
 export class RemoveTrack {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(TRACK_REPOSITORY) private readonly tracks: TrackRepository,
-    @Inject(OUTBOX) private readonly outbox: Outbox,
+    private readonly tracks: TrackRepository,
+    private readonly outbox: Outbox,
   ) {}
 
   execute(input: {
@@ -93,13 +81,11 @@ export class RemoveTrack {
  * DP-12, DP-13: kinds and daily size; applies from the next daily set.
  * DP-53: from an outdated screen → TrackChanged.
  */
-@Injectable()
 export class ChangeTrackSettings {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(TRACK_REPOSITORY) private readonly tracks: TrackRepository,
-    @Inject(OUTBOX) private readonly outbox: Outbox,
+    private readonly tracks: TrackRepository,
+    private readonly outbox: Outbox,
   ) {}
 
   execute(input: {

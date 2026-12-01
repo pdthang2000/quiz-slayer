@@ -1,23 +1,11 @@
-import { Inject, Injectable } from '@nestjs/common';
 import {
   GetQuizzesForPractice,
   ListPoolQuizIds,
 } from '../../question-bank/application/queries';
-import { CLOCK, type Clock } from '../../shared/application/clock';
-import {
-  ID_GENERATOR,
-  type IdGenerator,
-} from '../../shared/application/id-generator';
-import { OUTBOX, type Outbox } from '../../shared/application/outbox';
-import {
-  TRANSACTION_RUNNER,
-  type TransactionRunner,
-} from '../../shared/application/transaction-runner';
-import {
-  DAILY_SESSION_REPOSITORY,
-  QUIZ_PROGRESS_REPOSITORY,
-  TRACK_REPOSITORY,
-} from '../daily-practice.tokens';
+import { type Clock } from '../../shared/application/clock';
+import { type IdGenerator } from '../../shared/application/id-generator';
+import { type Outbox } from '../../shared/application/outbox';
+import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import { DailySession } from '../domain/daily-session';
 import { buildDailySet } from '../domain/daily-set';
 import { TrackIsRemoved } from '../domain/errors';
@@ -43,19 +31,15 @@ import type { DailySessionView } from './views';
  * DP-31: today's set is chosen when the user taps Start. DP-22: today's set exists → resume.
  * DP-05: today = the phone's calendar day. Steps: daily-practice.md "How a day's set is built".
  */
-@Injectable()
 export class StartDailySession {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(TRACK_REPOSITORY) private readonly tracks: TrackRepository,
-    @Inject(DAILY_SESSION_REPOSITORY)
+    private readonly tracks: TrackRepository,
     private readonly sessions: DailySessionRepository,
-    @Inject(QUIZ_PROGRESS_REPOSITORY)
     private readonly progress: QuizProgressRepository,
-    @Inject(OUTBOX) private readonly outbox: Outbox,
-    @Inject(CLOCK) private readonly clock: Clock,
-    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
+    private readonly outbox: Outbox,
+    private readonly clock: Clock,
+    private readonly ids: IdGenerator,
     private readonly pool: ListPoolQuizIds,
     private readonly quizzes: GetQuizzesForPractice,
     private readonly reader: SessionReader,

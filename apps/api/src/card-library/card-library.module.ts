@@ -33,6 +33,10 @@ import {
 import { PrismaCardLibraryQueries } from './infrastructure/prisma-card-library.queries';
 import { PrismaCardRepository } from './infrastructure/prisma-card.repository';
 import { PrismaTagRepository } from './infrastructure/prisma-tag.repository';
+import { useCase } from '../shared/use-case.provider';
+import { EVENT_PUBLISHER } from '../shared/application/event-publisher';
+import { ID_GENERATOR } from '../shared/application/id-generator';
+import { TRANSACTION_RUNNER } from '../shared/application/transaction-runner';
 
 @Module({
   controllers: [CardsController, TrashController, TagsController],
@@ -41,25 +45,69 @@ import { PrismaTagRepository } from './infrastructure/prisma-tag.repository';
     { provide: TAG_REPOSITORY, useClass: PrismaTagRepository },
     { provide: CARD_LIBRARY_QUERIES, useClass: PrismaCardLibraryQueries },
     { provide: APP_FILTER, useClass: DomainErrorFilter },
-    CardTags,
-    CreateCard,
-    EditCard,
-    MoveCardToTrash,
-    RestoreCard,
-    DeleteCardPermanently,
-    EmptyTrash,
-    RenameTag,
-    DeleteTag,
-    AddCardsToTag,
-    RemoveCardsFromTag,
-    ListCards,
-    ListStudyCardIds,
-    GetCardsByIds,
-    ListCardsToAddToTag,
-    ListTagsOfCard,
-    GetCard,
-    ListTrash,
-    ListTags,
+    useCase(CardTags, [TAG_REPOSITORY, CARD_REPOSITORY, ID_GENERATOR]),
+    useCase(CreateCard, [
+      TRANSACTION_RUNNER,
+      CARD_REPOSITORY,
+      EVENT_PUBLISHER,
+      ID_GENERATOR,
+      CardTags,
+    ]),
+    useCase(EditCard, [
+      TRANSACTION_RUNNER,
+      CARD_REPOSITORY,
+      EVENT_PUBLISHER,
+      CardTags,
+    ]),
+    useCase(MoveCardToTrash, [
+      TRANSACTION_RUNNER,
+      CARD_REPOSITORY,
+      EVENT_PUBLISHER,
+      CardTags,
+    ]),
+    useCase(RestoreCard, [
+      TRANSACTION_RUNNER,
+      CARD_REPOSITORY,
+      EVENT_PUBLISHER,
+      CardTags,
+    ]),
+    useCase(DeleteCardPermanently, [
+      TRANSACTION_RUNNER,
+      CARD_REPOSITORY,
+      EVENT_PUBLISHER,
+      CardTags,
+    ]),
+    useCase(EmptyTrash, [TRANSACTION_RUNNER, CARD_REPOSITORY, EVENT_PUBLISHER]),
+    useCase(RenameTag, [
+      TRANSACTION_RUNNER,
+      TAG_REPOSITORY,
+      CARD_REPOSITORY,
+      CARD_LIBRARY_QUERIES,
+      EVENT_PUBLISHER,
+    ]),
+    useCase(DeleteTag, [TAG_REPOSITORY, EVENT_PUBLISHER]),
+    useCase(AddCardsToTag, [
+      TRANSACTION_RUNNER,
+      CARD_REPOSITORY,
+      TAG_REPOSITORY,
+      EVENT_PUBLISHER,
+      CardTags,
+    ]),
+    useCase(RemoveCardsFromTag, [
+      TRANSACTION_RUNNER,
+      CARD_REPOSITORY,
+      TAG_REPOSITORY,
+      EVENT_PUBLISHER,
+      CardTags,
+    ]),
+    useCase(ListCards, [CARD_LIBRARY_QUERIES]),
+    useCase(ListStudyCardIds, [CARD_LIBRARY_QUERIES]),
+    useCase(GetCardsByIds, [CARD_LIBRARY_QUERIES]),
+    useCase(ListCardsToAddToTag, [CARD_LIBRARY_QUERIES]),
+    useCase(ListTagsOfCard, [CARD_LIBRARY_QUERIES]),
+    useCase(GetCard, [CARD_LIBRARY_QUERIES]),
+    useCase(ListTrash, [CARD_LIBRARY_QUERIES]),
+    useCase(ListTags, [CARD_LIBRARY_QUERIES]),
   ],
   /** Public application service for other contexts: Daily Practice "Save as card" (DP-10). */
   exports: [CreateCard],

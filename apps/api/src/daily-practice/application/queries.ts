@@ -1,11 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
 import { ListQuestionTags } from '../../question-bank/application/queries';
-import { CLOCK, type Clock } from '../../shared/application/clock';
-import {
-  DAILY_PRACTICE_QUERIES,
-  DAILY_SESSION_REPOSITORY,
-  TRACK_REPOSITORY,
-} from '../daily-practice.tokens';
+import { type Clock } from '../../shared/application/clock';
 import type { DailySessionId, TrackId, UserId } from '../domain/ids';
 import { checkTimeZone, LocalDate } from '../domain/local-date';
 import type {
@@ -43,12 +37,10 @@ export type TodayView = {
 };
 
 /** DP-09, DP-18, DP-19, DP-23, DP-31, DP-63: tracks with today's progress and streaks. */
-@Injectable()
 export class GetToday {
   constructor(
-    @Inject(DAILY_PRACTICE_QUERIES)
     private readonly queries: DailyPracticeQueries,
-    @Inject(CLOCK) private readonly clock: Clock,
+    private readonly clock: Clock,
   ) {}
 
   async execute(input: {
@@ -92,12 +84,10 @@ export class GetToday {
 }
 
 /** DP-20, DP-22, DP-26: one session with its quizzes and the answers given. */
-@Injectable()
 export class GetDailySession {
   constructor(
-    @Inject(DAILY_SESSION_REPOSITORY)
     private readonly sessions: DailySessionRepository,
-    @Inject(CLOCK) private readonly clock: Clock,
+    private readonly clock: Clock,
     private readonly reader: SessionReader,
   ) {}
 
@@ -116,13 +106,11 @@ export class GetDailySession {
 }
 
 /** DP-26: past days of a track with their result, newest first. Removed tracks keep it (DP-15). */
-@Injectable()
 export class ListTrackHistory {
   constructor(
-    @Inject(DAILY_PRACTICE_QUERIES)
     private readonly queries: DailyPracticeQueries,
-    @Inject(TRACK_REPOSITORY) private readonly tracks: TrackRepository,
-    @Inject(CLOCK) private readonly clock: Clock,
+    private readonly tracks: TrackRepository,
+    private readonly clock: Clock,
   ) {}
 
   async execute(input: {
@@ -140,12 +128,10 @@ export class ListTrackHistory {
 }
 
 /** DP-69: "Best: 12 days" in the History header. Removed tracks keep it (DP-15). */
-@Injectable()
 export class GetTrackBestStreak {
   constructor(
-    @Inject(DAILY_PRACTICE_QUERIES)
     private readonly queries: DailyPracticeQueries,
-    @Inject(TRACK_REPOSITORY) private readonly tracks: TrackRepository,
+    private readonly tracks: TrackRepository,
   ) {}
 
   async execute(input: {
@@ -164,12 +150,8 @@ export class GetTrackBestStreak {
 }
 
 /** DP-09: Settings → Tracks. */
-@Injectable()
 export class ListTracks {
-  constructor(
-    @Inject(DAILY_PRACTICE_QUERIES)
-    private readonly queries: DailyPracticeQueries,
-  ) {}
+  constructor(private readonly queries: DailyPracticeQueries) {}
 
   async execute(input: { userId: UserId }): Promise<TrackView[]> {
     return (await this.queries.listActiveTracks(input.userId)).map(toTrackView);
@@ -183,10 +165,8 @@ export type QuestionTagOption = {
 };
 
 /** G-2: question tags with quizzes, with counts, and whether the user already follows each. */
-@Injectable()
 export class ListTrackOptions {
   constructor(
-    @Inject(DAILY_PRACTICE_QUERIES)
     private readonly queries: DailyPracticeQueries,
     private readonly questionTags: ListQuestionTags,
   ) {}

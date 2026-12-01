@@ -1,13 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
-import {
-  EVENT_PUBLISHER,
-  type EventPublisher,
-} from '../../shared/application/event-publisher';
-import {
-  TRANSACTION_RUNNER,
-  type TransactionRunner,
-} from '../../shared/application/transaction-runner';
-import { CARD_REPOSITORY } from '../card-library.tokens';
+import { type EventPublisher } from '../../shared/application/event-publisher';
+import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import type { CardRepository } from '../domain/card-repository';
 import { CardBack, CardFront } from '../domain/card-text';
 import { CardId, UserId } from '../domain/ids';
@@ -19,13 +11,11 @@ import { CardTags } from './card-tags';
  * CARD-08: `version` is the one the editor was shown; an outdated one → CardChanged.
  * TAG-16: every tag added to or removed from the card changes its version.
  */
-@Injectable()
 export class EditCard {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(CARD_REPOSITORY) private readonly cards: CardRepository,
-    @Inject(EVENT_PUBLISHER) private readonly events: EventPublisher,
+    private readonly cards: CardRepository,
+    private readonly events: EventPublisher,
     private readonly cardTags: CardTags,
   ) {}
 

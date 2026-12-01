@@ -1,7 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
 import { type QuizId, UserId } from '../domain/ids';
 import type { QuizKind } from '../domain/quiz-kind';
-import { QUESTION_BANK_QUERIES } from '../question-bank.tokens';
 import type {
   QuestionBankQueries,
   QuestionTagWithCount,
@@ -13,12 +11,8 @@ import type {
 // for ids, so callers don't need this context's id types.
 
 /** DP-11, DP-12, QB-10 */
-@Injectable()
 export class ListPoolQuizIds {
-  constructor(
-    @Inject(QUESTION_BANK_QUERIES)
-    private readonly queries: QuestionBankQueries,
-  ) {}
+  constructor(private readonly queries: QuestionBankQueries) {}
 
   execute(input: {
     userId: string;
@@ -34,12 +28,8 @@ export class ListPoolQuizIds {
 }
 
 /** QB-04: what Daily Practice copies into a session's snapshot. */
-@Injectable()
 export class GetQuizzesForPractice {
-  constructor(
-    @Inject(QUESTION_BANK_QUERIES)
-    private readonly queries: QuestionBankQueries,
-  ) {}
+  constructor(private readonly queries: QuestionBankQueries) {}
 
   execute(input: {
     userId: string;
@@ -53,12 +43,8 @@ export class GetQuizzesForPractice {
 }
 
 /** G-2 */
-@Injectable()
 export class ListQuestionTags {
-  constructor(
-    @Inject(QUESTION_BANK_QUERIES)
-    private readonly queries: QuestionBankQueries,
-  ) {}
+  constructor(private readonly queries: QuestionBankQueries) {}
 
   execute(input: { userId: string }): Promise<QuestionTagWithCount[]> {
     return this.queries.tagsWithCounts(UserId(input.userId));

@@ -1,19 +1,13 @@
-import { Inject, Injectable } from '@nestjs/common';
-import {
-  EVENT_PUBLISHER,
-  type EventPublisher,
-} from '../../shared/application/event-publisher';
-import { TAG_REPOSITORY } from '../card-library.tokens';
+import { type EventPublisher } from '../../shared/application/event-publisher';
 import { TagId, UserId } from '../domain/ids';
 import type { TagRepository } from '../domain/tag-repository';
 import { TagNotFound } from './errors';
 
 /** TAG-06, TAG-07, TRASH-06: hard delete; cards keep existing. TAG-16: `version` = the one the screen showed. */
-@Injectable()
 export class DeleteTag {
   constructor(
-    @Inject(TAG_REPOSITORY) private readonly tags: TagRepository,
-    @Inject(EVENT_PUBLISHER) private readonly events: EventPublisher,
+    private readonly tags: TagRepository,
+    private readonly events: EventPublisher,
   ) {}
 
   async execute(input: {

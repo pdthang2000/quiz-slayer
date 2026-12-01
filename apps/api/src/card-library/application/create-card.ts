@@ -1,17 +1,6 @@
-import { Inject, Injectable } from '@nestjs/common';
-import {
-  EVENT_PUBLISHER,
-  type EventPublisher,
-} from '../../shared/application/event-publisher';
-import {
-  TRANSACTION_RUNNER,
-  type TransactionRunner,
-} from '../../shared/application/transaction-runner';
-import {
-  ID_GENERATOR,
-  type IdGenerator,
-} from '../../shared/application/id-generator';
-import { CARD_REPOSITORY } from '../card-library.tokens';
+import { type EventPublisher } from '../../shared/application/event-publisher';
+import { type TransactionRunner } from '../../shared/application/transaction-runner';
+import { type IdGenerator } from '../../shared/application/id-generator';
 import { Card } from '../domain/card';
 import type { CardRepository } from '../domain/card-repository';
 import { CardBack, CardFront } from '../domain/card-text';
@@ -22,14 +11,12 @@ import { CardTags } from './card-tags';
  * TAG-05: unknown tag names are created. ADR-009: tags and card in one transaction.
  * TAG-16: every tag the new card gets (new or existing) changes its version.
  */
-@Injectable()
 export class CreateCard {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(CARD_REPOSITORY) private readonly cards: CardRepository,
-    @Inject(EVENT_PUBLISHER) private readonly events: EventPublisher,
-    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
+    private readonly cards: CardRepository,
+    private readonly events: EventPublisher,
+    private readonly ids: IdGenerator,
     private readonly cardTags: CardTags,
   ) {}
 

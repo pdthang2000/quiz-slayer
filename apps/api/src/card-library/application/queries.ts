@@ -1,5 +1,3 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CARD_LIBRARY_QUERIES } from '../card-library.tokens';
 import {
   type CardLibraryQueries,
   CardSummary,
@@ -15,11 +13,8 @@ import { CardNotFound } from './errors';
 // One class per query (CLAUDE.md). Reads go straight to the read port.
 
 /** READ-01, READ-02, READ-03, READ-05 */
-@Injectable()
 export class ListCards {
-  constructor(
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-  ) {}
+  constructor(private readonly queries: CardLibraryQueries) {}
 
   execute(input: {
     userId: UserId;
@@ -32,11 +27,8 @@ export class ListCards {
 }
 
 /** READ-01: card detail is Active only; a trashed card is "not found" here. */
-@Injectable()
 export class GetCard {
-  constructor(
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-  ) {}
+  constructor(private readonly queries: CardLibraryQueries) {}
 
   async execute(input: {
     userId: UserId;
@@ -49,11 +41,8 @@ export class GetCard {
 }
 
 /** TRASH-07, TRASH-12 */
-@Injectable()
 export class ListTrash {
-  constructor(
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-  ) {}
+  constructor(private readonly queries: CardLibraryQueries) {}
 
   execute(input: {
     userId: UserId;
@@ -64,11 +53,8 @@ export class ListTrash {
 }
 
 /** READ-04, UI-02, UI-03 */
-@Injectable()
 export class ListTags {
-  constructor(
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-  ) {}
+  constructor(private readonly queries: CardLibraryQueries) {}
 
   execute(input: { userId: UserId }): Promise<TagWithCount[]> {
     return this.queries.listTagsWithActiveCounts(input.userId);
@@ -76,11 +62,8 @@ export class ListTags {
 }
 
 /** STUDY-01, STUDY-02: the session's card ids, taken when Study is pressed. */
-@Injectable()
 export class ListStudyCardIds {
-  constructor(
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-  ) {}
+  constructor(private readonly queries: CardLibraryQueries) {}
 
   execute(input: {
     userId: UserId;
@@ -92,11 +75,8 @@ export class ListStudyCardIds {
 }
 
 /** STUDY-02: card content by ids, a batch at a time; trashed or deleted cards are skipped. */
-@Injectable()
 export class GetCardsByIds {
-  constructor(
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-  ) {}
+  constructor(private readonly queries: CardLibraryQueries) {}
 
   execute(input: {
     userId: UserId;
@@ -107,11 +87,8 @@ export class GetCardsByIds {
 }
 
 /** CARDTAG-08: the "+ Add cards" picker. */
-@Injectable()
 export class ListCardsToAddToTag {
-  constructor(
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-  ) {}
+  constructor(private readonly queries: CardLibraryQueries) {}
 
   execute(input: {
     userId: UserId;
@@ -128,11 +105,8 @@ export class ListCardsToAddToTag {
 }
 
 /** UI-14: "⋯ → Tags" — the card's tags with Active counts. A tag's cards: ListCards with that tag. */
-@Injectable()
 export class ListTagsOfCard {
-  constructor(
-    @Inject(CARD_LIBRARY_QUERIES) private readonly queries: CardLibraryQueries,
-  ) {}
+  constructor(private readonly queries: CardLibraryQueries) {}
 
   async execute(input: {
     userId: UserId;

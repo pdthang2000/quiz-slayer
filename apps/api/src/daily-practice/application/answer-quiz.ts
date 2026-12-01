@@ -1,11 +1,6 @@
-import { Inject, Injectable } from '@nestjs/common';
-import { CLOCK, type Clock } from '../../shared/application/clock';
-import { OUTBOX, type Outbox } from '../../shared/application/outbox';
-import {
-  TRANSACTION_RUNNER,
-  type TransactionRunner,
-} from '../../shared/application/transaction-runner';
-import { DAILY_SESSION_REPOSITORY } from '../daily-practice.tokens';
+import { type Clock } from '../../shared/application/clock';
+import { type Outbox } from '../../shared/application/outbox';
+import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import type { QuizFeedback } from '../domain/daily-session';
 import type { DailySessionId, QuizId, UserId } from '../domain/ids';
 import type { DailySessionRepository } from '../domain/repositories';
@@ -16,15 +11,12 @@ import { DailySessionNotFound } from './errors';
  * G-7). The session and its events (QuizAnswered → QuizProgress) commit together (B-10).
  * DP-33, DP-52: `timeZone` (X-Time-Zone) decides the day of the answer.
  */
-@Injectable()
 export class AnswerQuiz {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(DAILY_SESSION_REPOSITORY)
     private readonly sessions: DailySessionRepository,
-    @Inject(OUTBOX) private readonly outbox: Outbox,
-    @Inject(CLOCK) private readonly clock: Clock,
+    private readonly outbox: Outbox,
+    private readonly clock: Clock,
   ) {}
 
   async execute(input: {

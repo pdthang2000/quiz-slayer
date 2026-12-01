@@ -1,9 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
-import {
-  ID_GENERATOR,
-  type IdGenerator,
-} from '../../shared/application/id-generator';
-import { CARD_REPOSITORY, TAG_REPOSITORY } from '../card-library.tokens';
+import { type IdGenerator } from '../../shared/application/id-generator';
 import { Card } from '../domain/card';
 import type { CardRepository } from '../domain/card-repository';
 import { TooManyTags } from '../domain/errors';
@@ -15,12 +10,11 @@ import type { TagRepository } from '../domain/tag-repository';
 import { CardNotFound } from './errors';
 
 /** Helpers shared by the card use cases. Call inside a transaction. */
-@Injectable()
 export class CardTags {
   constructor(
-    @Inject(TAG_REPOSITORY) private readonly tags: TagRepository,
-    @Inject(CARD_REPOSITORY) private readonly cards: CardRepository,
-    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
+    private readonly tags: TagRepository,
+    private readonly cards: CardRepository,
+    private readonly ids: IdGenerator,
   ) {}
 
   /**

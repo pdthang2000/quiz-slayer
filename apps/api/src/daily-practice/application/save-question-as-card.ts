@@ -1,13 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
 import { CreateCard } from '../../card-library/application/create-card';
-import {
-  TRANSACTION_RUNNER,
-  type TransactionRunner,
-} from '../../shared/application/transaction-runner';
-import {
-  DAILY_SESSION_REPOSITORY,
-  QUESTION_NOTE_REPOSITORY,
-} from '../daily-practice.tokens';
+import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import type { DailySessionId, QuestionId, UserId } from '../domain/ids';
 import type {
   DailySessionRepository,
@@ -22,14 +14,10 @@ import { DailySessionNotFound } from './errors';
  * DP-49: the note, as it is now, goes on the back. DP-64: the card editor may send edited
  * text and tags; the same CARD rules apply, because Card Library checks them.
  */
-@Injectable()
 export class SaveQuestionAsCard {
   constructor(
-    @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
-    @Inject(DAILY_SESSION_REPOSITORY)
     private readonly sessions: DailySessionRepository,
-    @Inject(QUESTION_NOTE_REPOSITORY)
     private readonly notes: QuestionNoteRepository,
     private readonly createCard: CreateCard,
   ) {}
