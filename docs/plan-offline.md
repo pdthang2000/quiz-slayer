@@ -44,7 +44,7 @@ Where the work stands; the next unticked box is where to resume. 🔍 = Jackkie'
 - [ ] **O5 Imports** (needs QI-01..08, IC-01..03 answered) — [ ] O5.1 ImportCards · [ ] O5.2 Import cards screen · [ ] O5.3 `/quizlet-import --out` · [ ] O5.4 Unzip + media · [ ] O5.5 Import quiz set screen · [ ] O5.6 Sample TOEIC set · [ ] 🔍 Checkpoint O5
 - [ ] **O6 Real data** — [ ] export → import on the iPhone · [ ] 🔍 Checkpoint O6 (a week of use)
 
-Gate before O1: ADR-015..ADR-018 accepted (Jackkie). O0 needs no rule and no ADR: it only tests the phone.
+Gate before O1: ADR-015..ADR-018 accepted (Jackkie, 2026-12-01 ✓). O0 needs no rule and no ADR: it only tests the phone.
 
 ---
 
