@@ -12,9 +12,9 @@ import {
   QUIZ_SET_REPOSITORY,
 } from './question-bank.tokens';
 import { useCase } from '../shared/use-case.provider';
-import { ID_GENERATOR } from '../shared/application/id-generator';
-import { OUTBOX } from '../shared/application/outbox';
-import { TRANSACTION_RUNNER } from '../shared/application/transaction-runner';
+import { ID_GENERATOR } from '../shared/shared.tokens';
+import { OUTBOX } from '../shared/shared.tokens';
+import { TRANSACTION_RUNNER } from '../shared/shared.tokens';
 
 /** Question Bank (supporting). Exports its public application services only. */
 @Module({

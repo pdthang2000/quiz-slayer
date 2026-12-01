@@ -4,9 +4,9 @@ import {
   TagMergeFailed,
   TagMergeNeedsConfirmation,
   TagNotFound,
-} from '../../src/card-library/application/errors';
+} from '@quizslayer/application/card-library/errors';
 import { CardBack, CardFront } from '@quizslayer/domain/card-library/card-text';
-import { RenameTag } from '../../src/card-library/application/rename-tag';
+import { RenameTag } from '@quizslayer/application/card-library/rename-tag';
 import { Card } from '@quizslayer/domain/card-library/card';
 import { TagChanged } from '@quizslayer/domain/card-library/errors';
 import { TagId, UserId } from '@quizslayer/domain/card-library/ids';

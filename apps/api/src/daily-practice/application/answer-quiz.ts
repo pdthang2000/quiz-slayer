@@ -1,6 +1,6 @@
-import { type Clock } from '../../shared/application/clock';
-import { type Outbox } from '../../shared/application/outbox';
-import { type TransactionRunner } from '../../shared/application/transaction-runner';
+import { type Clock } from '@quizslayer/application/shared/clock';
+import { type Outbox } from '@quizslayer/application/shared/outbox';
+import { type TransactionRunner } from '@quizslayer/application/shared/transaction-runner';
 import type { QuizFeedback } from '@quizslayer/domain/daily-practice/daily-session';
 import type {
   DailySessionId,

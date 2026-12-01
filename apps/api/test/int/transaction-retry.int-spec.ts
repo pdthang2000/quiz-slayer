@@ -6,7 +6,7 @@ import {
 } from '../../src/card-library/infrastructure/fixtures.int';
 import { PrismaCardRepository } from '../../src/card-library/infrastructure/prisma-card.repository';
 import { PrismaTagRepository } from '../../src/card-library/infrastructure/prisma-tag.repository';
-import { TransactionConflict } from '../../src/shared/application/transaction-conflict';
+import { TransactionConflict } from '@quizslayer/application/shared/transaction-conflict';
 
 // B-11: a card Save and a tag merge can lock each other's rows in opposite order.
 // Postgres aborts one of them (deadlock); the transaction runner runs it again.

@@ -1,4 +1,4 @@
-import { type EventPublisher } from '../../shared/application/event-publisher';
+import { type EventPublisher } from '../shared/event-publisher';
 import { TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import type { TagRepository } from '@quizslayer/domain/card-library/tag-repository';
 import { TagNotFound } from './errors';

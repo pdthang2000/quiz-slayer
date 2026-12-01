@@ -12,11 +12,14 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from '../../shared/api/current-user.decorator';
 import { IfMatchVersion } from '../../shared/api/if-match-version.decorator';
-import { AddCardsToTag } from '../application/add-cards-to-tag';
-import { DeleteTag } from '../application/delete-tag';
-import { ListCardsToAddToTag, ListTags } from '../application/queries';
-import { RemoveCardsFromTag } from '../application/remove-cards-from-tag';
-import { RenameTag } from '../application/rename-tag';
+import { AddCardsToTag } from '@quizslayer/application/card-library/add-cards-to-tag';
+import { DeleteTag } from '@quizslayer/application/card-library/delete-tag';
+import {
+  ListCardsToAddToTag,
+  ListTags,
+} from '@quizslayer/application/card-library/queries';
+import { RemoveCardsFromTag } from '@quizslayer/application/card-library/remove-cards-from-tag';
+import { RenameTag } from '@quizslayer/application/card-library/rename-tag';
 import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import { RenameTagDto, TagCardsDto, TagPickerQueryDto } from './dto';
 

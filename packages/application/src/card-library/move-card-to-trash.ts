@@ -1,5 +1,5 @@
-import { type EventPublisher } from '../../shared/application/event-publisher';
-import { type TransactionRunner } from '../../shared/application/transaction-runner';
+import { type EventPublisher } from '../shared/event-publisher';
+import { type TransactionRunner } from '../shared/transaction-runner';
 import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
 import { CardId, UserId } from '@quizslayer/domain/card-library/ids';
 import { CardTags } from './card-tags';

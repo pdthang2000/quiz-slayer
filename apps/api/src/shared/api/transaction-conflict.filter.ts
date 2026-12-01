@@ -6,7 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import { TransactionConflict } from '../application/transaction-conflict';
+import { TransactionConflict } from '@quizslayer/application/shared/transaction-conflict';
 
 /** B-11: retries ran out. 409 so the app says "Try again." instead of a crash. */
 @Catch(TransactionConflict)

@@ -12,8 +12,6 @@ export interface Outbox {
   deliverSoon(): void;
 }
 
-export const OUTBOX = Symbol('Outbox');
-
 /** Reacts to one event type. Runs in its own transaction, together with "delivered". */
 export type OutboxHandler = (event: OutboxEvent) => Promise<void>;
 
@@ -21,5 +19,3 @@ export type OutboxHandler = (event: OutboxEvent) => Promise<void>;
 export interface OutboxHandlers {
   register(type: string, handler: OutboxHandler): void;
 }
-
-export const OUTBOX_HANDLERS = Symbol('OutboxHandlers');

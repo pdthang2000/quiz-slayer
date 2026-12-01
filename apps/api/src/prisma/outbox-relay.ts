@@ -11,7 +11,7 @@ import type {
   OutboxEvent,
   OutboxHandler,
   OutboxHandlers,
-} from '../shared/application/outbox';
+} from '@quizslayer/application/shared/outbox';
 
 /** How often undelivered events are looked for (a crash or a failed handler). */
 const POLL_MS = Number(process.env.OUTBOX_POLL_MS ?? 5_000);

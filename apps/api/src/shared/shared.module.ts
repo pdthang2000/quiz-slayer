@@ -1,12 +1,13 @@
 import { Global, Module } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
-import { EVENT_PUBLISHER } from './application/event-publisher';
+import { EVENT_PUBLISHER } from './shared.tokens';
 import { LoggingEventPublisher } from '../events/logging-event-publisher';
 import { TransactionConflictFilter } from './api/transaction-conflict.filter';
-import { CLOCK, systemClock } from './application/clock';
-import { ID_GENERATOR } from './application/id-generator';
+import { systemClock } from '@quizslayer/application/shared/clock';
+import { CLOCK } from './shared.tokens';
+import { ID_GENERATOR } from './shared.tokens';
 import { nodeIdGenerator } from './node-id-generator';
-import { OUTBOX, OUTBOX_HANDLERS } from './application/outbox';
+import { OUTBOX, OUTBOX_HANDLERS } from './shared.tokens';
 import { OutboxRelay } from '../prisma/outbox-relay';
 
 @Global()

@@ -17,7 +17,7 @@ import {
   type ImportFile,
   ImportQuizSet,
 } from '../src/question-bank/application/import-quiz-set';
-import { CLOCK } from '../src/shared/application/clock';
+import { CLOCK } from '../src/shared/shared.tokens';
 import { resetDb, resetPracticeDb } from './int/db';
 
 const TZ = 'Asia/Ho_Chi_Minh'; // UTC+7

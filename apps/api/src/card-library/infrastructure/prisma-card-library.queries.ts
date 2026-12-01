@@ -11,7 +11,7 @@ import {
   TagWithCount,
   TrashedCardSummary,
   TrashState,
-} from '../application/card-library-queries';
+} from '@quizslayer/application/card-library/card-library-queries';
 import { Card } from '@quizslayer/domain/card-library/card';
 import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import { TagColorKey } from '@quizslayer/domain/card-library/tag-color';

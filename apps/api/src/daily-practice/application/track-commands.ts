@@ -1,7 +1,7 @@
 import { ListQuestionTags } from '../../question-bank/application/queries';
-import { type IdGenerator } from '../../shared/application/id-generator';
-import { type Outbox } from '../../shared/application/outbox';
-import { type TransactionRunner } from '../../shared/application/transaction-runner';
+import { type IdGenerator } from '@quizslayer/application/shared/id-generator';
+import { type Outbox } from '@quizslayer/application/shared/outbox';
+import { type TransactionRunner } from '@quizslayer/application/shared/transaction-runner';
 import { TrackId, type UserId } from '@quizslayer/domain/daily-practice/ids';
 import type { TrackRepository } from '@quizslayer/domain/daily-practice/repositories';
 import { Track } from '@quizslayer/domain/daily-practice/track';

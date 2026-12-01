@@ -1,5 +1,5 @@
 import { Global, Module } from '@nestjs/common';
-import { TRANSACTION_RUNNER } from '../shared/application/transaction-runner';
+import { TRANSACTION_RUNNER } from '../shared/shared.tokens';
 import { PrismaTransactionRunner } from './prisma-transaction-runner';
 import { PrismaService } from './prisma.service';
 

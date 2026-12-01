@@ -6,7 +6,10 @@ import {
   Logger,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import { TagMergeNeedsConfirmation, TrashChanged } from '../application/errors';
+import {
+  TagMergeNeedsConfirmation,
+  TrashChanged,
+} from '@quizslayer/application/card-library/errors';
 import {
   DomainError,
   TagMergeNotAllowed,

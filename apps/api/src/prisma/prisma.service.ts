@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Prisma, PrismaClient } from '@prisma/client';
-import { TransactionConflict } from '../shared/application/transaction-conflict';
+import { TransactionConflict } from '@quizslayer/application/shared/transaction-conflict';
 
 /** B-11: retries after a deadlock or serialization failure, then TransactionConflict. */
 const MAX_RETRIES = 3;

@@ -2,10 +2,10 @@ import {
   GetQuizzesForPractice,
   ListPoolQuizIds,
 } from '../../question-bank/application/queries';
-import { type Clock } from '../../shared/application/clock';
-import { type IdGenerator } from '../../shared/application/id-generator';
-import { type Outbox } from '../../shared/application/outbox';
-import { type TransactionRunner } from '../../shared/application/transaction-runner';
+import { type Clock } from '@quizslayer/application/shared/clock';
+import { type IdGenerator } from '@quizslayer/application/shared/id-generator';
+import { type Outbox } from '@quizslayer/application/shared/outbox';
+import { type TransactionRunner } from '@quizslayer/application/shared/transaction-runner';
 import { DailySession } from '@quizslayer/domain/daily-practice/daily-session';
 import { buildDailySet } from '@quizslayer/domain/daily-practice/daily-set';
 import { TrackIsRemoved } from '@quizslayer/domain/daily-practice/errors';

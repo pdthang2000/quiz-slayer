@@ -6,6 +6,8 @@ import { builtinModules } from 'node:module';
 import tseslint from 'typescript-eslint';
 
 // Prisma stays in infrastructure/; contexts do not reach into each other's domain.
+const CONTEXTS = ['card-library', 'daily-practice', 'question-bank'];
+
 const outsideInfrastructure = [
   {
     group: ['@prisma/*'],
@@ -127,12 +129,14 @@ export default tseslint.config(
         {
           patterns: [
             {
-              group: [
-                '**/application/**',
-                '!**/application/*-queries',
-                '**/api',
-                '**/api/**',
-              ],
+              // A regex: with gitignore-style groups, '!' cannot re-include a file whose parent
+              // folder already matched (e.g. @quizslayer/application/card-library/*-queries).
+              regex: '^(?!.*-queries$).*(^|/)application(/|$)',
+              message:
+                'infrastructure/ may import domain/ and application/*-queries only.',
+            },
+            {
+              group: ['**/api', '**/api/**'],
               message:
                 'infrastructure/ may import domain/ and application/*-queries only.',
             },
@@ -189,4 +193,26 @@ export default tseslint.config(
       ],
     },
   },
+  // Contexts do not import each other's domain, now that it lives in @quizslayer/domain
+  // (ADR-015). A separate rule name, so it adds to the no-restricted-imports blocks above.
+  ...CONTEXTS.map((context) => ({
+    files: [`src/${context}/**/*.ts`],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: CONTEXTS.filter((c) => c !== context).flatMap((c) => [
+                `@quizslayer/domain/${c}`,
+                `@quizslayer/domain/${c}/**`,
+              ]),
+              message:
+                "Contexts talk through public application services or events, never through each other's domain.",
+            },
+          ],
+        },
+      ],
+    },
+  })),
 );

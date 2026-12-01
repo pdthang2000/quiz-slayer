@@ -1,6 +1,6 @@
-import { type EventPublisher } from '../../shared/application/event-publisher';
-import { type TransactionRunner } from '../../shared/application/transaction-runner';
-import { type IdGenerator } from '../../shared/application/id-generator';
+import { type EventPublisher } from '../shared/event-publisher';
+import { type TransactionRunner } from '../shared/transaction-runner';
+import { type IdGenerator } from '../shared/id-generator';
 import { Card } from '@quizslayer/domain/card-library/card';
 import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
 import { CardBack, CardFront } from '@quizslayer/domain/card-library/card-text';

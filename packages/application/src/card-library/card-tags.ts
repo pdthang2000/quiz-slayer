@@ -1,4 +1,4 @@
-import { type IdGenerator } from '../../shared/application/id-generator';
+import { type IdGenerator } from '../shared/id-generator';
 import { Card } from '@quizslayer/domain/card-library/card';
 import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
 import { TooManyTags } from '@quizslayer/domain/card-library/errors';

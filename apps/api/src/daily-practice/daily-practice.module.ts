@@ -2,10 +2,8 @@ import { Inject, Module, type OnModuleInit } from '@nestjs/common';
 import { APP_FILTER } from '@nestjs/core';
 import { CardLibraryModule } from '../card-library/card-library.module';
 import { QuestionBankModule } from '../question-bank/question-bank.module';
-import {
-  OUTBOX_HANDLERS,
-  type OutboxHandlers,
-} from '../shared/application/outbox';
+import { type OutboxHandlers } from '@quizslayer/application/shared/outbox';
+import { OUTBOX_HANDLERS } from '../shared/shared.tokens';
 import { PracticeController } from './api/practice.controller';
 import { PracticeErrorFilter } from './api/practice-error.filter';
 import { AnswerQuiz } from './application/answer-quiz';
@@ -44,16 +42,16 @@ import {
   PrismaTrackRepository,
 } from './infrastructure/prisma-practice.repositories';
 import { useCase } from '../shared/use-case.provider';
-import { CLOCK } from '../shared/application/clock';
-import { ID_GENERATOR } from '../shared/application/id-generator';
-import { OUTBOX } from '../shared/application/outbox';
-import { TRANSACTION_RUNNER } from '../shared/application/transaction-runner';
+import { CLOCK } from '../shared/shared.tokens';
+import { ID_GENERATOR } from '../shared/shared.tokens';
+import { OUTBOX } from '../shared/shared.tokens';
+import { TRANSACTION_RUNNER } from '../shared/shared.tokens';
 import {
   GetQuizzesForPractice,
   ListPoolQuizIds,
   ListQuestionTags,
 } from '../question-bank/application/queries';
-import { CreateCard } from '../card-library/application/create-card';
+import { CreateCard } from '@quizslayer/application/card-library/create-card';
 
 /** Daily Practice (core). ADR-013. Uses Question Bank (pools) and Card Library (createCard). */
 @Module({

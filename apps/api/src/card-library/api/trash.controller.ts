@@ -11,10 +11,10 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from '../../shared/api/current-user.decorator';
 import { IfMatchVersion } from '../../shared/api/if-match-version.decorator';
-import { DeleteCardPermanently } from '../application/delete-card-permanently';
-import { EmptyTrash } from '../application/empty-trash';
-import { ListTrash } from '../application/queries';
-import { RestoreCard } from '../application/restore-card';
+import { DeleteCardPermanently } from '@quizslayer/application/card-library/delete-card-permanently';
+import { EmptyTrash } from '@quizslayer/application/card-library/empty-trash';
+import { ListTrash } from '@quizslayer/application/card-library/queries';
+import { RestoreCard } from '@quizslayer/application/card-library/restore-card';
 import { CardId, UserId } from '@quizslayer/domain/card-library/ids';
 import { EmptyTrashDto, TrashQueryDto } from './dto';
 

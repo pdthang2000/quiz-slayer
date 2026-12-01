@@ -11,16 +11,16 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from '../../shared/api/current-user.decorator';
 import { IfMatchVersion } from '../../shared/api/if-match-version.decorator';
-import { CreateCard } from '../application/create-card';
-import { EditCard } from '../application/edit-card';
-import { MoveCardToTrash } from '../application/move-card-to-trash';
+import { CreateCard } from '@quizslayer/application/card-library/create-card';
+import { EditCard } from '@quizslayer/application/card-library/edit-card';
+import { MoveCardToTrash } from '@quizslayer/application/card-library/move-card-to-trash';
 import {
   GetCard,
   GetCardsByIds,
   ListCards,
   ListStudyCardIds,
   ListTagsOfCard,
-} from '../application/queries';
+} from '@quizslayer/application/card-library/queries';
 import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import {
   CardIdsQueryDto,

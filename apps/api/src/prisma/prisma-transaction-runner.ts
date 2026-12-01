@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { TransactionRunner } from '../shared/application/transaction-runner';
+import { TransactionRunner } from '@quizslayer/application/shared/transaction-runner';
 import { PrismaService } from './prisma.service';
 
 @Injectable()

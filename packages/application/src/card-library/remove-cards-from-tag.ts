@@ -1,5 +1,5 @@
-import { type EventPublisher } from '../../shared/application/event-publisher';
-import { type TransactionRunner } from '../../shared/application/transaction-runner';
+import { type EventPublisher } from '../shared/event-publisher';
+import { type TransactionRunner } from '../shared/transaction-runner';
 import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
 import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import type { TagRepository } from '@quizslayer/domain/card-library/tag-repository';
@@ -8,10 +8,10 @@ import { changeTagMembership } from './tag-membership';
 import type { CardVersion, TagVersion } from './versions';
 
 /**
- * CARDTAG-08: the tag's card picker adds several cards to the tag, all or nothing (ADR-011).
- * Each card sends the version the picker showed (CARD-08). A full card → TooManyTags naming it.
+ * CARDTAG-07: the tag's card list removes cards from the tag (✕ or ticked), all or nothing (ADR-011).
+ * Only this tag is removed (CARDTAG-01). Each card sends the version the list showed (CARD-08).
  */
-export class AddCardsToTag {
+export class RemoveCardsFromTag {
   constructor(
     private readonly transactions: TransactionRunner,
     private readonly cards: CardRepository,
@@ -34,7 +34,7 @@ export class AddCardsToTag {
       cardTags: this.cardTags,
     };
     return changeTagMembership(deps, input, (card, tagId) =>
-      card.addTag(tagId),
+      card.removeTag(tagId),
     );
   }
 }
