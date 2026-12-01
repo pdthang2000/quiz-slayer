@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-01 — Daily Practice: answer feedback for color blindness, Edit then save
+- Jackkie (red-green color blind) could not tell the right and wrong answer apart. DP-71 (confirmed): answer rows are marked "✓ Correct answer" / "✗ Your answer" / "✓ Your answer" besides the colors; colors are light green and deep red, far apart in lightness. Options were shown side by side with a color-blindness simulation; Jackkie picked "deeper red, lighter green + tick and X".
+- DP-70 (confirmed): two buttons under a question that can be saved: "Save as card" (at once, DP-64 unchanged) and "Edit, then save" (always opens the card editor). The session view sends a new `draft` field whenever a card can be saved; `cardDraft` keeps its meaning for older app builds.
+- Q-30 (provisional, built option a): the button and row words.
+- Bug: the session's "4 / 10" counter (DP-18) was hidden behind the iOS header; it is now the first row of the scroll view. Layout gotcha added to both apps' CLAUDE.md.
+
 ## 2026-12-01 — Offline app Phase O1: the logic lives in packages/
 - No rule changed. The domain of all three contexts moved to `packages/domain`, their use cases, query interfaces and the shared ports to `packages/application` (ADR-015). `apps/api/src` keeps only `api/`, `infrastructure/`, the Nest modules, DI tokens and Node adapters.
 - New port `IdGenerator` (new ids without `node:crypto`). Use cases are plain classes without Nest decorators; Nest wires them with `useCase(Class, [deps])`.

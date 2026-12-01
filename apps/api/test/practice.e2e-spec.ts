@@ -903,6 +903,28 @@ describe('Daily Practice (e2e)', () => {
         ).toBeUndefined();
       });
 
+      it('DP-70: a card that fits also offers its filled-in content, and saves with edits', async () => {
+        const { session, questionId } = await answeredWrong();
+        const q = shown(await read(session.id), questionId);
+        expect(q?.cardDraft).toBeUndefined(); // one tap still saves it (DP-64)
+        expect(q?.draft).toMatchObject({
+          front: expect.any(String),
+          back: expect.any(String),
+          tagName: 'HSK4',
+        });
+        const res = await http()
+          .post(
+            `/practice/sessions/${session.id}/questions/${questionId}/save-as-card`,
+          )
+          .send({ front: 'my front', back: 'my back', tagNames: ['HSK4'] })
+          .expect(201);
+        const card = await http().get(`/cards/${res.body.cardId}`).expect(200);
+        expect(card.body).toMatchObject({ front: 'my front', back: 'my back' });
+        expect(shown(await read(session.id), questionId)?.savedAsCard).toBe(
+          true,
+        );
+      });
+
       it('DP-64: without edits it is refused like any card that is too long, and nothing is saved', async () => {
         const { session, questionId, save } = await tooLong();
         const res = await save().expect(400);

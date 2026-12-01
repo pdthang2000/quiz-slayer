@@ -10,8 +10,8 @@ type Props = {
   /** While not answered: the choice picked per question (index), or undefined. */
   selected?: (number | undefined)[];
   onSelect?: (question: number, choice: number) => void;
-  /** DP-10, DP-40: "Save as card" on a wrong single text question. */
-  onSaveAsCard?: (questionId: string) => void;
+  /** DP-10, DP-40, DP-70: "Save as card" (edit = false) or "Edit, then save" (edit = true). */
+  onSaveAsCard?: (questionId: string, edit: boolean) => void;
   saving?: boolean;
   /** DP-45: notes show once a question is answered, on this session. */
   sessionId?: string;
@@ -60,15 +60,25 @@ export function QuizCard({
             {question.choices.map((choice, ci) => {
               const isPicked = feedback ? feedback.chosen === ci : selected[qi] === ci;
               const isKey = feedback?.correctChoice === ci;
+              // DP-71: colors plus a ✓ / ✗ mark, never color alone.
+              const mark = !feedback
+                ? null
+                : isKey
+                  ? { text: t(isPicked ? 'practice.markYoursRight' : 'practice.markCorrect'), color: colors.answerRightText }
+                  : isPicked
+                    ? { text: t('practice.markYoursWrong'), color: colors.answerWrong }
+                    : null;
               const border = feedback
                 ? isKey
-                  ? colors.success
+                  ? colors.answerRight
                   : isPicked
-                    ? colors.danger
+                    ? colors.answerWrong
                     : colors.border
                 : isPicked
                   ? colors.primary
                   : colors.border;
+              const background =
+                feedback && isKey ? colors.answerRightBg : feedback && isPicked ? colors.answerWrongBg : colors.surface;
               return (
                 <Pressable
                   key={ci}
@@ -77,18 +87,25 @@ export function QuizCard({
                   accessibilityRole="radio"
                   accessibilityState={{ selected: isPicked, disabled: !!feedback }}
                   testID={`choice-${question.id}-${ci}`}
-                  style={[styles.choice, { borderColor: border, backgroundColor: colors.surface }]}
+                  style={[styles.choice, { borderColor: border, backgroundColor: background }]}
                 >
                   <Text style={[styles.choiceText, { color: colors.text }]}>
                     {'ABCDEF'[ci]}  {choice}
                   </Text>
+                  {mark ? (
+                    <Text style={[styles.mark, { color: mark.color }]} testID={`mark-${question.id}-${ci}`}>
+                      {mark.text}
+                    </Text>
+                  ) : null}
                 </Pressable>
               );
             })}
 
             {feedback ? (
               <View style={styles.feedback} testID={`feedback-${question.id}`}>
-                <Text style={[styles.verdict, { color: feedback.correct ? colors.success : colors.danger }]}>
+                <Text
+                  style={[styles.verdict, { color: feedback.correct ? colors.answerRightText : colors.answerWrong }]}
+                >
                   {feedback.correct ? t('practice.correct') : t('practice.wrong')}
                 </Text>
                 {!feedback.correct ? (
@@ -104,14 +121,27 @@ export function QuizCard({
                     {t('practice.saved')}
                   </Text>
                 ) : feedback.canSaveAsCard && onSaveAsCard ? (
-                  <Pressable
-                    onPress={() => onSaveAsCard(question.id)}
-                    disabled={saving}
-                    accessibilityRole="button"
-                    testID={`save-as-card-${question.id}`}
-                  >
-                    <Text style={[styles.link, { color: colors.primary }]}>{t('practice.saveAsCard')}</Text>
-                  </Pressable>
+                  // DP-70: save at once, or open the card editor first.
+                  <View style={styles.saveRow}>
+                    <Pressable
+                      onPress={() => onSaveAsCard(question.id, false)}
+                      disabled={saving}
+                      accessibilityRole="button"
+                      testID={`save-as-card-${question.id}`}
+                      style={[styles.saveButton, { backgroundColor: colors.primary, borderColor: colors.primary }]}
+                    >
+                      <Text style={[styles.saveText, { color: colors.onPrimary }]}>{t('practice.saveAsCard')}</Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={() => onSaveAsCard(question.id, true)}
+                      disabled={saving}
+                      accessibilityRole="button"
+                      testID={`edit-then-save-${question.id}`}
+                      style={[styles.saveButton, { borderColor: colors.primary }]}
+                    >
+                      <Text style={[styles.saveText, { color: colors.primary }]}>{t('practice.editThenSave')}</Text>
+                    </Pressable>
+                  </View>
                 ) : null}
                 {sessionId && onNoteTyping ? (
                   <NoteBox
@@ -137,8 +167,21 @@ const styles = StyleSheet.create({
   question: { gap: spacing.sm },
   image: { width: '100%', height: 200 },
   text: { fontSize: 19, fontWeight: '600', marginBottom: spacing.xs },
-  choice: { borderWidth: 2, borderRadius: 12, padding: spacing.md },
-  choiceText: { fontSize: 17 },
+  choice: {
+    borderWidth: 2,
+    borderRadius: 12,
+    padding: spacing.md,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  choiceText: { fontSize: 17, flexShrink: 1 },
+  mark: { fontSize: 14, fontWeight: '700' },
+  saveRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginTop: spacing.xs },
+  saveButton: { borderWidth: 1.5, borderRadius: 10, paddingVertical: spacing.sm, paddingHorizontal: spacing.md },
+  saveText: { fontSize: 15, fontWeight: '600' },
   feedback: { gap: spacing.xs, marginTop: spacing.xs },
   verdict: { fontSize: 16, fontWeight: '700' },
   saved: { fontSize: 16, fontWeight: '600' },

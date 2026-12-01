@@ -35,6 +35,8 @@ export type AnsweredQuestionView = {
    * Absent = one tap saves.
    */
   cardDraft?: CardDraft;
+  /** DP-70: whenever the question can be saved as a card: "Edit, then save" opens the editor with this. */
+  draft?: CardDraft;
   /** DP-45, DP-48: the latest note; null = none. */
   note: string | null;
   /** DP-50: sent back when saving the note; 0 = no note stored yet. */
@@ -145,6 +147,7 @@ export function toSessionView(
               canSaveAsCard,
               savedAsCard: s.isSavedAsCard(f.questionId),
               cardDraft: draft && !cardFits(draft) ? draft : undefined,
+              draft: draft ?? undefined,
               note: note?.text ?? null,
               noteVersion: note?.version ?? 0,
             };

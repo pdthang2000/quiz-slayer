@@ -25,13 +25,15 @@ import { formatCount, practiceKeys, textLength, useSession } from './hooks';
 const FRONT_MAX = 500;
 const BACK_MAX = 3000;
 
-/** DP-64: the card editor for a card too long to save with one tap. */
+/** DP-64, DP-70: the card editor, for a card too long to save with one tap or by "Edit, then save". */
 export function SaveCardEditor({ sessionId, questionId }: { sessionId: string; questionId: string }) {
   const { colors } = useTheme();
   const session = useSession(sessionId);
-  const draft = session.data?.quizzes
+  const found = session.data?.quizzes
     .flatMap((q) => q.answer?.questions ?? [])
-    .find((q) => q.questionId === questionId)?.cardDraft;
+    .find((q) => q.questionId === questionId);
+  // DP-70: `draft` is there whenever it can be saved; `cardDraft` only when too long (older API).
+  const draft = found?.draft ?? found?.cardDraft;
 
   // Nothing to edit any more (e.g. saved on another device): back to the quiz.
   const gone = session.isError || (!!session.data && !draft);

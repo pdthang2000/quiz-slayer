@@ -130,11 +130,12 @@ export function SessionView({ id, onClose }: { id: string; onClose: () => void }
       : s.quizzes.find((q) => !q.answer);
 
   // DP-64: a card that fits saves with one tap; one that doesn't opens the card editor.
-  const onSaveAsCard = (questionId: string) => {
+  // DP-70: "Edit, then save" always opens the card editor.
+  const onSaveAsCard = (questionId: string, edit: boolean) => {
     const question = s.quizzes
       .flatMap((q) => q.answer?.questions ?? [])
       .find((q) => q.questionId === questionId);
-    if (question?.cardDraft) {
+    if (edit || question?.cardDraft) {
       router.push({ pathname: '/practice/save-card', params: { sessionId: id, questionId } });
     } else saveAsCard.mutate(questionId);
   };
@@ -157,16 +158,17 @@ export function SessionView({ id, onClose }: { id: string; onClose: () => void }
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <View style={styles.header}>
-        <Text style={[styles.progress, { color: colors.text }]} testID="session-progress">
-          {t('practice.progress', { answered: position, total: s.progress.total })}
-        </Text>
-        <Text style={[styles.tag, { color: colors.textMuted }]}>#{s.tagName}</Text>
-      </View>
       <ScrollView
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.body}
       >
+        {/* DP-18: first row of the scroll view, so it starts below the iOS header (Layout gotchas). */}
+        <View style={styles.header}>
+          <Text style={[styles.progress, { color: colors.text }]} testID="session-progress">
+            {t('practice.progress', { answered: position, total: s.progress.total })}
+          </Text>
+          <Text style={[styles.tag, { color: colors.textMuted }]}>#{s.tagName}</Text>
+        </View>
         {s.short && s.progress.answered === 0 ? (
           <Text style={[styles.banner, { color: colors.text, backgroundColor: colors.surfaceMuted }]} testID="short-banner">
             {t('practice.short', { count: s.progress.total })}
@@ -227,7 +229,7 @@ function ResultView({
 }: {
   session: DailySession;
   onClose: () => void;
-  onSaveAsCard: (questionId: string) => void;
+  onSaveAsCard: (questionId: string, edit: boolean) => void;
   saving: boolean;
   onNoteTyping: (questionId: string, typing: boolean) => void;
 }) {
@@ -279,12 +281,7 @@ function ResultView({
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-  },
+  header: { flexDirection: 'row', justifyContent: 'space-between' },
   progress: { fontSize: 17, fontWeight: '700' },
   tag: { fontSize: 15 },
   body: { padding: spacing.lg, gap: spacing.lg, paddingBottom: spacing.xl * 2 },

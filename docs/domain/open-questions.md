@@ -158,6 +158,7 @@ Status: `open` / `answered` (move the answer into the context file, then mark an
 | T-a | Question tags vs Card tags | answered: same rules, separate list → QB-07 |
 | T-b | A track = one tag, or a combination of tags? | answered: one tag per track; must-have / must-not-have filters later → DP-11, B-16 |
 | T-c | Tags on a group or on each question? | answered: on the group → QB-08 |
+| Q-30 | DP-70, DP-71: the words on the two buttons under a wrong answer, and on the answer rows ("✓ Correct answer", "✗ Your answer"). Options: (a) "Save as card" / "Edit, then save", (b) "Save card" / "Customize…", (c) other. | provisional, built: (a) — Jackkie to confirm |
 
 ## Offline app (plan-offline.md, ADR-015..017)
 Asked 2026-11-28. Jackkie asked Claude to choose (2026-11-28); the answers are provisional until he confirms. Jackkie decided the same day: logic shared in `packages/domain`, SQLite wrapper only in `apps/offline`, data forked from Postgres after the one-time import.

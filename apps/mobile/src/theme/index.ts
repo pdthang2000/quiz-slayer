@@ -14,6 +14,13 @@ const light = {
   onPrimary: '#FFFFFF',
   danger: '#C92A2A',
   success: '#2B8A3E',
+  // DP-71: answer feedback. Light green vs deep red, far apart in lightness (red-green color
+  // blindness); the rows also carry ✓ / ✗ words, so color is never the only signal.
+  answerRight: '#40C057',
+  answerRightBg: '#EBFBEE',
+  answerRightText: '#2B8A3E',
+  answerWrong: '#8E1B1B',
+  answerWrongBg: '#F8E3E3',
   toast: '#1F2229',
   onToast: '#FFFFFF',
 };
@@ -29,6 +36,11 @@ const dark: typeof light = {
   onPrimary: '#0F1115',
   danger: '#FF8787',
   success: '#69DB7C',
+  answerRight: '#8CE99A',
+  answerRightBg: '#1D3524',
+  answerRightText: '#8CE99A',
+  answerWrong: '#E03131',
+  answerWrongBg: '#3B1416',
   toast: '#ECEEF2',
   onToast: '#16181D',
 };

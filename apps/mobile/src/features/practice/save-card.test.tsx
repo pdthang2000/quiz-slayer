@@ -78,6 +78,28 @@ async function open(...args: [CardDraft?] | [undefined]) {
   return api;
 }
 
+describe('DP-70: Edit, then save', () => {
+  it('DP-70: the editor opens filled in from `draft` when the card fits (no cardDraft)', async () => {
+    const fits = { front: 'short front', back: 'short back', tagName: 'HSK4' };
+    const body = session(undefined);
+    body.quizzes[0].answer!.questions[0].draft = fits;
+    fakeApi([
+      { method: 'GET', path: /^\/practice\/sessions\/s1$/, reply: { body } },
+      { method: 'GET', path: /^\/tags/, reply: { body: [] } },
+    ]);
+    await renderRouter(
+      { _layout: Layout, index: () => <Text>quiz</Text>, 'practice/save-card': SaveCardScreen },
+      { initialUrl: '/' },
+    );
+    await act(() =>
+      router.push({ pathname: '/practice/save-card', params: { sessionId: 's1', questionId: 'a-q' } }),
+    );
+    expect(await screen.findByTestId('front')).toBeTruthy();
+    expect(screen.getByTestId('front').props.value).toBe('short front');
+    expect(screen.getByTestId('back').props.value).toBe('short back');
+  });
+});
+
 describe('DP-64: the Save as card editor', () => {
   it('DP-64: opens titled "Save as card", filled in with front, back and the tag', async () => {
     await open();

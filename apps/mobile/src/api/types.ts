@@ -99,6 +99,8 @@ export type AnsweredQuestion = {
   savedAsCard: boolean;
   /** DP-64: present when the card doesn't fit; Save as card opens the editor with it. */
   cardDraft?: CardDraft;
+  /** DP-70: present whenever it can be saved as a card; "Edit, then save" opens the editor with it. */
+  draft?: CardDraft;
   /** DP-45, DP-48: the latest note. */
   note: string | null;
   /** DP-50: sent back when saving the note. */

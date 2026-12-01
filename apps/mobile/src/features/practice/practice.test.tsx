@@ -684,6 +684,30 @@ describe('Notes', () => {
     });
     expect(calls.some((c) => c.method === 'POST')).toBe(false);
   });
+
+  it('DP-70: "Edit, then save" opens the card editor even when the card fits, and saves nothing yet', async () => {
+    const { calls } = await openSession(session([answered(single('a'), 1)]));
+    expect(screen.getByTestId('save-as-card-a-q')).toBeTruthy();
+    await press('edit-then-save-a-q');
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/practice/save-card',
+      params: { sessionId: 's1', questionId: 'a-q' },
+    });
+    expect(calls.some((c) => c.method === 'POST')).toBe(false);
+  });
+
+  it('DP-71: a wrong pick is marked "✗ Your answer" and the key "✓ Correct answer", not by color alone', async () => {
+    await openSession(session([answered(single('a'), 1)]));
+    expect(screen.getByTestId('mark-a-q-1').props.children).toBe('✗ Your answer');
+    expect(screen.getByTestId('mark-a-q-0').props.children).toBe('✓ Correct answer');
+    expect(screen.queryByTestId('mark-a-q-2')).toBeNull();
+  });
+
+  it('DP-71: a right pick is marked "✓ Your answer"', async () => {
+    await openSession(session([answered(single('a'), 0)]));
+    expect(screen.getByTestId('mark-a-q-0').props.children).toBe('✓ Your answer');
+    expect(screen.queryByTestId('mark-a-q-1')).toBeNull();
+  });
 });
 
 describe('Tracks', () => {
