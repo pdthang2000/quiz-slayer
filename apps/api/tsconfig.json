@@ -20,6 +20,20 @@
     "noImplicitOverride": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@quizslayer/domain": [
+        "../../packages/domain/src"
+      ],
+      "@quizslayer/domain/*": [
+        "../../packages/domain/src/*"
+      ],
+      "@quizslayer/application": [
+        "../../packages/application/src"
+      ],
+      "@quizslayer/application/*": [
+        "../../packages/application/src/*"
+      ]
+    }
   }
 }

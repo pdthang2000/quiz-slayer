@@ -38,8 +38,17 @@ function* specFiles(dir) {
 // A test may name several rules: it('TRASH-05, TRASH-14: ...').
 const testName = /\b(?:it|test)(?:\.\w+)?\(\s*['"`]([A-Z]+-\d+(?:, [A-Z]+-\d+)*):/g;
 const tests = new Map();
-// The API's specs, plus the mobile app's tests (UI rules, apps/mobile/src/**/*.test.ts(x)).
-for (const dir of ['src', 'test', '../mobile/src']) {
+// The API's specs, the shared core's specs (packages/*, ADR-015), and the apps' tests
+// (UI rules, apps/mobile/src and apps/offline/src **/*.test.ts(x)).
+const testDirs = [
+  'src',
+  'test',
+  '../../packages/domain/src',
+  '../../packages/application/src',
+  '../mobile/src',
+  '../offline/src',
+];
+for (const dir of testDirs) {
   for (const file of specFiles(join(apiRoot, dir))) {
     for (const [, list] of readFileSync(file, 'utf8').matchAll(testName)) {
       for (const id of list.split(', ')) {

@@ -1,4 +1,14 @@
 {
   "extends": "./tsconfig.json",
-  "exclude": ["node_modules", "test", "prisma", "dist", "**/*spec.ts", "**/*.int.ts"]
+  "exclude": [
+    "node_modules",
+    "test",
+    "prisma",
+    "dist",
+    "**/*spec.ts",
+    "**/*.int.ts"
+  ],
+  "compilerOptions": {
+    "paths": {}
+  }
 }

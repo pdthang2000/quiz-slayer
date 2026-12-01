@@ -33,7 +33,7 @@ int_db_reachable() {
 }
 
 needs_int=false
-if touches '^apps/api/(prisma/|src/prisma/|src/events/|src/(.*/)?infrastructure/|src/.*/domain/events\.ts$|src/shared/application/(outbox|event-publisher)\.ts$)'; then
+if touches '^apps/api/(prisma/|src/prisma/|src/events/|src/(.*/)?infrastructure/|src/.*/domain/events\.ts$|src/shared/application/(outbox|event-publisher)\.ts$)|^packages/(domain/src/.*/events|application/src/shared/(outbox|event-publisher))\.ts$'; then
   needs_int=true
   if ! int_db_reachable; then
     echo 'pre-commit: Postgres is not reachable, and the staged files need the integration tests. Start it with: docker compose up -d' >&2
@@ -41,7 +41,16 @@ if touches '^apps/api/(prisma/|src/prisma/|src/events/|src/(.*/)?infrastructure/
   fi
 fi
 
-if touches '^apps/api/'; then
+if touches '^packages/'; then
+  for pkg in domain application; do
+    step "$pkg: lint";       pnpm --filter "@quizslayer/$pkg" lint
+    step "$pkg: typecheck";  pnpm --filter "@quizslayer/$pkg" typecheck
+    step "$pkg: unit tests"; pnpm --filter "@quizslayer/$pkg" test --silent
+  done
+fi
+
+# The API runs the shared core, so a change in packages/ re-checks the API too (ADR-015).
+if touches '^(apps/api/|packages/)'; then
   step 'api: lint';       pnpm --filter @quizslayer/api lint
   step 'api: tsc';        pnpm --filter @quizslayer/api exec tsc --noEmit
   step 'api: unit tests'; pnpm --filter @quizslayer/api test --silent
@@ -57,7 +66,13 @@ if touches '^apps/mobile/'; then
   step 'mobile: tests';     pnpm --filter @quizslayer/mobile test --silent
 fi
 
-if touches '^(apps/|docs/domain/contexts/)'; then
+if touches '^(apps/offline/|packages/)'; then
+  step 'offline: lint';      pnpm --filter @quizslayer/offline lint
+  step 'offline: typecheck'; pnpm --filter @quizslayer/offline typecheck
+  step 'offline: tests';     pnpm --filter @quizslayer/offline test --silent
+fi
+
+if touches '^(apps/|packages/|docs/domain/contexts/)'; then
   step 'rules:coverage'   # fails only on a rule ID that is in no context doc
   pnpm -s rules:coverage
 fi
