@@ -1,9 +1,5 @@
 {
-  "moduleFileExtensions": [
-    "js",
-    "json",
-    "ts"
-  ],
+  "moduleFileExtensions": ["js", "json", "ts"],
   "rootDir": "..",
   "testRegex": ".*\\.int-spec\\.ts$",
   "transform": {
@@ -11,9 +7,7 @@
   },
   "testEnvironment": "node",
   "globalSetup": "<rootDir>/test/int/global-setup.ts",
-  "setupFiles": [
-    "<rootDir>/test/int/env.ts"
-  ],
+  "setupFiles": ["<rootDir>/test/int/env.ts"],
   "moduleNameMapper": {
     "^@quizslayer/(domain|application)$": "<rootDir>/../../packages/$1/src",
     "^@quizslayer/(domain|application)/(.*)$": "<rootDir>/../../packages/$1/src/$2"

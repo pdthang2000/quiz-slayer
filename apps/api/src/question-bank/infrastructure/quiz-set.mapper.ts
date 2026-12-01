@@ -1,7 +1,16 @@
 import { Prisma, QuizKind as DbKind } from '@prisma/client';
-import { QuestionId, QuizId, QuizSetId, UserId } from '../domain/ids';
-import type { QuizKind } from '../domain/quiz-kind';
-import { type Question, type Quiz, QuizSet } from '../domain/quiz-set';
+import {
+  QuestionId,
+  QuizId,
+  QuizSetId,
+  UserId,
+} from '@quizslayer/domain/question-bank/ids';
+import type { QuizKind } from '@quizslayer/domain/question-bank/quiz-kind';
+import {
+  type Question,
+  type Quiz,
+  QuizSet,
+} from '@quizslayer/domain/question-bank/quiz-set';
 
 export const quizSetInclude = {
   quizzes: {

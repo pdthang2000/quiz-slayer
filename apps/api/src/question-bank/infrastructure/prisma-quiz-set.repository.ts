@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
-import type { QuizSetId, UserId } from '../domain/ids';
-import type { QuizSet } from '../domain/quiz-set';
-import type { QuizSetRepository } from '../domain/quiz-set-repository';
+import type { QuizSetId, UserId } from '@quizslayer/domain/question-bank/ids';
+import type { QuizSet } from '@quizslayer/domain/question-bank/quiz-set';
+import type { QuizSetRepository } from '@quizslayer/domain/question-bank/quiz-set-repository';
 import { quizSetInclude, toDbKind, toQuizSet } from './quiz-set.mapper';
 
 @Injectable()

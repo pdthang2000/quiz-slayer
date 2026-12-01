@@ -1,5 +1,5 @@
-import { type QuizId, UserId } from '../domain/ids';
-import type { QuizKind } from '../domain/quiz-kind';
+import { type QuizId, UserId } from '@quizslayer/domain/question-bank/ids';
+import type { QuizKind } from '@quizslayer/domain/question-bank/quiz-kind';
 import type {
   QuestionBankQueries,
   QuestionTagWithCount,

@@ -1,12 +1,22 @@
 import { ListQuestionTags } from '../../question-bank/application/queries';
 import { type Clock } from '../../shared/application/clock';
-import type { DailySessionId, TrackId, UserId } from '../domain/ids';
-import { checkTimeZone, LocalDate } from '../domain/local-date';
+import type {
+  DailySessionId,
+  TrackId,
+  UserId,
+} from '@quizslayer/domain/daily-practice/ids';
+import {
+  checkTimeZone,
+  LocalDate,
+} from '@quizslayer/domain/daily-practice/local-date';
 import type {
   DailySessionRepository,
   TrackRepository,
-} from '../domain/repositories';
-import { bestStreak, streakLength } from '../domain/streak';
+} from '@quizslayer/domain/daily-practice/repositories';
+import {
+  bestStreak,
+  streakLength,
+} from '@quizslayer/domain/daily-practice/streak';
 import type { DailyPracticeQueries } from './daily-practice-queries';
 import { DailySessionNotFound, TrackNotFound } from './errors';
 import { SessionReader } from './session-reader';

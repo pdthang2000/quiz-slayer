@@ -1,10 +1,14 @@
 import { CreateCard } from '../../card-library/application/create-card';
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
-import type { DailySessionId, QuestionId, UserId } from '../domain/ids';
+import type {
+  DailySessionId,
+  QuestionId,
+  UserId,
+} from '@quizslayer/domain/daily-practice/ids';
 import type {
   DailySessionRepository,
   QuestionNoteRepository,
-} from '../domain/repositories';
+} from '@quizslayer/domain/daily-practice/repositories';
 import { DailySessionNotFound } from './errors';
 
 /**

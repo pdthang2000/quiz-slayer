@@ -4,7 +4,15 @@
     "strict": true,
     "types": [
       "jest"
-    ]
+    ],
+    "paths": {
+      "@quizslayer/domain": [
+        "../../packages/domain/src"
+      ],
+      "@quizslayer/domain/*": [
+        "../../packages/domain/src/*"
+      ]
+    }
   },
   "include": [
     "**/*.ts",

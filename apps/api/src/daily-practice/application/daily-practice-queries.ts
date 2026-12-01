@@ -1,7 +1,7 @@
-import type { DailySession } from '../domain/daily-session';
-import type { TrackId, UserId } from '../domain/ids';
-import type { LocalDate } from '../domain/local-date';
-import type { Track } from '../domain/track';
+import type { DailySession } from '@quizslayer/domain/daily-practice/daily-session';
+import type { TrackId, UserId } from '@quizslayer/domain/daily-practice/ids';
+import type { LocalDate } from '@quizslayer/domain/daily-practice/local-date';
+import type { Track } from '@quizslayer/domain/daily-practice/track';
 
 // Read port for screens. Infrastructure implements it; it is the only part of
 // application/ that infrastructure may import (CLAUDE.md).

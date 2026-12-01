@@ -7,7 +7,7 @@ import {
   type ImportFile,
   ImportQuizSet,
 } from '../../src/question-bank/application/import-quiz-set';
-import { QuizId, UserId } from '../../src/question-bank/domain/ids';
+import { QuizId, UserId } from '@quizslayer/domain/question-bank/ids';
 import { PrismaQuestionBankQueries } from '../../src/question-bank/infrastructure/prisma-question-bank.queries';
 import { OutboxRelay } from '../../src/prisma/outbox-relay';
 import { nodeIdGenerator } from '../../src/shared/node-id-generator';

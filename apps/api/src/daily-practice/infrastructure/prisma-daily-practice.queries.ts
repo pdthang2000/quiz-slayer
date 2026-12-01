@@ -4,10 +4,10 @@ import type {
   DailyPracticeQueries,
   FinishedDay,
 } from '../application/daily-practice-queries';
-import type { DailySession } from '../domain/daily-session';
-import { TrackId, type UserId } from '../domain/ids';
-import type { LocalDate } from '../domain/local-date';
-import type { Track } from '../domain/track';
+import type { DailySession } from '@quizslayer/domain/daily-practice/daily-session';
+import { TrackId, type UserId } from '@quizslayer/domain/daily-practice/ids';
+import type { LocalDate } from '@quizslayer/domain/daily-practice/local-date';
+import type { Track } from '@quizslayer/domain/daily-practice/track';
 import { toDailySession, toDbDate, toLocalDate, toTrack } from './mappers';
 
 @Injectable()

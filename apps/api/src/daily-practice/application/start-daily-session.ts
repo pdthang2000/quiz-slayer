@@ -6,23 +6,26 @@ import { type Clock } from '../../shared/application/clock';
 import { type IdGenerator } from '../../shared/application/id-generator';
 import { type Outbox } from '../../shared/application/outbox';
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
-import { DailySession } from '../domain/daily-session';
-import { buildDailySet } from '../domain/daily-set';
-import { TrackIsRemoved } from '../domain/errors';
+import { DailySession } from '@quizslayer/domain/daily-practice/daily-session';
+import { buildDailySet } from '@quizslayer/domain/daily-practice/daily-set';
+import { TrackIsRemoved } from '@quizslayer/domain/daily-practice/errors';
 import {
   DailySessionId,
   QuestionId,
   QuizId,
   type TrackId,
   type UserId,
-} from '../domain/ids';
-import { checkTimeZone, LocalDate } from '../domain/local-date';
-import type { QuizSnapshot } from '../domain/quiz-snapshot';
+} from '@quizslayer/domain/daily-practice/ids';
+import {
+  checkTimeZone,
+  LocalDate,
+} from '@quizslayer/domain/daily-practice/local-date';
+import type { QuizSnapshot } from '@quizslayer/domain/daily-practice/quiz-snapshot';
 import type {
   DailySessionRepository,
   QuizProgressRepository,
   TrackRepository,
-} from '../domain/repositories';
+} from '@quizslayer/domain/daily-practice/repositories';
 import { TrackNotFound } from './errors';
 import { SessionReader } from './session-reader';
 import type { DailySessionView } from './views';

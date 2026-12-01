@@ -1,9 +1,5 @@
 {
-  "moduleFileExtensions": [
-    "js",
-    "json",
-    "ts"
-  ],
+  "moduleFileExtensions": ["js", "json", "ts"],
   "rootDir": ".",
   "testEnvironment": "node",
   "testRegex": ".e2e-spec.ts$",
@@ -11,9 +7,7 @@
     "^.+\\.(t|j)s$": "ts-jest"
   },
   "globalSetup": "<rootDir>/int/global-setup.ts",
-  "setupFiles": [
-    "<rootDir>/int/env.ts"
-  ],
+  "setupFiles": ["<rootDir>/int/env.ts"],
   "moduleNameMapper": {
     "^@quizslayer/(domain|application)$": "<rootDir>/../../../packages/$1/src",
     "^@quizslayer/(domain|application)/(.*)$": "<rootDir>/../../../packages/$1/src/$2"

@@ -2,9 +2,9 @@ import { ListQuestionTags } from '../../question-bank/application/queries';
 import { type IdGenerator } from '../../shared/application/id-generator';
 import { type Outbox } from '../../shared/application/outbox';
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
-import { TrackId, type UserId } from '../domain/ids';
-import type { TrackRepository } from '../domain/repositories';
-import { Track } from '../domain/track';
+import { TrackId, type UserId } from '@quizslayer/domain/daily-practice/ids';
+import type { TrackRepository } from '@quizslayer/domain/daily-practice/repositories';
+import { Track } from '@quizslayer/domain/daily-practice/track';
 import { QuestionTagNotFound, TrackNotFound } from './errors';
 import { toTrackView, type TrackView } from './views';
 

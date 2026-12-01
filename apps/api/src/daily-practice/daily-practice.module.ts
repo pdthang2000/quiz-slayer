@@ -35,7 +35,7 @@ import {
   QUIZ_PROGRESS_REPOSITORY,
   TRACK_REPOSITORY,
 } from './daily-practice.tokens';
-import type { QuizAnswered } from './domain/events';
+import type { QuizAnswered } from '@quizslayer/domain/daily-practice/events';
 import { PrismaDailyPracticeQueries } from './infrastructure/prisma-daily-practice.queries';
 import {
   PrismaDailySessionRepository,

@@ -6,8 +6,8 @@ import type {
   QuestionTagWithCount,
   QuizContent,
 } from '../application/question-bank-queries';
-import { QuizId, type UserId } from '../domain/ids';
-import type { QuizKind } from '../domain/quiz-kind';
+import { QuizId, type UserId } from '@quizslayer/domain/question-bank/ids';
+import type { QuizKind } from '@quizslayer/domain/question-bank/quiz-kind';
 import { toDbKind, toKind, toQuestion } from './quiz-set.mapper';
 
 /** QB-10: System content (no owner) and the user's own. Other users' public sets come later. */

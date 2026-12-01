@@ -1,23 +1,21 @@
+import { TagName } from '@quizslayer/domain/card-library/tag-name';
+import { checkTimeZone, LocalDate } from '@quizslayer/domain/daily-practice/local-date';
 import { check, type CheckResult } from './types';
 
-// Phase O0: the JavaScript features the domain relies on, checked on the phone's engine (Hermes).
-// The patterns and examples are copied from apps/api/src/*/domain on purpose: the domain has not
-// moved to packages/ yet (plan-offline.md, O1), and the offline app must never import apps/api.
+// The JavaScript features the domain relies on, checked on the phone's engine (Hermes).
+// TAG-01 and DP-05 run the real domain code from @quizslayer/domain (ADR-015).
 
-/** Copy of TAG-01's allowed characters (card-library/domain/tag-name.ts). */
-const TAG_ALLOWED = /^[\p{L}\p{M}\p{Nd} _-]+$/u;
-
-/** Copy of LocalDate.of (daily-practice/domain/local-date.ts), DP-05. */
-function localDate(instant: Date, timeZone: string): string {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(instant);
-  const get = (type: string) => parts.find((p) => p.type === type)!.value;
-  return `${get('year')}-${get('month')}-${get('day')}`;
+/** TAG-01: true when TagName accepts the name. */
+function tagAccepted(name: string): boolean {
+  try {
+    TagName.create(name);
+    return true;
+  } catch {
+    return false;
+  }
 }
+
+const localDate = (instant: Date, timeZone: string) => LocalDate.of(instant, timeZone).value;
 
 function same(actual: unknown, expected: unknown): { ok: boolean; detail: string } {
   const a = JSON.stringify(actual);
@@ -36,30 +34,29 @@ export function runEngineChecks(): CheckResult[] {
     check('Code point length', 'CARD-02, TAG-01, DP-46', () =>
       same([[...'学生😀'].length, [...'động vật'.normalize('NFC')].length], [3, 8]),
     ),
-    check('Unicode regex \\p{L} \\p{M} \\p{Nd}', 'TAG-01', () =>
+    check('Unicode regex \\p{L} \\p{M} \\p{Nd}', 'TAG-01 (TagName)', () =>
       same(
-        ['động vật', '学生', 'HSK 4', 'CN_Vocab-10', '٣', '①', 'CN.Vocab', '#Dog'].map((s) =>
-          TAG_ALLOWED.test(s),
-        ),
+        ['động vật', '学生', 'HSK 4', 'CN_Vocab-10', '٣', '①', 'CN.Vocab', '#Dog'].map(tagAccepted),
         [true, true, true, true, true, false, false, false],
       ),
     ),
     check('Whitespace collapse', 'TAG-01', () =>
       same(' pit    bull '.trim().replace(/\s+/gu, ' '), 'pit bull'),
     ),
-    check('Intl time zone day', 'DP-05, ADR-013', () => {
+    check('Intl time zone day', 'DP-05 (LocalDate), ADR-013', () => {
       const at = new Date('2026-11-28T18:30:00Z');
       return same(
         [localDate(at, 'Asia/Ho_Chi_Minh'), localDate(at, 'America/Los_Angeles'), localDate(at, 'UTC')],
         ['2026-11-29', '2026-11-28', '2026-11-28'],
       );
     }),
-    check('Unknown zone is refused', 'DP-05 InvalidTimeZone', () => {
+    check('Unknown zone is refused', 'DP-05 (checkTimeZone)', () => {
       try {
-        new Intl.DateTimeFormat('en-CA', { timeZone: 'Mars/Olympus_Mons' });
+        checkTimeZone('Mars/Olympus_Mons');
         return { ok: false, detail: 'no error for an unknown zone' };
       } catch (e) {
-        return { ok: e instanceof RangeError, detail: `threw ${(e as Error).name}` };
+        const code = (e as { code?: string }).code;
+        return { ok: code === 'InvalidTimeZone', detail: `threw ${code ?? (e as Error).name}` };
       }
     }),
     check("Phone's zone name", 'DP-05, ADR-013', () => {

@@ -1,5 +1,8 @@
-import { DomainError } from '../domain/errors';
-import type { DailySessionId, TrackId } from '../domain/ids';
+import { DomainError } from '@quizslayer/domain/daily-practice/errors';
+import type {
+  DailySessionId,
+  TrackId,
+} from '@quizslayer/domain/daily-practice/ids';
 
 /** Application-layer errors (they need a lookup). Mapped to HTTP in api/. */
 

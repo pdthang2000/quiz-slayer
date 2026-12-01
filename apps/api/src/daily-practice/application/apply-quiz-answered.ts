@@ -1,6 +1,6 @@
-import type { QuizAnswered } from '../domain/events';
-import { QuizProgress } from '../domain/quiz-progress';
-import type { QuizProgressRepository } from '../domain/repositories';
+import type { QuizAnswered } from '@quizslayer/domain/daily-practice/events';
+import { QuizProgress } from '@quizslayer/domain/daily-practice/quiz-progress';
+import type { QuizProgressRepository } from '@quizslayer/domain/daily-practice/repositories';
 
 /**
  * DP-27, DP-33, DP-37: QuizProgress reacts to QuizAnswered (context map), delivered by the

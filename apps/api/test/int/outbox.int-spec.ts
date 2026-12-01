@@ -1,21 +1,21 @@
 import { randomUUID } from 'node:crypto';
 import { AnswerQuiz } from '../../src/daily-practice/application/answer-quiz';
 import { ApplyQuizAnswered } from '../../src/daily-practice/application/apply-quiz-answered';
-import type { QuizAnswered } from '../../src/daily-practice/domain/events';
-import { QuizAlreadyAnswered } from '../../src/daily-practice/domain/errors';
+import type { QuizAnswered } from '@quizslayer/domain/daily-practice/events';
+import { QuizAlreadyAnswered } from '@quizslayer/domain/daily-practice/errors';
 import {
   DailySessionId,
   QuizId,
   TrackId,
   UserId,
-} from '../../src/daily-practice/domain/ids';
-import { LocalDate } from '../../src/daily-practice/domain/local-date';
+} from '@quizslayer/domain/daily-practice/ids';
+import { LocalDate } from '@quizslayer/domain/daily-practice/local-date';
 import {
   readingGroup,
   single,
   startSession,
-} from '../../src/daily-practice/domain/test-data';
-import { Track } from '../../src/daily-practice/domain/track';
+} from '@quizslayer/domain/daily-practice/test-data';
+import { Track } from '@quizslayer/domain/daily-practice/track';
 import {
   PrismaDailySessionRepository,
   PrismaQuizProgressRepository,

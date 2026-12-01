@@ -1,10 +1,14 @@
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
-import type { DailySessionId, QuestionId, UserId } from '../domain/ids';
-import { QuestionNote } from '../domain/question-note';
+import type {
+  DailySessionId,
+  QuestionId,
+  UserId,
+} from '@quizslayer/domain/daily-practice/ids';
+import { QuestionNote } from '@quizslayer/domain/daily-practice/question-note';
 import type {
   DailySessionRepository,
   QuestionNoteRepository,
-} from '../domain/repositories';
+} from '@quizslayer/domain/daily-practice/repositories';
 import { DailySessionNotFound } from './errors';
 
 /**

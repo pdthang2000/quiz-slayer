@@ -6,7 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import { DomainError } from '../domain/errors';
+import { DomainError } from '@quizslayer/domain/daily-practice/errors';
 
 type Mapping = { status: HttpStatus; bug?: boolean };
 

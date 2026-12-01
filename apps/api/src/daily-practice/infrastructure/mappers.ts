@@ -5,20 +5,26 @@ import type {
   QuizProgress as QuizProgressRow,
   Track as TrackRow,
 } from '@prisma/client';
-import { DailySession, type QuizAnswer } from '../domain/daily-session';
+import {
+  DailySession,
+  type QuizAnswer,
+} from '@quizslayer/domain/daily-practice/daily-session';
 import {
   DailySessionId,
   QuestionId,
   QuizId,
   TrackId,
   UserId,
-} from '../domain/ids';
-import { LocalDate } from '../domain/local-date';
-import type { QuizKind } from '../domain/quiz-kind';
-import { QuestionNote } from '../domain/question-note';
-import { type MistakeStage, QuizProgress } from '../domain/quiz-progress';
-import type { QuizSnapshot } from '../domain/quiz-snapshot';
-import { Track } from '../domain/track';
+} from '@quizslayer/domain/daily-practice/ids';
+import { LocalDate } from '@quizslayer/domain/daily-practice/local-date';
+import type { QuizKind } from '@quizslayer/domain/daily-practice/quiz-kind';
+import { QuestionNote } from '@quizslayer/domain/daily-practice/question-note';
+import {
+  type MistakeStage,
+  QuizProgress,
+} from '@quizslayer/domain/daily-practice/quiz-progress';
+import type { QuizSnapshot } from '@quizslayer/domain/daily-practice/quiz-snapshot';
+import { Track } from '@quizslayer/domain/daily-practice/track';
 
 /** Prisma's enum values are the domain's kind codes (DB names are mapped in the schema). */
 const toKind = (k: DbKind): QuizKind => k;

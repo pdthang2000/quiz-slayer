@@ -1,9 +1,12 @@
-import type { DailySession } from '../domain/daily-session';
-import type { QuestionId } from '../domain/ids';
-import type { QuestionNote } from '../domain/question-note';
-import type { QuizKind } from '../domain/quiz-kind';
-import { cardFits, type CardDraft } from '../domain/quiz-snapshot';
-import type { Track } from '../domain/track';
+import type { DailySession } from '@quizslayer/domain/daily-practice/daily-session';
+import type { QuestionId } from '@quizslayer/domain/daily-practice/ids';
+import type { QuestionNote } from '@quizslayer/domain/daily-practice/question-note';
+import type { QuizKind } from '@quizslayer/domain/daily-practice/quiz-kind';
+import {
+  cardFits,
+  type CardDraft,
+} from '@quizslayer/domain/daily-practice/quiz-snapshot';
+import type { Track } from '@quizslayer/domain/daily-practice/track';
 
 // Read types: plain data for screens (ADR-013). The correct choice of a quiz is only sent
 // once that quiz is answered (DP-20), never before.

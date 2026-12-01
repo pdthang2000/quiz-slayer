@@ -1,9 +1,17 @@
 import { type IdGenerator } from '../../shared/application/id-generator';
 import { type Outbox } from '../../shared/application/outbox';
 import type { TransactionRunner } from '../../shared/application/transaction-runner';
-import { QuestionId, QuizId, QuizSetId, type UserId } from '../domain/ids';
-import { QuizSet, type QuizInput } from '../domain/quiz-set';
-import type { QuizSetRepository } from '../domain/quiz-set-repository';
+import {
+  QuestionId,
+  QuizId,
+  QuizSetId,
+  type UserId,
+} from '@quizslayer/domain/question-bank/ids';
+import {
+  QuizSet,
+  type QuizInput,
+} from '@quizslayer/domain/question-bank/quiz-set';
+import type { QuizSetRepository } from '@quizslayer/domain/question-bank/quiz-set-repository';
 
 /** One quiz as it appears in an import file (v1: the seed file, content-ingestion.md). */
 export type ImportedQuiz = {

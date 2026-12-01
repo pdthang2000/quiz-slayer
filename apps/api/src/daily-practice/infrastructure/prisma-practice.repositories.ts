@@ -1,30 +1,30 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import type { DailySession } from '../domain/daily-session';
+import type { DailySession } from '@quizslayer/domain/daily-practice/daily-session';
 import {
   DailySessionExists,
   NoteChanged,
   PracticeChanged,
   TrackChanged,
-} from '../domain/errors';
+} from '@quizslayer/domain/daily-practice/errors';
 import {
   type DailySessionId,
   type QuestionId,
   QuizId,
   type TrackId,
   type UserId,
-} from '../domain/ids';
-import type { LocalDate } from '../domain/local-date';
-import type { QuestionNote } from '../domain/question-note';
-import type { QuizProgress } from '../domain/quiz-progress';
+} from '@quizslayer/domain/daily-practice/ids';
+import type { LocalDate } from '@quizslayer/domain/daily-practice/local-date';
+import type { QuestionNote } from '@quizslayer/domain/daily-practice/question-note';
+import type { QuizProgress } from '@quizslayer/domain/daily-practice/quiz-progress';
 import type {
   DailySessionRepository,
   QuestionNoteRepository,
   QuizProgressRepository,
   TrackRepository,
-} from '../domain/repositories';
-import type { Track } from '../domain/track';
+} from '@quizslayer/domain/daily-practice/repositories';
+import type { Track } from '@quizslayer/domain/daily-practice/track';
 import {
   toDailySession,
   toDailySessionData,

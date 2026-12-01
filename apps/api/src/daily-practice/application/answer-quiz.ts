@@ -1,9 +1,13 @@
 import { type Clock } from '../../shared/application/clock';
 import { type Outbox } from '../../shared/application/outbox';
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
-import type { QuizFeedback } from '../domain/daily-session';
-import type { DailySessionId, QuizId, UserId } from '../domain/ids';
-import type { DailySessionRepository } from '../domain/repositories';
+import type { QuizFeedback } from '@quizslayer/domain/daily-practice/daily-session';
+import type {
+  DailySessionId,
+  QuizId,
+  UserId,
+} from '@quizslayer/domain/daily-practice/ids';
+import type { DailySessionRepository } from '@quizslayer/domain/daily-practice/repositories';
 import { DailySessionNotFound } from './errors';
 
 /**

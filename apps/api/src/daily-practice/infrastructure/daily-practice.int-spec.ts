@@ -5,19 +5,23 @@ import {
   NoteChanged,
   PracticeChanged,
   TrackChanged,
-} from '../domain/errors';
+} from '@quizslayer/domain/daily-practice/errors';
 import {
   DailySessionId,
   QuestionId,
   QuizId,
   TrackId,
   UserId,
-} from '../domain/ids';
-import { LocalDate } from '../domain/local-date';
-import { QuestionNote } from '../domain/question-note';
-import { QuizProgress } from '../domain/quiz-progress';
-import { single, startSession, readingGroup } from '../domain/test-data';
-import { Track } from '../domain/track';
+} from '@quizslayer/domain/daily-practice/ids';
+import { LocalDate } from '@quizslayer/domain/daily-practice/local-date';
+import { QuestionNote } from '@quizslayer/domain/daily-practice/question-note';
+import { QuizProgress } from '@quizslayer/domain/daily-practice/quiz-progress';
+import {
+  single,
+  startSession,
+  readingGroup,
+} from '@quizslayer/domain/daily-practice/test-data';
+import { Track } from '@quizslayer/domain/daily-practice/track';
 import {
   PrismaDailySessionRepository,
   PrismaQuestionNoteRepository,

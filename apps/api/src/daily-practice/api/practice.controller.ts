@@ -35,7 +35,7 @@ import {
   QuizId,
   TrackId,
   UserId,
-} from '../domain/ids';
+} from '@quizslayer/domain/daily-practice/ids';
 import {
   AddTrackDto,
   AnswerDto,
