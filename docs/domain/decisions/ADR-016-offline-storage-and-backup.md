@@ -1,7 +1,7 @@
 # ADR-016: Offline storage in SQLite, and one backup format (versioned JSON)
 
 - Date: 2026-11-28
-- Status: proposed (written by Claude Code from Jackkie's brief of 2026-11-26; Jackkie confirms). Behaviour choices are O-01..O-10 in open-questions.md (provisional answers, 2026-11-28).
+- Status: accepted (written by Claude Code from Jackkie's brief of 2026-11-26; accepted by Jackkie 2026-12-01). Behaviour choices are O-01..O-10 in open-questions.md (provisional answers, 2026-11-28).
 
 ## Context
 `apps/offline` keeps all data in one SQLite file on the phone (ADR-015). Jackkie's current data lives in Postgres and must reach the phone once, completely (brief decision 5): cards, tags, card–tag links, trashed cards, quiz sets, quizzes, questions, quiz tags, tracks, daily sessions, quiz progress, question notes. Streaks are not stored (ADR-013): they come back with the daily sessions. This is a one-time move: afterwards the phone's data is a fork with no link to Postgres (O-06). The same file format is used for the phone's own Export / Import backup (decision 4). With no server, a backup file is the only second copy of the data.

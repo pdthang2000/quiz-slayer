@@ -1,7 +1,7 @@
 # ADR-015: Domain and use cases move to shared packages; a second app runs them on the phone
 
 - Date: 2026-11-28
-- Status: proposed (written by Claude Code from Jackkie's brief of 2026-11-26; Jackkie confirms)
+- Status: accepted (written by Claude Code from Jackkie's brief of 2026-11-26; accepted by Jackkie 2026-12-01)
 - Amends: ADR-006 (the app is UI only, online-only), ADR-007 (domain lives in `apps/api`, `packages/` never holds domain code)
 
 ## Context

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-01 — Offline app: Checkpoint O0 passed, ADR-015..018 accepted
+- Jackkie ran the Self-check in Expo Go on the iPhone: 15 / 15 ✓ (Hermes Unicode, Intl time zones and Collator, randomUUID, SQLite transactions, 100 MB ZIP streaming, audio playback).
+- Jackkie accepted ADR-015 (shared core packages), ADR-016 (offline storage and backup), ADR-017 (SQLite transactions and outbox), ADR-018 (quiz set import with media). The gate before Phase O1 is open.
+- Still open: provisional answers O-01..O-11 wait for Jackkie's confirmation; IC-01..IC-03 and QI-01..QI-08 must be answered before Phase O5.
+
 ## 2026-11-28 — Offline app: importing cards and quiz sets with audio
 - Jackkie's routine, all offline: edit cards and tags, import new cards and HSK / TOEIC quiz sets, study and practise.
 - Confirmed (Jackkie): IMPORT-01 "Import cards" from a JSON file, each card through `createCard`; IMPORT-02 invalid cards are listed, the rest imported; IMPORT-03 ask first when a tag already has cards; IMPORT-04 "Import cards" and "Import quiz set" are separate. Quiz sets come with their audio and images (O-04, O-05 answered).

@@ -1,7 +1,7 @@
 # ADR-017: Transactions and the outbox on the phone (one writer, one queue)
 
 - Date: 2026-11-28
-- Status: proposed (technical; written by Claude Code from Jackkie's brief of 2026-11-26; Jackkie confirms because it amends accepted ADRs)
+- Status: accepted (technical; written by Claude Code from Jackkie's brief of 2026-11-26; accepted by Jackkie 2026-12-01)
 - Amends: ADR-008 (transactions carried by AsyncLocalStorage, retries), ADR-014 (outbox with a polling relay)
 
 ## Context

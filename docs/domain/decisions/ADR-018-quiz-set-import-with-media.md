@@ -1,7 +1,7 @@
 # ADR-018: Quiz set import with audio and images on the phone
 
 - Date: 2026-11-28
-- Status: proposed (technical design by Claude Code; Jackkie confirms). The behaviour around it is QI-01..QI-08 in open-questions.md.
+- Status: accepted (technical design by Claude Code; accepted by Jackkie 2026-12-01). The behaviour around it is QI-01..QI-08 in open-questions.md.
 
 ## Context
 Jackkie decided (2026-11-28) that the offline app imports HSK and TOEIC quiz sets on the phone **with their audio**, and that he practises them with no internet (IMPORT-04, content-ingestion.md). TOEIC listening is most of the test: a full test has ~45 minutes of audio (≈ 40 MB as MP3). Today a question or group only holds a text field (`audioUrl`, `imageUrl`) that the online app loads from the network; the seed has no media.
