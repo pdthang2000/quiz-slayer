@@ -1,10 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import { Card } from '../domain/card';
-import { CardRepository } from '../domain/card-repository';
-import { CardChanged, TagNoLongerExists } from '../domain/errors';
-import { CardId, TagId, UserId } from '../domain/ids';
+import { Card } from '@quizslayer/domain/card-library/card';
+import { CardRepository } from '@quizslayer/domain/card-library/card-repository';
+import {
+  CardChanged,
+  TagNoLongerExists,
+} from '@quizslayer/domain/card-library/errors';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import { cardInclude, toCard, toCardData } from './card.mapper';
 
 @Injectable()

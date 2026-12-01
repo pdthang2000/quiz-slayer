@@ -1,11 +1,14 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
-import { TagChanged, TagNameTaken } from '../domain/errors';
-import { TagId, UserId } from '../domain/ids';
-import { Tag } from '../domain/tag';
-import { TagName } from '../domain/tag-name';
-import { TagRepository } from '../domain/tag-repository';
+import {
+  TagChanged,
+  TagNameTaken,
+} from '@quizslayer/domain/card-library/errors';
+import { TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import { Tag } from '@quizslayer/domain/card-library/tag';
+import { TagName } from '@quizslayer/domain/card-library/tag-name';
+import { TagRepository } from '@quizslayer/domain/card-library/tag-repository';
 import { toTag } from './tag.mapper';
 
 @Injectable()

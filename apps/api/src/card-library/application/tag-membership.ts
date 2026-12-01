@@ -1,9 +1,9 @@
 import type { EventPublisher } from '../../shared/application/event-publisher';
 import type { TransactionRunner } from '../../shared/application/transaction-runner';
-import type { Card } from '../domain/card';
-import type { CardRepository } from '../domain/card-repository';
-import { CardId, TagId, UserId } from '../domain/ids';
-import type { TagRepository } from '../domain/tag-repository';
+import type { Card } from '@quizslayer/domain/card-library/card';
+import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import type { TagRepository } from '@quizslayer/domain/card-library/tag-repository';
 import type { CardTags } from './card-tags';
 import { TagNotFound } from './errors';
 import type { CardVersion, TagVersion } from './versions';

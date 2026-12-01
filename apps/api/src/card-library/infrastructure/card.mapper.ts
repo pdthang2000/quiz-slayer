@@ -1,7 +1,7 @@
 import { Prisma } from '@prisma/client';
-import { Card } from '../domain/card';
-import { CardBack, CardFront } from '../domain/card-text';
-import { CardId, TagId, UserId } from '../domain/ids';
+import { Card } from '@quizslayer/domain/card-library/card';
+import { CardBack, CardFront } from '@quizslayer/domain/card-library/card-text';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 
 export const cardInclude = {
   tags: { select: { tagId: true } },

@@ -1,6 +1,6 @@
 import { type EventPublisher } from '../../shared/application/event-publisher';
-import { TagId, UserId } from '../domain/ids';
-import type { TagRepository } from '../domain/tag-repository';
+import { TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import type { TagRepository } from '@quizslayer/domain/card-library/tag-repository';
 import { TagNotFound } from './errors';
 
 /** TAG-06, TAG-07, TRASH-06: hard delete; cards keep existing. TAG-16: `version` = the one the screen showed. */

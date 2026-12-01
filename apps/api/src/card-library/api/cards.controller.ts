@@ -21,7 +21,7 @@ import {
   ListStudyCardIds,
   ListTagsOfCard,
 } from '../application/queries';
-import { CardId, TagId, UserId } from '../domain/ids';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import {
   CardIdsQueryDto,
   CardInputDto,

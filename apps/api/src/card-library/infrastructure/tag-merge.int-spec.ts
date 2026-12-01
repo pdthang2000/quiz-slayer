@@ -1,8 +1,11 @@
 import { connectTestDb, resetDb } from '../../../test/int/db';
 import { PrismaTransactionRunner } from '../../prisma/prisma-transaction-runner';
-import { Card } from '../domain/card';
-import { TagNoLongerExists, TagNotOnCard } from '../domain/errors';
-import { Tag } from '../domain/tag';
+import { Card } from '@quizslayer/domain/card-library/card';
+import {
+  TagNoLongerExists,
+  TagNotOnCard,
+} from '@quizslayer/domain/card-library/errors';
+import { Tag } from '@quizslayer/domain/card-library/tag';
 import { PrismaCardRepository } from './prisma-card.repository';
 import { PrismaTagRepository } from './prisma-tag.repository';
 import { newCard, newTag, newUserId } from './fixtures.int';

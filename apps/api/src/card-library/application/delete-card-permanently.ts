@@ -1,7 +1,7 @@
 import { type EventPublisher } from '../../shared/application/event-publisher';
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
-import type { CardRepository } from '../domain/card-repository';
-import { CardId, UserId } from '../domain/ids';
+import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
+import { CardId, UserId } from '@quizslayer/domain/card-library/ids';
 import { CardTags } from './card-tags';
 
 /** TRASH-05, TRASH-09, TRASH-10. CARD-08: `version` = the one the screen showed. */

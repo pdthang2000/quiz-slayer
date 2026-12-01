@@ -7,7 +7,7 @@ import {
   TrashedCardSummary,
   TrashState,
 } from './card-library-queries';
-import { CardId, TagId, UserId } from '../domain/ids';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import { CardNotFound } from './errors';
 
 // One class per query (CLAUDE.md). Reads go straight to the read port.

@@ -17,7 +17,7 @@ import { DeleteTag } from '../application/delete-tag';
 import { ListCardsToAddToTag, ListTags } from '../application/queries';
 import { RemoveCardsFromTag } from '../application/remove-cards-from-tag';
 import { RenameTag } from '../application/rename-tag';
-import { CardId, TagId, UserId } from '../domain/ids';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
 import { RenameTagDto, TagCardsDto, TagPickerQueryDto } from './dto';
 
 /** UI-08: no POST /tags — tags are created only by typing them on a card (TAG-05). */

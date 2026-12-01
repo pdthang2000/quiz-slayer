@@ -1,8 +1,8 @@
 import { Tag as TagRow } from '@prisma/client';
-import { TagId, UserId } from '../domain/ids';
-import { Tag } from '../domain/tag';
-import { TagColor } from '../domain/tag-color';
-import { TagName } from '../domain/tag-name';
+import { TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import { Tag } from '@quizslayer/domain/card-library/tag';
+import { TagColor } from '@quizslayer/domain/card-library/tag-color';
+import { TagName } from '@quizslayer/domain/card-library/tag-name';
 
 export function toTag(row: TagRow): Tag {
   return Tag.reconstitute({

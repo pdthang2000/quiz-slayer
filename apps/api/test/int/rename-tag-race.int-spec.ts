@@ -5,12 +5,12 @@ import {
   TagMergeNeedsConfirmation,
   TagNotFound,
 } from '../../src/card-library/application/errors';
-import { CardBack, CardFront } from '../../src/card-library/domain/card-text';
+import { CardBack, CardFront } from '@quizslayer/domain/card-library/card-text';
 import { RenameTag } from '../../src/card-library/application/rename-tag';
-import { Card } from '../../src/card-library/domain/card';
-import { TagChanged } from '../../src/card-library/domain/errors';
-import { TagId, UserId } from '../../src/card-library/domain/ids';
-import { TagName } from '../../src/card-library/domain/tag-name';
+import { Card } from '@quizslayer/domain/card-library/card';
+import { TagChanged } from '@quizslayer/domain/card-library/errors';
+import { TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import { TagName } from '@quizslayer/domain/card-library/tag-name';
 import {
   newCard,
   newTag,

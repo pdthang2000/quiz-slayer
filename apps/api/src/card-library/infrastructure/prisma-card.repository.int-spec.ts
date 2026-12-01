@@ -1,8 +1,11 @@
 import { connectTestDb, resetDb } from '../../../test/int/db';
 import { Prisma } from '@prisma/client';
-import { Card } from '../domain/card';
-import { CardBack, CardFront } from '../domain/card-text';
-import { CardChanged, TagNoLongerExists } from '../domain/errors';
+import { Card } from '@quizslayer/domain/card-library/card';
+import { CardBack, CardFront } from '@quizslayer/domain/card-library/card-text';
+import {
+  CardChanged,
+  TagNoLongerExists,
+} from '@quizslayer/domain/card-library/errors';
 import { PrismaCardRepository } from './prisma-card.repository';
 import { PrismaTagRepository } from './prisma-tag.repository';
 import { newCard, newTag, newUserId } from './fixtures.int';

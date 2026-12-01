@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import { Card } from '../domain/card';
-import { CardBack, CardFront } from '../domain/card-text';
-import { CardId, TagId, UserId } from '../domain/ids';
-import { Tag } from '../domain/tag';
-import { TagColor } from '../domain/tag-color';
-import { TagName } from '../domain/tag-name';
+import { Card } from '@quizslayer/domain/card-library/card';
+import { CardBack, CardFront } from '@quizslayer/domain/card-library/card-text';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import { Tag } from '@quizslayer/domain/card-library/tag';
+import { TagColor } from '@quizslayer/domain/card-library/tag-color';
+import { TagName } from '@quizslayer/domain/card-library/tag-name';
 
 export const newUserId = () => UserId(randomUUID());
 

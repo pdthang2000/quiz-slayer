@@ -1,9 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { connectTestDb, resetDb } from '../../../test/int/db';
-import { TagChanged, TagNameTaken } from '../domain/errors';
-import { TagId } from '../domain/ids';
-import { TagName } from '../domain/tag-name';
+import {
+  TagChanged,
+  TagNameTaken,
+} from '@quizslayer/domain/card-library/errors';
+import { TagId } from '@quizslayer/domain/card-library/ids';
+import { TagName } from '@quizslayer/domain/card-library/tag-name';
 import { PrismaCardRepository } from './prisma-card.repository';
 import { PrismaTagRepository } from './prisma-tag.repository';
 import { newCard, newTag, newUserId } from './fixtures.int';

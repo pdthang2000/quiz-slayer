@@ -1,5 +1,5 @@
-import { DomainError } from '../domain/errors';
-import { CardId, TagId } from '../domain/ids';
+import { DomainError } from '@quizslayer/domain/card-library/errors';
+import { CardId, TagId } from '@quizslayer/domain/card-library/ids';
 
 /** Application-layer errors (they need a lookup or a count). Mapped to HTTP in api/. */
 

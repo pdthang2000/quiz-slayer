@@ -1,10 +1,10 @@
 import { type EventPublisher } from '../../shared/application/event-publisher';
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import { type IdGenerator } from '../../shared/application/id-generator';
-import { Card } from '../domain/card';
-import type { CardRepository } from '../domain/card-repository';
-import { CardBack, CardFront } from '../domain/card-text';
-import { CardId, UserId } from '../domain/ids';
+import { Card } from '@quizslayer/domain/card-library/card';
+import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
+import { CardBack, CardFront } from '@quizslayer/domain/card-library/card-text';
+import { CardId, UserId } from '@quizslayer/domain/card-library/ids';
 import { CardTags } from './card-tags';
 
 /**

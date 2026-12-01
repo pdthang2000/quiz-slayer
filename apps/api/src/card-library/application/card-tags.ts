@@ -1,12 +1,12 @@
 import { type IdGenerator } from '../../shared/application/id-generator';
-import { Card } from '../domain/card';
-import type { CardRepository } from '../domain/card-repository';
-import { TooManyTags } from '../domain/errors';
-import { CardId, TagId, UserId } from '../domain/ids';
-import { Tag } from '../domain/tag';
-import { TagColor } from '../domain/tag-color';
-import { TagName } from '../domain/tag-name';
-import type { TagRepository } from '../domain/tag-repository';
+import { Card } from '@quizslayer/domain/card-library/card';
+import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
+import { TooManyTags } from '@quizslayer/domain/card-library/errors';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import { Tag } from '@quizslayer/domain/card-library/tag';
+import { TagColor } from '@quizslayer/domain/card-library/tag-color';
+import { TagName } from '@quizslayer/domain/card-library/tag-name';
+import type { TagRepository } from '@quizslayer/domain/card-library/tag-repository';
 import { CardNotFound } from './errors';
 
 /** Helpers shared by the card use cases. Call inside a transaction. */

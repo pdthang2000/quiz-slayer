@@ -1,5 +1,5 @@
-import { CardId, TagId, UserId } from '../domain/ids';
-import { TagColorKey } from '../domain/tag-color';
+import { CardId, TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import { TagColorKey } from '@quizslayer/domain/card-library/tag-color';
 
 // Read side: plain data for screens, not aggregates. Infrastructure implements this
 // interface; it is the only part of application/ that infrastructure may import (CLAUDE.md).

@@ -7,7 +7,11 @@ import {
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { TagMergeNeedsConfirmation, TrashChanged } from '../application/errors';
-import { DomainError, TagMergeNotAllowed, TooManyTags } from '../domain/errors';
+import {
+  DomainError,
+  TagMergeNotAllowed,
+  TooManyTags,
+} from '@quizslayer/domain/card-library/errors';
 
 type Mapping = {
   status: HttpStatus;

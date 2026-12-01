@@ -1,8 +1,8 @@
 import { type EventPublisher } from '../../shared/application/event-publisher';
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
-import type { Card } from '../domain/card';
-import type { CardRepository } from '../domain/card-repository';
-import { UserId } from '../domain/ids';
+import type { Card } from '@quizslayer/domain/card-library/card';
+import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
+import { UserId } from '@quizslayer/domain/card-library/ids';
 import { TrashChanged } from './errors';
 
 /**

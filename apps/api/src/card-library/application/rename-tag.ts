@@ -1,12 +1,12 @@
 import { type EventPublisher } from '../../shared/application/event-publisher';
 import { type TransactionRunner } from '../../shared/application/transaction-runner';
 import type { CardLibraryQueries } from './card-library-queries';
-import type { CardRepository } from '../domain/card-repository';
-import { TagId, UserId } from '../domain/ids';
-import { Tag } from '../domain/tag';
-import { TagName } from '../domain/tag-name';
-import type { TagRepository } from '../domain/tag-repository';
-import { CardChanged } from '../domain/errors';
+import type { CardRepository } from '@quizslayer/domain/card-library/card-repository';
+import { TagId, UserId } from '@quizslayer/domain/card-library/ids';
+import { Tag } from '@quizslayer/domain/card-library/tag';
+import { TagName } from '@quizslayer/domain/card-library/tag-name';
+import type { TagRepository } from '@quizslayer/domain/card-library/tag-repository';
+import { CardChanged } from '@quizslayer/domain/card-library/errors';
 import {
   MergePreview,
   TagMergeFailed,

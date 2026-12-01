@@ -15,7 +15,7 @@ import { DeleteCardPermanently } from '../application/delete-card-permanently';
 import { EmptyTrash } from '../application/empty-trash';
 import { ListTrash } from '../application/queries';
 import { RestoreCard } from '../application/restore-card';
-import { CardId, UserId } from '../domain/ids';
+import { CardId, UserId } from '@quizslayer/domain/card-library/ids';
 import { EmptyTrashDto, TrashQueryDto } from './dto';
 
 @Controller('trash')
