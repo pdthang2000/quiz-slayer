@@ -2,7 +2,26 @@
 import eslint from '@eslint/js';
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
+import { builtinModules } from 'node:module';
 import tseslint from 'typescript-eslint';
+
+// Prisma stays in infrastructure/; contexts do not reach into each other's domain.
+const outsideInfrastructure = [
+  {
+    group: ['@prisma/*'],
+    message:
+      'Prisma types stay in infrastructure/. Map rows to domain objects there.',
+  },
+  {
+    group: ['**/prisma/prisma.service'],
+    message: 'Only repositories (infrastructure/) use PrismaService.',
+  },
+  {
+    group: ['../../*/domain', '../../*/domain/**'],
+    message:
+      "Contexts talk through public application services or events, never through each other's domain.",
+  },
+];
 
 export default tseslint.config(
   {
@@ -66,20 +85,31 @@ export default tseslint.config(
       'no-restricted-imports': [
         'error',
         {
+          patterns: outsideInfrastructure,
+        },
+      ],
+    },
+  },
+  {
+    // application/ moves to packages/application (ADR-015, plan-offline.md O1.6), which runs on
+    // the phone too: no Node modules. Ids come from the IdGenerator port, the time from Clock.
+    // Must come after the Prisma block: for application files it replaces that block.
+    files: ['src/**/application/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: builtinModules.map((name) => ({
+            name,
+            message:
+              'application/ runs on the phone too: no Node modules. Use a port (IdGenerator, Clock).',
+          })),
           patterns: [
+            ...outsideInfrastructure,
             {
-              group: ['@prisma/*'],
+              group: ['node:*'],
               message:
-                'Prisma types stay in infrastructure/. Map rows to domain objects there.',
-            },
-            {
-              group: ['**/prisma/prisma.service'],
-              message: 'Only repositories (infrastructure/) use PrismaService.',
-            },
-            {
-              group: ['../../*/domain', '../../*/domain/**'],
-              message:
-                "Contexts talk through public application services or events, never through each other's domain.",
+                'application/ runs on the phone too: no Node modules. Use a port (IdGenerator, Clock).',
             },
           ],
         },

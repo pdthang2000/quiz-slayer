@@ -34,7 +34,7 @@ Where the work stands; the next unticked box is where to resume. 🔍 = Jackkie'
   - [x] O0.1 Scaffold `apps/offline` + Self-check screen; checks pass in Node (jest), iOS bundle builds
   - [x] 🔍 Checkpoint O0: every check ✓ on the iPhone in Expo Go (Jackkie, 2026-12-01: 15 / 15 ✓)
 - [ ] **O1 Move logic → packages/** — branch `offline/o1-packages`
-  - [x] O1.1 Workspace · [ ] O1.2 IdGenerator · [ ] O1.3 Nest-free use cases · [ ] O1.4 Card Library domain · [ ] O1.5 QB + DP domain · [ ] O1.6 Shared ports + Card Library application · [ ] O1.7 QB + DP application · [ ] O1.8 Clean-up
+  - [x] O1.1 Workspace · [x] O1.2 IdGenerator · [ ] O1.3 Nest-free use cases · [ ] O1.4 Card Library domain · [ ] O1.5 QB + DP domain · [ ] O1.6 Shared ports + Card Library application · [ ] O1.7 QB + DP application · [ ] O1.8 Clean-up
   - [ ] 🔍 Checkpoint O1
 - [ ] **O2 SQLite wrapper**
   - [ ] O2.1 Driver, schema, runner, queue · [ ] O2.2 Card Library repositories · [ ] O2.3 Card Library queries · [ ] O2.4 QB + DP · [ ] O2.5 Outbox · [ ] O2.6 Headless core

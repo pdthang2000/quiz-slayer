@@ -1,6 +1,9 @@
-import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { ListQuestionTags } from '../../question-bank/application/queries';
+import {
+  ID_GENERATOR,
+  type IdGenerator,
+} from '../../shared/application/id-generator';
 import { OUTBOX, type Outbox } from '../../shared/application/outbox';
 import {
   TRANSACTION_RUNNER,
@@ -25,6 +28,7 @@ export class AddTrack {
     private readonly transactions: TransactionRunner,
     @Inject(TRACK_REPOSITORY) private readonly tracks: TrackRepository,
     @Inject(OUTBOX) private readonly outbox: Outbox,
+    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
     private readonly questionTags: ListQuestionTags,
   ) {}
 
@@ -46,7 +50,7 @@ export class AddTrack {
         return { ...toTrackView(track), version: track.version + 1 };
       } else {
         track = Track.add({
-          id: TrackId(randomUUID()),
+          id: TrackId(this.ids.newId()),
           userId: input.userId,
           tagName: tag.name,
         });

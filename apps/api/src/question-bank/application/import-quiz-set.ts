@@ -1,5 +1,8 @@
-import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
+import {
+  ID_GENERATOR,
+  type IdGenerator,
+} from '../../shared/application/id-generator';
 import { OUTBOX, type Outbox } from '../../shared/application/outbox';
 import type { TransactionRunner } from '../../shared/application/transaction-runner';
 import { TRANSACTION_RUNNER } from '../../shared/application/transaction-runner';
@@ -46,10 +49,14 @@ const KIND_CODES: Record<string, string> = {
   'audio group': 'audioGroup',
 };
 
-function toQuizInput(q: ImportedQuiz, fileTags: string[]): QuizInput {
+function toQuizInput(
+  q: ImportedQuiz,
+  fileTags: string[],
+  newId: () => string,
+): QuizInput {
   const questions = q.questions
     ? q.questions.map((x) => ({
-        id: QuestionId(randomUUID()),
+        id: QuestionId(newId()),
         externalId: x.id,
         text: x.question,
         imageUrl: x.image,
@@ -60,7 +67,7 @@ function toQuizInput(q: ImportedQuiz, fileTags: string[]): QuizInput {
       }))
     : [
         {
-          id: QuestionId(randomUUID()),
+          id: QuestionId(newId()),
           externalId: q.id,
           text: q.question ?? '',
           imageUrl: q.image,
@@ -70,7 +77,7 @@ function toQuizInput(q: ImportedQuiz, fileTags: string[]): QuizInput {
         },
       ];
   return {
-    id: QuizId(randomUUID()),
+    id: QuizId(newId()),
     externalId: q.id,
     kind: KIND_CODES[q.kind] ?? q.kind,
     passage: q.passage,
@@ -91,19 +98,22 @@ export class ImportQuizSet {
     @Inject(TRANSACTION_RUNNER)
     private readonly transactions: TransactionRunner,
     @Inject(OUTBOX) private readonly outbox: Outbox,
+    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
   ) {}
 
   async execute(
     file: ImportFile,
   ): Promise<{ quizSetId: QuizSetId; quizCount: number }> {
     const owner = file.owner === 'system' ? null : file.owner;
-    const quizzes = file.quizzes.map((q) => toQuizInput(q, file.tags ?? []));
+    const quizzes = file.quizzes.map((q) =>
+      toQuizInput(q, file.tags ?? [], () => this.ids.newId()),
+    );
     const result = await this.transactions.run(async () => {
       let set = await this.quizSets.findByOwnerAndName(owner, file.quizSet);
       if (set) set.replaceQuizzes(quizzes);
       else {
         set = QuizSet.create({
-          id: QuizSetId(randomUUID()),
+          id: QuizSetId(this.ids.newId()),
           ownerUserId: owner,
           name: file.quizSet,
           quizzes,

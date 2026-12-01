@@ -1,5 +1,8 @@
-import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
+import {
+  ID_GENERATOR,
+  type IdGenerator,
+} from '../../shared/application/id-generator';
 import { CARD_REPOSITORY, TAG_REPOSITORY } from '../card-library.tokens';
 import { Card } from '../domain/card';
 import type { CardRepository } from '../domain/card-repository';
@@ -17,6 +20,7 @@ export class CardTags {
   constructor(
     @Inject(TAG_REPOSITORY) private readonly tags: TagRepository,
     @Inject(CARD_REPOSITORY) private readonly cards: CardRepository,
+    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
   ) {}
 
   /**
@@ -44,7 +48,7 @@ export class CardTags {
         continue;
       }
       const candidate = Tag.create({
-        id: TagId(randomUUID()),
+        id: TagId(this.ids.newId()),
         userId,
         name,
         color: TagColor.random(),

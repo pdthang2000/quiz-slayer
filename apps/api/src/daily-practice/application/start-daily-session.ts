@@ -1,10 +1,13 @@
-import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import {
   GetQuizzesForPractice,
   ListPoolQuizIds,
 } from '../../question-bank/application/queries';
 import { CLOCK, type Clock } from '../../shared/application/clock';
+import {
+  ID_GENERATOR,
+  type IdGenerator,
+} from '../../shared/application/id-generator';
 import { OUTBOX, type Outbox } from '../../shared/application/outbox';
 import {
   TRANSACTION_RUNNER,
@@ -52,6 +55,7 @@ export class StartDailySession {
     private readonly progress: QuizProgressRepository,
     @Inject(OUTBOX) private readonly outbox: Outbox,
     @Inject(CLOCK) private readonly clock: Clock,
+    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
     private readonly pool: ListPoolQuizIds,
     private readonly quizzes: GetQuizzesForPractice,
     private readonly reader: SessionReader,
@@ -131,7 +135,7 @@ export class StartDailySession {
         questions: q.questions.map((x) => ({ ...x, id: QuestionId(x.id) })),
       }));
       const session = DailySession.start({
-        id: DailySessionId(randomUUID()),
+        id: DailySessionId(this.ids.newId()),
         userId: input.userId,
         trackId: track.id,
         tagName: track.tagName,

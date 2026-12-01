@@ -1,4 +1,3 @@
-import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import {
   EVENT_PUBLISHER,
@@ -8,6 +7,10 @@ import {
   TRANSACTION_RUNNER,
   type TransactionRunner,
 } from '../../shared/application/transaction-runner';
+import {
+  ID_GENERATOR,
+  type IdGenerator,
+} from '../../shared/application/id-generator';
 import { CARD_REPOSITORY } from '../card-library.tokens';
 import { Card } from '../domain/card';
 import type { CardRepository } from '../domain/card-repository';
@@ -26,6 +29,7 @@ export class CreateCard {
     private readonly transactions: TransactionRunner,
     @Inject(CARD_REPOSITORY) private readonly cards: CardRepository,
     @Inject(EVENT_PUBLISHER) private readonly events: EventPublisher,
+    @Inject(ID_GENERATOR) private readonly ids: IdGenerator,
     private readonly cardTags: CardTags,
   ) {}
 
@@ -45,7 +49,7 @@ export class CreateCard {
         input.tagNames,
       );
       const card = Card.create({
-        id: CardId(randomUUID()),
+        id: CardId(this.ids.newId()),
         userId,
         front,
         back,

@@ -4,6 +4,8 @@ import { EVENT_PUBLISHER } from './application/event-publisher';
 import { LoggingEventPublisher } from '../events/logging-event-publisher';
 import { TransactionConflictFilter } from './api/transaction-conflict.filter';
 import { CLOCK, systemClock } from './application/clock';
+import { ID_GENERATOR } from './application/id-generator';
+import { nodeIdGenerator } from './node-id-generator';
 import { OUTBOX, OUTBOX_HANDLERS } from './application/outbox';
 import { OutboxRelay } from '../prisma/outbox-relay';
 
@@ -13,10 +15,18 @@ import { OutboxRelay } from '../prisma/outbox-relay';
     { provide: EVENT_PUBLISHER, useClass: LoggingEventPublisher },
     { provide: APP_FILTER, useClass: TransactionConflictFilter },
     { provide: CLOCK, useValue: systemClock },
+    { provide: ID_GENERATOR, useValue: nodeIdGenerator },
     OutboxRelay,
     { provide: OUTBOX, useExisting: OutboxRelay },
     { provide: OUTBOX_HANDLERS, useExisting: OutboxRelay },
   ],
-  exports: [EVENT_PUBLISHER, OUTBOX, OUTBOX_HANDLERS, OutboxRelay, CLOCK],
+  exports: [
+    EVENT_PUBLISHER,
+    OUTBOX,
+    OUTBOX_HANDLERS,
+    OutboxRelay,
+    CLOCK,
+    ID_GENERATOR,
+  ],
 })
 export class SharedModule {}
