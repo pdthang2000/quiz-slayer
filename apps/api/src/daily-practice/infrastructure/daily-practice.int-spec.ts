@@ -123,9 +123,9 @@ describe('Daily Practice persistence', () => {
     await sessions.add(session);
     const phone = (await sessions.findById(user, session.id))!;
     const tablet = (await sessions.findById(user, session.id))!;
-    phone.answerQuiz(QuizId(q), [0], new Date());
+    phone.answerQuiz(QuizId(q), [0], new Date('2026-11-07T02:00:00Z'));
     await sessions.save(phone);
-    tablet.answerQuiz(QuizId(q), [1], new Date());
+    tablet.answerQuiz(QuizId(q), [1], new Date('2026-11-07T02:05:00Z'));
     await expect(sessions.save(tablet)).rejects.toThrow(PracticeChanged);
   });
 
