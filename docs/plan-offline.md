@@ -30,9 +30,9 @@ Rules for every slice (CLAUDE.md): one slice = one commit on a branch, PR to mai
 ## Progress (update with every slice)
 Where the work stands; the next unticked box is where to resume. 🔍 = Jackkie's checkpoint: work stops there until he ticks it.
 
-- [ ] **O0 Hermes + unzip check** — branch `offline/o0-self-check`
+- [x] **O0 Hermes + unzip check** — branch `offline/o0-self-check`
   - [x] O0.1 Scaffold `apps/offline` + Self-check screen; checks pass in Node (jest), iOS bundle builds
-  - [ ] 🔍 Checkpoint O0: every check ✓ on the iPhone in Expo Go (Jackkie)
+  - [x] 🔍 Checkpoint O0: every check ✓ on the iPhone in Expo Go (Jackkie, 2026-12-01: 15 / 15 ✓)
 - [ ] **O1 Move logic → packages/**
   - [ ] O1.1 Workspace · [ ] O1.2 IdGenerator · [ ] O1.3 Nest-free use cases · [ ] O1.4 Card Library domain · [ ] O1.5 QB + DP domain · [ ] O1.6 Shared ports + Card Library application · [ ] O1.7 QB + DP application · [ ] O1.8 Clean-up
   - [ ] 🔍 Checkpoint O1
