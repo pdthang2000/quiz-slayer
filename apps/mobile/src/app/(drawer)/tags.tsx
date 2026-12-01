@@ -47,6 +47,7 @@ export default function TagsScreen() {
   return (
     <>
       <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
         decelerationRate={listDeceleration}
         style={{ backgroundColor: colors.background }}
         contentContainerStyle={styles.content}

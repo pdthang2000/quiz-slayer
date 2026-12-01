@@ -53,6 +53,7 @@ export function TodayView() {
   const open = (id: string) => router.push({ pathname: '/practice/[id]', params: { id } });
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.content}
       refreshControl={

@@ -21,6 +21,7 @@ export function HistoryList({ trackId }: { trackId: string }) {
   }
   return (
     <FlatList
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background }}
       data={history.data}
       keyExtractor={(s) => s.id}

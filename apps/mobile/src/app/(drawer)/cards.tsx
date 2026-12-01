@@ -118,6 +118,8 @@ export default function CardsScreen() {
       />
       {tagList.length > 0 && (
         <ScrollView
+          // A row inside the page, never under the header (Layout gotchas).
+          contentInsetAdjustmentBehavior="never"
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.chips}
@@ -151,6 +153,7 @@ export default function CardsScreen() {
         </View>
       ) : (
         <FlatList
+          contentInsetAdjustmentBehavior="automatic"
           decelerationRate={listDeceleration}
           data={cards}
           keyExtractor={(c) => c.id}

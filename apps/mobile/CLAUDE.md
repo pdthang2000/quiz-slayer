@@ -22,6 +22,9 @@ Read the root `CLAUDE.md` first; it applies here too. This file adds the app-spe
 - Dark mode follows the phone by default (UI-12); the user can pick Light or Dark in Settings (UI-17). Colors come from the theme, never hard-coded in screens.
 - Navigation pieces (`ThemeProvider`, `DarkTheme`, `Drawer`, `DrawerItemList`, `usePreventRemove`…) come from `expo-router` or `expo-router/drawer`, never from `@react-navigation/*`: expo-router ships its own copy, and the other copy is silently ignored (ADR-012).
 
+## Layout gotchas
+- **iOS header covers the top of a scroll view.** The native Stack header is see-through, so without a setting the first rows of a `ScrollView` / `FlatList` / `SectionList` are drawn behind it: the title sits too high and the top buttons cannot be tapped. Happened on the offline Self-check and on Settings → Add track (2026-12-01). Every scroll view sets `contentInsetAdjustmentBehavior="automatic"`; a row inside a page that is never under the header (e.g. horizontal chips) sets `"never"` with a comment. ESLint enforces it (`no-restricted-syntax` in `eslint.config.js`); never disable it. Check a new screen on the iPhone, not only in tests: tests do not see the header.
+
 ## Decide alone vs ask
 - Follow the root `CLAUDE.md`. Layout, spacing, typography and the exact palette hex values are yours to decide.
 - Behaviour the user notices (what happens when…, wording of messages, limits) is Jackkie's: write it in `docs/domain/open-questions.md`, keep going on what is not blocked.

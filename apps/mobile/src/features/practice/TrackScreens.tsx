@@ -21,7 +21,11 @@ export function TrackList() {
   const tracks = useTracks();
   if (tracks.isPending) return <ActivityIndicator style={styles.spacer} color={colors.textMuted} />;
   return (
-    <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={styles.content}
+    >
       {tracks.isError ? (
         <Text style={{ color: colors.textMuted }}>{t(errorMessageKey(tracks.error))}</Text>
       ) : tracks.data.length === 0 ? (
@@ -64,7 +68,11 @@ export function AddTrackList({ onAdded }: { onAdded: () => void }) {
   });
   if (options.isPending) return <ActivityIndicator style={styles.spacer} color={colors.textMuted} />;
   return (
-    <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={styles.content}
+    >
       {options.isError ? (
         <Text style={{ color: colors.textMuted }}>{t(errorMessageKey(options.error))}</Text>
       ) : options.data.length === 0 ? (
@@ -132,7 +140,11 @@ export function TrackSettings({ track, onRemoved }: { track: Track; onRemoved: (
     setKinds((old) => (old.includes(kind) ? old.filter((k) => k !== kind) : KINDS.filter((k) => k === kind || old.includes(k))));
 
   return (
-    <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={styles.content}
+    >
       <Text style={[styles.heading, { color: colors.textMuted }]}>{t('tracks.dailySize')}</Text>
       <View style={styles.stepper}>
         <Pressable

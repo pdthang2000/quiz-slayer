@@ -111,6 +111,7 @@ export function TrashList() {
   return (
     <>
       <FlatList
+        contentInsetAdjustmentBehavior="automatic"
         testID="trash-list"
         decelerationRate={listDeceleration}
         data={cards}

@@ -163,7 +163,10 @@ export function SessionView({ id, onClose }: { id: string; onClose: () => void }
         </Text>
         <Text style={[styles.tag, { color: colors.textMuted }]}>#{s.tagName}</Text>
       </View>
-      <ScrollView contentContainerStyle={styles.body}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.body}
+      >
         {s.short && s.progress.answered === 0 ? (
           <Text style={[styles.banner, { color: colors.text, backgroundColor: colors.surfaceMuted }]} testID="short-banner">
             {t('practice.short', { count: s.progress.total })}
@@ -234,6 +237,7 @@ function ResultView({
   const streak = today.data?.tracks.find((x) => x.id === session.trackId)?.streak;
   return (
     <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.body}
       testID="session-result"
