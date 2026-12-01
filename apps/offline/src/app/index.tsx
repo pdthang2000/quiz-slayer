@@ -32,7 +32,12 @@ export default function SelfCheckScreen() {
   }
 
   return (
-    <ScrollView style={{ backgroundColor: c.bg }} contentContainerStyle={styles.content}>
+    // "automatic": the iOS header is see-through, so the content starts below it, not behind it.
+    <ScrollView
+      style={{ backgroundColor: c.bg }}
+      contentContainerStyle={styles.content}
+      contentInsetAdjustmentBehavior="automatic"
+    >
       <Stack.Screen options={{ title: 'Self-check' }} />
       <Text style={[styles.summary, { color: c.text }]} testID="summary">
         {passed} / {all.length} ✓{device.length === 0 ? ' (device checks not run)' : ''}
