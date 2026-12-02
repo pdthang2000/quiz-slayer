@@ -50,11 +50,13 @@ The offline plan's Checkpoint O6 is also a week of real use, on the app Jackkie 
 | b. Keep them | Do a week on the online app first, then tick them |
 | c. Drop them | Close them with no replacement |
 
-### 3. Known problem to fix early
-`pnpm --filter @quizslayer/api start:dev` crashes with `Cannot find module …/apps/api/dist/main`
-(watch mode emits only `.d.ts`). Likely `incremental: true` in `apps/api/tsconfig.json` together with
-`deleteOutDir` in `nest-cli.json`, probably since O1; not confirmed. Workaround:
-`cd apps/api && rm -rf dist && pnpm build && node --enable-source-maps dist/main` (no reload on change).
+### 3. `start:dev` crash — solved 2026-12-02 (no code change)
+`pnpm --filter @quizslayer/api start:dev` once crashed with `Cannot find module …/apps/api/dist/main`.
+Cause: an older `start:dev` was still running. Only its child process (`node … dist/main`) had been
+stopped, so its `nest start --watch` parent kept watching, and two compilers wrote into the same
+`dist/` at once. Three clean runs of `start:dev`, including after a package change, all started fine.
+Lesson: stop the whole `start:dev` (Ctrl+C in its terminal, or `pkill -f "nest start --watch"`), not
+only the `node dist/main` it starts; check with `pgrep -fl "nest start|dist/main"`.
 
 ### 4. Still open before later phases
 - Confirm the provisional answers O-01..O-11.
