@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02 — Offline docs in one folder; stale plan text fixed
+- The offline app's documents moved to `docs/offline/`: `plan.md` (was `docs/plan-offline.md`), `brief-2026-11-26.md` (was `docs/briefs/2026-11-26-offline-app.md`), `ddd-review.md` (was `docs/reviews/offline-ddd.md`), plus a new `README.md` with where the work stands and what to do first when it resumes (Checkpoint O1 smoke test, the open decision on the online plan's Checkpoints 4 and 6, the `start:dev` problem). Older changelog entries keep the old paths.
+- Stale text fixed: status lines of both plans, CLAUDE.md "Work plan" and "Continuous run" (no run is active), README status, and boxes already done but never ticked (Checkpoint O0, Checkpoint O1 items 1–3, Checkpoint 5's tag, Checkpoint 6's DP coverage). No rule changed.
+
 ## 2026-12-01 — Daily Practice: answer feedback for color blindness, Edit then save
 - Jackkie (red-green color blind) could not tell the right and wrong answer apart. DP-71 (confirmed): answer rows are marked "✓ Correct answer" / "✗ Your answer" / "✓ Your answer" besides the colors; colors are light green and deep red, far apart in lightness. Options were shown side by side with a color-blindness simulation; Jackkie picked "deeper red, lighter green + tick and X".
 - DP-70 (confirmed): two buttons under a question that can be saved: "Save as card" (at once, DP-64 unchanged) and "Edit, then save" (always opens the card editor). The session view sends a new `draft` field whenever a card can be saved; `cardDraft` keeps its meaning for older app builds.

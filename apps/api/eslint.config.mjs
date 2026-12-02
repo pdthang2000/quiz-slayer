@@ -87,7 +87,7 @@ export default tseslint.config(
     },
   },
   {
-    // application/ moves to packages/application (ADR-015, plan-offline.md O1.6), which runs on
+    // application/ moves to packages/application (ADR-015, docs/offline/plan.md O1.6), which runs on
     // the phone too: no Node modules. Ids come from the IdGenerator port, the time from Clock.
     // Must come after the Prisma block: for application files it replaces that block.
     files: ['src/**/application/**/*.ts'],

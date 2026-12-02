@@ -27,7 +27,7 @@ QuizSlayer is a study app with two main features: flashcards (Card Library) and 
 - NestJS + Prisma + PostgreSQL, TypeScript. One app, one Nest module per bounded context (modular monolith). No microservices.
 
 - Mobile app: React Native with Expo (ADR-006). The app is UI only: it calls the API and contains no business rules.
-- Offline app: Expo, one user, SQLite on the phone, no server (ADR-015..ADR-018, `docs/plan-offline.md`). It runs the shared use cases from `packages/` on the phone; its screens contain no business rules.
+- Offline app: Expo, one user, SQLite on the phone, no server (ADR-015..ADR-018, `docs/offline/plan.md`). It runs the shared use cases from `packages/` on the phone; its screens contain no business rules.
 
 ## Repo layout (ADR-007 one repo, pnpm workspaces; ADR-015 shared core)
 ```
@@ -99,10 +99,10 @@ Always ask (write it in `docs/domain/open-questions.md`, keep working on what is
 - Docs-only commits need no review.
 
 ## Work plan
-- Follow `docs/plan.md`. Stop at each checkpoint and let Jackkie review before moving on — except during a **continuous run** (below).
+- Online app: `docs/plan.md`. Offline app: `docs/offline/` (start with its `README.md`, then `plan.md`). Stop at each checkpoint and let Jackkie review before moving on — except during a **continuous run** (below).
 
 ## Continuous run
-When `docs/plan.md` says a stretch is a continuous run (currently 6e.1 → 6f):
+When a plan says a stretch is a continuous run (none is active now; the last one, 6e.1 → 6f.1, finished in November 2026):
 - Don't stop to ask. For a behaviour question, build the recommended choice, log it in `docs/domain/open-questions.md` as `provisional, built: <what>`, and keep going. Jackkie reviews these later.
 - Never record a provisional choice as `confirmed`.
 - Each slice: tests, lint, tsc, rules coverage → stage → `/ddd-review` → commit → tag → next slice. `git pull` first; don't push.

@@ -2,7 +2,7 @@
 
 Study app: flashcards + "10 Quizzes per day" for IELTS, TOEIC, HSK and more.
 
-Status: Phase 4 (mobile app), slice 4a done. See `docs/plan.md`.
+Status: online app (API + `apps/mobile`) built through Phase 6, see `docs/plan.md`. Offline app (`apps/offline`) in progress, see `docs/offline/`.
 
 ## Run locally
 Node 24 (`nvm use`, reads `.nvmrc`).
@@ -36,4 +36,5 @@ Mobile app (iOS Simulator or iPhone with Expo Go): see `apps/mobile/README.md`.
 - `docs/domain/backlog.md` — ideas for later
 - `docs/domain/decisions/` — ADRs
 - `docs/domain/changelog.md` — what changed in the model, per session
-- `docs/plan.md` — build plan with checkpoints
+- `docs/plan.md` — build plan with checkpoints (online app)
+- `docs/offline/` — offline app: plan, brief, review notes, where to resume

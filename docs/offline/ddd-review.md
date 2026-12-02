@@ -1,6 +1,6 @@
 # DDD review — offline app (apps/offline)
 
-Scope: `apps/offline`, slice by slice (`docs/plan-offline.md`). Found by `/ddd-review` on each staged diff.
+Scope: `apps/offline`, slice by slice (`docs/offline/plan.md`). Found by `/ddd-review` on each staged diff.
 
 Verdicts: **fixed** · **false positive** (not a problem, reason given) · **later** (real, not worth fixing now; when to revisit).
 

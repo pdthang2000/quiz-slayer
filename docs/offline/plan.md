@@ -1,9 +1,9 @@
 # QuizSlayer offline — build plan (apps/offline)
 
-Status (2026-11-28): **planned, not started.** Waiting for Jackkie's review of ADR-015..ADR-018. The O-* questions in `docs/domain/open-questions.md` have provisional answers chosen at Jackkie's request (2026-11-28); he confirms them. Brief: `docs/briefs/2026-11-26-offline-app.md`.
+Status (2026-12-02): **in progress, paused.** O0 done; O1 built and verified except Jackkie's phone smoke test (Checkpoint O1). ADR-015..ADR-018 accepted 2026-12-01. The O-* questions in `docs/domain/open-questions.md` still have provisional answers for Jackkie to confirm. **Resume from `docs/offline/README.md`.** Brief: `docs/offline/brief-2026-11-26.md`.
 Sizes as in `docs/plan.md`: S = a sitting, M = a few sittings, L = a week or more of evenings.
 
-Why a separate file: `docs/plan.md` tracks the online app and still has open checkpoints (4 and 6). The offline app is a second track with its own phases; mixing them would make both harder to read. `docs/plan.md` points here.
+Why a separate file: `docs/plan.md` tracks the online app and still has open checkpoints (4 and 6; whether O6 replaces them is open, see `docs/offline/README.md`). The offline app is a second track with its own phases; mixing them would make both harder to read. `docs/plan.md` points here.
 
 ## What "offline" means (Jackkie, 2026-11-28)
 - **Shared logic.** The business rules and use cases move to `packages/domain` and `packages/application`; the API and the offline app both run them (ADR-015).
@@ -63,8 +63,8 @@ The domain has only ever run on Node. Before moving anything, prove the JS featu
 - The test vectors are copied from the domain tests, not imported (the domain has not moved yet).
 
 🔍 **Checkpoint O0**
-- [ ] Every check is ✓ on Jackkie's iPhone in Expo Go.
-- [ ] Any ✗ gets a fix plan (a polyfill or a different API) written into ADR-015 before O1 starts.
+- [x] Every check is ✓ on Jackkie's iPhone in Expo Go (2026-12-01: 15 / 15).
+- [x] Any ✗ gets a fix plan (a polyfill or a different API) written into ADR-015 before O1 starts.
 
 ---
 
@@ -81,9 +81,9 @@ No behaviour change. The API is the proof: its unit, integration and e2e tests p
 - **O1.8 Clean-up (S)** — remove the now-empty folders and the old `apps/api/src/**/domain/**` guard; docs: CLAUDE.md sections listed in ADR-015 (only after ADR-015 is accepted).
 
 🔍 **Checkpoint O1**
-- [ ] `apps/api/src` has no `domain/` or `application/` folders; `api/`, `infrastructure/` and modules only.
-- [ ] `packages/domain` has no dependencies; `packages/application` depends only on it.
-- [ ] API: unit, `test:int`, `test:e2e` green; `rules:coverage` shows the same numbers as before the move.
+- [x] `apps/api/src` has no `domain/` or `application/` folders; `api/`, `infrastructure/` and modules only.
+- [x] `packages/domain` has no dependencies; `packages/application` depends only on it.
+- [x] API: unit, `test:int`, `test:e2e` green; `rules:coverage` shows the same numbers as before the move.
 - [ ] `apps/mobile` works against the API with no change (smoke: Checkpoint 3 scenario + one daily set).
 - [ ] Tag `offline-o1`.
 
@@ -208,6 +208,6 @@ Checked rule by rule against `daily-practice.md` and ADR-013. Nothing in the dom
 Also watched: the move (O1) breaking the API — small, behaviour-free commits; large backup files on the phone (~11 MB a year, ADR-016).
 
 ## Decisions needed before coding starts
-- ADR-015..ADR-018: accept, change or reject.
+- ~~ADR-015..ADR-018: accept, change or reject.~~ Accepted 2026-12-01.
 - Confirm or change the provisional answers to O-01..O-11.
 - Before O5: answer QI-01..QI-08 and IC-01..IC-03 (`open-questions.md`).

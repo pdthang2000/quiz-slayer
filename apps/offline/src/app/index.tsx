@@ -5,7 +5,7 @@ import { runDeviceChecks } from '../self-check/device-checks';
 import { runEngineChecks } from '../self-check/engine-checks';
 import type { CheckResult } from '../self-check/types';
 
-// Phase O0 Self-check (plan-offline.md). A developer screen, not product UI: its English labels
+// Phase O0 Self-check (docs/offline/plan.md). A developer screen, not product UI: its English labels
 // are not app text, so they skip i18n (apps/offline/CLAUDE.md).
 
 const palette = {

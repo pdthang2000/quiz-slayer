@@ -1,4 +1,4 @@
-/** One line of the Self-check screen (plan-offline.md, Phase O0). */
+/** One line of the Self-check screen (docs/offline/plan.md, Phase O0). */
 export type CheckResult = {
   /** Short name shown on the screen. */
   id: string;

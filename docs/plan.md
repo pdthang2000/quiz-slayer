@@ -1,7 +1,7 @@
 # QuizSlayer — build plan
 
-Status (2026-11-03): Phases 0–3 done; Phase 4 slices 4a–4d done; Phase 5 done; Phase 6 slices 6a–6e done (ADR-013 proposed, ADR-014 outbox); continuous run finished, waiting for Checkpoint 6 review; Checkpoint 6 review done (2026-11-04); slices 6e.1, 6f and 6f.1 done; review of 6e.1 and 6f done. **Continuous run** from 4d through Phase 6 (see below and CLAUDE.md → Continuous run).
-Offline app (`apps/offline`, one user, SQLite on the phone): separate plan in `docs/plan-offline.md` (planned 2026-11-28, waiting for review).
+Status (2026-12-02): Phases 0–6 built and tagged (`phase-0` … `phase-6f.1`). Open: Checkpoint 4 and Checkpoint 6 (a week of real use each, plus the tags `phase-4` and `phase-6`) and Phase 7 (later). Whether the offline app's Checkpoint O6 replaces Checkpoints 4 and 6 is waiting for Jackkie (`docs/offline/README.md`).
+Offline app (`apps/offline`, one user, SQLite on the phone): separate plan and notes in `docs/offline/` (in progress since 2026-12-01; paused 2026-12-02 at Checkpoint O1).
 Sizes are rough effort, not dates: S = a sitting, M = a few sittings, L = a week or more of evenings.
 
 Order: finish Card Library end-to-end first (small, fully modelled), then model and build Daily Practice (the core).
@@ -109,12 +109,12 @@ Design (events, commands, aggregate boundaries) is proposed in Phase 6a as an AD
 🔍 **Checkpoint 5**
 - [x] `daily-practice.md` rules all `confirmed`; no open question blocks the aggregates.
 - [x] Glossary terms for Daily Practice and Question Bank confirmed.
-- [ ] Commit tagged `phase-5` (tag the current docs commit at the start of the run).
+- [x] Commit tagged `phase-5` (tag the current docs commit at the start of the run).
 
 ---
 
-## Continuous run (6e.1 → 6f)
-The first run (4d → 6e) is done. Claude Code now works through 6e.1 and 6f without stopping for questions:
+## Continuous run (6e.1 → 6f) — finished
+Both runs (4d → 6e, then 6e.1 → 6f.1) are done; no continuous run is active. Kept as the record of how they ran:
 - Each slice ends with: tests, lint, tsc, rules coverage → commit → tag → next slice. No stop between slices.
 - A behaviour question that comes up: build the recommended/provisional choice, log it in `open-questions.md` as "provisional, built", keep going.
 - Stop only (a) after 6f, (b) if something can't be built provisionally because it's irreversible or destructive (data loss, schema change that drops data, pushing to a remote), or (c) if tests can't be made green.
@@ -135,7 +135,7 @@ Source: `daily-practice.md` (DP-01..DP-40), `question-bank.md` (QB-06..QB-11), c
 🔍 **Checkpoint 6**
 - [x] Jackkie reviews ADR-013 and the provisional choices logged during the run (2026-11-04).
 - [ ] You do one full daily session per day for a week.
-- [ ] Rule coverage for DP-* complete.
+- [x] Rule coverage for DP-* complete (69 / 69, 2026-12-01).
 - [ ] Commit tagged `phase-6`.
 
 ---

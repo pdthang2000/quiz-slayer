@@ -5,7 +5,7 @@
 - Amends: ADR-006 (the app is UI only, online-only), ADR-007 (domain lives in `apps/api`, `packages/` never holds domain code)
 
 ## Context
-Jackkie decided (2026-11-26, brief in `docs/briefs/2026-11-26-offline-app.md`) to build a second Expo app, `apps/offline`: one user, no server, all data in a SQLite file on the phone. The Nest API and `apps/mobile` keep working unchanged. Both runtimes must run the **same** business rules, so the domain is moved, not copied.
+Jackkie decided (2026-11-26, brief in `docs/offline/brief-2026-11-26.md`) to build a second Expo app, `apps/offline`: one user, no server, all data in a SQLite file on the phone. The Nest API and `apps/mobile` keep working unchanged. Both runtimes must run the **same** business rules, so the domain is moved, not copied.
 
 What the code looks like today (checked 2026-11-28):
 - `apps/api/src/*/domain/` (~2,500 lines) imports nothing from Nest, Prisma or Node. It is already portable.
@@ -81,4 +81,4 @@ apps/
 - `rules:coverage` must scan `packages/*` tests as well as `apps/api` tests.
 - Packages are built with TypeScript project references (`tsc -b`) to `dist/` for Node; Metro (pnpm workspaces, SDK 58) and Jest read the same output or the source through `exports`. Exact setup is decided in slice O1.1.
 - The domain must run on Hermes (the phone's JS engine) as well as Node. Risk: `String.prototype.normalize`, Unicode property regexes (`\p{Nd}`, TAG-01), `Intl.DateTimeFormat` with `timeZone` (`LocalDate`) and `Intl.Collator`. Slice O0 checks them in Expo Go before anything moves.
-- The move is done in small commits with no behaviour change (plan-offline.md, Phase O1): the API's unit, integration and e2e tests must stay green after each one.
+- The move is done in small commits with no behaviour change (docs/offline/plan.md, Phase O1): the API's unit, integration and e2e tests must stay green after each one.
