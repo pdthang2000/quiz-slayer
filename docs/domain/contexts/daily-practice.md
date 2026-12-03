@@ -30,7 +30,7 @@ Core subdomain. Rules are `confirmed` unless marked otherwise. Events, Commands 
 ```
 Start 23:55 Sat, finish 00:05 Sun → counts for Saturday
 ```
-- **DP-06** `confirmed` — A missed day is gone: no making it up later, and the streak resets. (Q-03; a "streak freeze" is backlog B-14)
+- **DP-06** `confirmed` — A missed day is gone: no making it up later, and the streak resets. (Q-03; a "streak freeze" is backlog B-14) **Changed 2026-12-02:** a gap of at most 2 missed days freezes the streak and can be unfrozen with QCoins (DP-72, DP-73); a longer gap still resets the streak.
 ```
 Mon ✓  Tue —  Wed ✓  → streak 1 (restarted Wed); Tue can't be done on Wed
 ```
@@ -192,6 +192,79 @@ Today (Tue)
 - **DP-71** `confirmed` — Answer feedback never relies on color alone (Jackkie is red-green color blind): the correct choice is marked "✓ Correct answer" and a wrong pick "✗ Your answer" (a right pick: "✓ Your answer"), besides the colors. Colors: light green for right, deep red for wrong, also differing in lightness. (Jackkie, 2026-12-01; row words Q-31)
 ```
 Back   是 — (long explanation) …   🔴 3,400 / 3,000   [Save] off
+```
+
+### QCoins, Freeze and Unfreeze (2026-12-02..03)
+QCoins are earned (a check-in gives X, the first finished set of the day gives Y, each further finished set gives I) and spent to unfreeze a frozen streak (price: DP-77).
+X and Y are constants in `packages/domain`, the same in every app (Jackkie, 2026-12-02); changing one is a code change with its DP rule and test. So is U (DP-77).
+Texts for QCoins (Q-46, Jackkie, 2026-12-03: all accepted): W15 frozen banner "Your streak is frozen. Unfreeze for 600 🪙" · "Unfreeze"; W16 "You need 600 🪙, you have 120"; W17 confirm "Spend 600 of your 720 🪙 to keep 🔥40?" · "Unfreeze" · "Cancel"; W18 price changed meanwhile (409) "The price changed. Check it again."
+- **DP-72** `confirmed` — Only a gap of **at most 2 missed days in a row** freezes the streak and can be unfrozen. A gap of 3 or more days can't: the streak resets as in DP-06. (Jackkie, 2026-12-02)
+```
+Sun ✓  Mon —  Tue ✓            → gap of 1: frozen, can be unfrozen
+Sun ✓  Mon —  Tue —  Wed ✓     → gap of 2: frozen, can be unfrozen
+Sun ✓  Mon —  Tue —  Wed —     → gap of 3: can't; streak resets
+```
+- **DP-73** `confirmed` — A streak cut off by 1 or 2 missed days is **frozen** (DP-72). **Unfreeze** = pay QCoins (DP-77) and the streak continues; no quizzes are answered for the missed days, and they are still not finished days (DP-23). (Q-32, Jackkie, 2026-12-02; words Freeze / Unfreeze, Jackkie, same day)
+```
+Sun ✓ 🔥12 · Mon — → streak frozen · Tue: Unfreeze (pay) → Tue ✓ → 🔥13
+```
+- ~~DP-74~~ withdrawn (draft, never confirmed): "Z = 7 × (X + Y)" is replaced by DP-77.
+- **DP-75** `confirmed` — X (check-in) and Y (finished set) are earned once a day: Y only for the **first** finished set of the day. More finished sets that day earn a smaller amount I (DP-76). (Jackkie, 2026-12-02; replaces "several tracks earn several Y", recorded earlier the same day)
+```
+Mon: HSK4 ✓ (first), TOEIC ✓ → X + Y + I
+```
+- **DP-81** `confirmed` — X = 5, Y = 10 "for now" (constants, may change later). With U = 150 (DP-77), one track: a normal day earns 15, so a 1-month streak's Unfreeze is 10 days of earnings. (Q-34, Jackkie, 2026-12-03)
+- **DP-76** `confirmed` — I = 2: each finished set of the day **after the first** earns I. There is no streak bonus. (Jackkie, 2026-12-02: "still give I = 2 QCoins per additional streak per day"; replaces "I is earned both ways", recorded earlier the same day)
+```
+Mon: HSK4 ✓ (first), TOEIC ✓, IELTS ✓ → X + Y + 2 × I = 5 + 10 + 4 = 19
+```
+- **DP-77** `confirmed` — The price to unfreeze is **U × the length in months of the streak it saves, for each missed day** (DP-84), U = 150. A month is 30 days, **rounded up**: days 1–30 = 1 month, 31–60 = 2, so an Unfreeze is never free. Which streak counts: DP-78. (Jackkie, 2026-12-02: "the cost to make up will be equal to U x amount of months of that streak"; U = 150 and rounding up: Q-41)
+```
+20-day streak  → 1 month  → 150
+45-day streak  → 2 months → 300
+120-day streak → 4 months → 600
+```
+U = 150 was chosen so that one Unfreeze takes about a third of the QCoins the streak earned (one track: a month of streak earns ~450), "hurtful, but the user still has QCoins left".
+- **DP-79** `confirmed` — QCoins need a real login (an account with email and password). **No login = no QCoins**: only the streak, and a missed day can't be recovered (DP-06 as before, no Freeze / Unfreeze). (Jackkie, 2026-12-02: "No login = no QCoins, only streak and no recover") With sign-in required (ID-01), this applies until accounts exist: the demo user has no QCoins.
+- **DP-80** `confirmed` — The **check-in** (X) is the **first time the app is opened that day while signed in** (phone's timezone, DP-05), whether or not the user studies. Once per user per day. (Q-34 (a), Jackkie, 2026-12-03)
+```
+Signed in since Nov 1 · Dec 3: open 07:00 → +X · open 21:00 → nothing · finish HSK4 21:10 → +Y
+```
+- **DP-82** `confirmed` — A frozen streak can be unfrozen only until the **end of the day the user comes back** (the first day after the gap). After that day it is too late: the streak restarts from the day of return. (Q-33 (a), Jackkie, 2026-12-03)
+```
+HSK4 🔥40 · Mon — · Tue: back, finish set, don't pay → Thu: too late; streak = Tue, Wed, Thu = 3
+Sun ✓ · Mon — · Tue — · Wed: open → "Unfreeze 🔥40 for 600?" (2 days × 300) only on Wed · Wed missed too → gap of 3 → gone (DP-72)
+```
+- **DP-83** `confirmed` — Finishing beats paying: a day whose set was started can still be finished the next day (DP-52, DP-65), so it only counts as **missed** once that next day ends unfinished. Only then does the streak freeze and DP-82's day of return start. A day never started is missed at its own end. (Q-48 (a), Jackkie, 2026-12-03)
+```
+Mon started 3/10 · Tue: 🔥0 + "Finish yesterday's set" (no Unfreeze) · Tue ends unfinished
+→ Wed open: Mon missed → streak frozen → Unfreeze offered, only on Wed
+```
+- **DP-84** `confirmed` — A frozen streak on the user's own screens (Q-42, Jackkie, 2026-12-03: all recommended):
+  - Today shows it as 🧊 with its length (like SOC-06), with a banner "Your streak is frozen. Unfreeze for 300 🪙 [Unfreeze]".
+  - Not enough QCoins: the button is greyed out with "You need 300 🪙, you have 120".
+  - Unfreeze asks first: "Spend 300 of your 420 🪙 to keep 🔥40?" [Unfreeze] [Cancel]. A payment can't be undone.
+  - After an Unfreeze, History shows the missed days as 🧊, with no answers.
+  - A gap of 2 days costs **two** prices: the price is per missed day (DP-77). Changed the same day from "one price for the gap": with one price, a second missed day would be free. (Jackkie, 2026-12-03)
+  - The QCoin balance shows in the Today header (`🪙 420`).
+  - If the day of return ends unpaid, the banner goes away and the streak quietly restarts from that day (DP-82); no message.
+```
+Wed (Mon, Tue missed; 40 days = 2 months → 300 per day × 2 = 600)
+Today                         🪙 720
+  🧊40   Best 40
+  Your streak is frozen. Unfreeze for 600 🪙   [Unfreeze]
+  HSK4 🧊40   [Start]
+```
+- **DP-85** `confirmed` — A set finished late (DP-52) earns its QCoins (Y or I, DP-75, DP-76) for **the day it belongs to** (the day it was started, DP-05), like its streak. So the next day's own set still earns its own Y. (Q-58 (a), Jackkie, 2026-12-03)
+```
+Fri 22:30 start TOEIC 4/10 · Sat 09:15 finish it → +10 for Friday · Sat 20:00 Saturday's set → +10 for Saturday
+```
+- **DP-78** `confirmed` — **One Unfreeze saves every frozen streak** of the user at once (each track's and the overall), for one price: U × the months of the **longest** frozen streak (DP-77). (Q-36 (a), Jackkie, 2026-12-02)
+```
+HSK4 🔥40 · TOEIC 🔥100 · Overall 🔥100; Mon missed on every track
+  → one Unfreeze: 150 × 4 = 600; all three continue
+Mon HSK4 ✓, only TOEIC missed (overall safe, DP-19)
+  → TOEIC frozen; Unfreeze: 150 × 4 = 600
 ```
 
 ## Aggregates (ADR-013)

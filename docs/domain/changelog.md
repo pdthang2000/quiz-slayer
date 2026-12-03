@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-03 — Social: follow and a streak feed
+- New context `contexts/social.md` (name draft). Confirmed by Jackkie: SOC-01 one-way follow, streaks shown in a feed (no friend list); SOC-02 no approval, the followed user is told and can remove a follower; SOC-03 a unique username, emails never shown; SOC-04 Instagram-like username rules (a–z 0–9 . _, lowercase, 3–30, change anytime, no display name); SOC-05 the feed shows only the current overall streak; SOC-06 no today mark, highest first, frozen = 🧊.
+- Then: SOC-07 follow notices in an in-app Activity list (push later, B-29); SOC-08 follower / following lists with counts, seen only by their owner; SOC-09 silent unfollow; SOC-10 a profile with overall streak, Best and each track's streak (track names visible there, the feed stays minimal); SOC-11 anyone can open a profile, removed tracks hidden, only the overall Best, frozen = 🧊.
+- The overall streak Jackkie asked for already exists (DP-19, Best: DP-69).
+- Glossary drafts: Follow, Feed, Username, Profile. Open: Q-46 (wording).
+- Daily Practice DP-84 (Q-42): how a frozen streak looks on the user's own Today and History screens; a 2-day gap costs two prices (first decided as one price, changed the same day: a second missed day must not be free).
+- Build plan for accounts, coins and social written as Phases 8.0–10 in `docs/plan.md`, with checkpoints. Q-58 answered: a set finished late earns for its own day → DP-85.
+- Q-46 answered: all 24 texts (W1..W24) accepted, written into identity.md, social.md and daily-practice.md.
+- Glossary confirmed: **QCoin** (renamed from Coin), **Check-in** (renamed from Daily login; code `checkIn`), Invite list, Follow, Feed, Username, Profile. Rules, plan and ADR-019 use the new names.
+
+## 2026-12-02..03 — Coins, Freeze and Unfreeze; sign-in with Firebase
+- B-14 (streak freeze) modelled as **coins** (Daily Practice, DP-72..DP-83, all confirmed by Jackkie): a daily login earns X = 5 (first app open of the day while signed in), the first finished set Y = 10, each further set I = 2. A gap of 1–2 missed days **freezes** the streak; **Unfreeze** costs U × months of the longest frozen streak (U = 150, 30 days rounded up) and saves every frozen streak at once. It can be paid only on the day of return; a started set is still finished first (DP-52) before the day counts as missed. X, Y, I and U are constants in `packages/domain`. DP-06 changed: a gap of up to 2 days no longer resets the streak if unfrozen.
+- Withdrawn on the way: Z = 7 × (X + Y) (DP-74), "several tracks earn several Y", a streak bonus on income. Each was corrected by Jackkie the same session.
+- **Coins need a real login** (DP-79). Q-09 reopened: email + password sign-in through **Firebase Authentication** (ADR-019, accepted). New context file `identity.md`: ID-01 sign-in required, no guest mode; ID-02 today's demo data becomes Jackkie's account when the feature is finished; ID-03 invite list (a DB table); ID-04 email verified before the app opens.
+- Glossary: Freeze and Unfreeze confirmed; Coin, Daily login and Invite list draft. Backlog: B-28 "QnA tab" (details to come). `subdomains.md` Identity row updated.
+- Offline app affected (not changed, paused): it has no sign-in, so it has no coins (DP-79), and X/Y/I/U would be built into the app.
+- Files: `contexts/daily-practice.md`, `contexts/identity.md` (new), `glossary.md`, `open-questions.md` (Q-09, Q-32..Q-48), `backlog.md`, `subdomains.md`, `decisions/ADR-019-firebase-authentication.md`.
+
 ## 2026-12-02 — Offline docs in one folder; stale plan text fixed
 - The offline app's documents moved to `docs/offline/`: `plan.md` (was `docs/plan-offline.md`), `brief-2026-11-26.md` (was `docs/briefs/2026-11-26-offline-app.md`), `ddd-review.md` (was `docs/reviews/offline-ddd.md`), plus a new `README.md` with where the work stands and what to do first when it resumes (Checkpoint O1 smoke test, the open decision on the online plan's Checkpoints 4 and 6, the `start:dev` problem). Older changelog entries keep the old paths.
 - Stale text fixed: status lines of both plans, CLAUDE.md "Work plan" and "Continuous run" (no run is active), README status, and boxes already done but never ticked (Checkpoint O0, Checkpoint O1 items 1–3, Checkpoint 5's tag, Checkpoint 6's DP coverage). No rule changed.

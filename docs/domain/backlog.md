@@ -16,7 +16,7 @@ Ideas agreed for later. Not v1 unless moved.
 | B-10 | ~~Transactional outbox for domain events~~ Done in Phase 6c (ADR-014). Card Library events still only logged. | Cross-cutting | 2026-10-25 (Phase 3 review) |
 | B-12 | Quizlet-like study modes (e.g. know / still learning, learn, test, match) | Card Library | 2026-10-25 (STUDY-05) |
 | B-13 | Live updates: screens change the moment another device saves (server push) | Mobile | 2026-10-25 (C-44 discussion) |
-| B-14 | Streak freeze (keep the streak through a missed day) | Daily Practice | 2026-10-31 (DP-06) |
+| B-14 | ~~Streak freeze (keep the streak through a missed day)~~ Modelled as coins, Freeze and Unfreeze (DP-72..DP-83, 2026-12-03) | Daily Practice | 2026-10-31 (DP-06) |
 | B-15 | More answer types: fill in the blank, writing, speaking (need grading) | Daily Practice | 2026-10-31 (DP-07) |
 | B-16 | Track filters: must also have / must not have tags (e.g. #HSK3 + #grammar − #mock) | Daily Practice | 2026-11-02 (DP-11) |
 | B-17 | Import file feature: JSON format, media files next to it, re-import updates by id, removed = out of the pool, 2–6 choices with one correct, optional explanation (proposals I-1..I-6, not decided) | Content Ingestion | 2026-11-02 |
@@ -30,3 +30,5 @@ Ideas agreed for later. Not v1 unless moved.
 | B-25 | ~~Offline app: import Quizlet cards on the phone~~ Moved into v1 (IMPORT-01..04, docs/offline/plan.md O5) | Offline app | 2026-11-28 (O-05) |
 | B-26 | Offline app: backup reminder when the last export is old | Offline app | 2026-11-28 (O-02) |
 | B-27 | Offline app: delete a quiz set and its media files on the phone (if QI-06 says later) | Offline app | 2026-11-28 (QI-06) |
+| B-28 | "QnA tab" (details from Jackkie to come) | ? | 2026-12-02 (coins interview) |
+| B-29 | Push notification "@lan.toeic followed you" (with B-22's push setup) | Social | 2026-12-03 (Q-55) |

@@ -160,6 +160,18 @@ Status: `open` / `answered` (move the answer into the context file, then mark an
 | T-c | Tags on a group or on each question? | answered: on the group → QB-08 |
 | Q-30 | DP-70: the words on the two buttons under a wrong answer. Options: (a) "Save as card" / "Edit, then save", (b) "Save card" / "Customize…", (c) other. | answered (Jackkie, 2026-12-01): (a) → DP-70 |
 | Q-31 | DP-71: the words on the answer rows ("✓ Correct answer", "✗ Your answer", "✓ Your answer"). | answered (Jackkie, 2026-12-01): keep these words → DP-71 |
+| Q-32 | Coins (B-14): what does making up a missed day do? Example: HSK4 🔥12 Sun, Mon missed, Tue pay Z. (a) **freeze**: Mon shows 🧊, no quizzes, streak continues (recommended); (b) **unlock**: Mon's set opens and must be finished; (c) both, two prices. | answered (Jackkie, 2026-12-02): (a) freeze → DP-73; price: a week of coins for one day → DP-74 (draft) |
+| Q-33 | Coins: by when must a frozen streak be unfrozen? | answered (Jackkie, 2026-12-03): (a) until the end of the day the user comes back → DP-82 |
+| Q-34 | Coins: what is a "daily login"? Values of X, Y? | answered (Jackkie, 2026-12-02..03): a real login (DP-79), the first app open of the day while signed in (DP-80); X = 5, Y = 10 for now (DP-81); constants in `packages/domain`; X and Y once a day, Y for the first finished set (DP-75) |
+| Q-36 | A make-up (DP-73) covers what: the whole day, one track, or only the overall streak? | answered (Jackkie, 2026-12-02): (a) one Unfreeze saves every frozen streak, price from the longest → DP-78 |
+| Q-37 | Coins: what earns the extra amount I? (a) each extra finished set that day, after the first; (b) each day the streak grows (a longer streak earns more); (c) both. | answered (Jackkie, 2026-12-02): (a) each extra finished set, I = 2; no streak bonus → DP-76 (first recorded as (c), corrected the same day) |
+| Q-38 | DP-77: "pay 5 × months in addition" to freeze a long streak. Is 5 coins, days of earnings, or something else? Example: 4-month streak. | answered (Jackkie, 2026-12-02): 5 coins → DP-77 |
+| Q-39 | DP-76: how does the streak bonus grow? | answered (Jackkie, 2026-12-02): there is no streak bonus → DP-76 |
+| Q-40 | DP-77: what is a "month" of streak, and which streak counts? | answered (Jackkie, 2026-12-02): 30 days, rounded up; the longest frozen streak → DP-77, DP-78 |
+| Q-41 | DP-77: price for a streak under one month, and the value of U. | answered (Jackkie, 2026-12-02): round up (days 1–30 = 1 month); U = 150 → DP-77 |
+| Q-42 | Frozen streak on the user's own screens. | answered (Jackkie, 2026-12-03): all recommended (🧊 + banner, greyed when short, confirm, 🧊 in History, one price per missed day (changed from one price for the gap, same day), balance in the Today header, quiet end) → DP-84 |
+| Q-48 | Freeze vs DP-52: is a started, unfinished day missed at once? | answered (Jackkie, 2026-12-03): (a) no, it can still be finished the next day; missed only after that → DP-83 |
+| Q-58 | Coins and DP-52: which day does a set finished late earn Y / I for? | answered (Jackkie, 2026-12-03): (a) the session's day → DP-85 |
 
 ## Offline app (docs/offline/plan.md, ADR-015..017)
 Asked 2026-11-28. Jackkie asked Claude to choose (2026-11-28); the answers are provisional until he confirms. Jackkie decided the same day: logic shared in `packages/domain`, SQLite wrapper only in `apps/offline`, data forked from Postgres after the one-time import.
@@ -204,7 +216,21 @@ IMPORT-01..04 and "audio needed" answered by Jackkie; these details are open.
 | ID | Question | Status |
 |---|---|---|
 | Q-08 | Content source? | answered: mostly user-provided; the system also provides a decent set of ready tests/questions. Follow-ups Q-11, Q-12 |
-| Q-09 | Real login in v1, or a single demo user? | answered: demo user only in v1 |
+| Q-09 | Real login in v1, or a single demo user? | answered: demo user only in v1. **Reopened 2026-12-02:** Jackkie wants email + password login (coins need it, DP-79); a plan and its questions follow |
+| Q-43 | Accounts (ADR-019): what happens to the demo user's data when real accounts arrive? | answered (Jackkie, 2026-12-03): (a) all current data becomes Jackkie's, once the Firebase feature is finished; until then nothing changes (demo user as today) |
+| Q-44 | Accounts: is sign-in required, or can the app be used without it? | answered (Jackkie, 2026-12-03): (a) required, no guest mode → ID-01 |
+| Q-45 | Accounts: who may sign up? | answered (Jackkie, 2026-12-03): (b) invite list first; open to anyone later → ID-03 |
+| Q-46 | Wording for sign-in, username, coins and social. | answered (Jackkie, 2026-12-03): all 24 texts accepted as proposed (W1..W24) → identity.md, social.md, daily-practice.md |
+| Q-49 | Friends: how do two users become friends? | answered (Jackkie, 2026-12-03): no friends list; a one-way follow, streaks shown in a feed → SOC-01 |
+| Q-50 | Follow: approval needed? | answered (Jackkie, 2026-12-03): (a) no, public; the followed user is told and can remove a follower → SOC-02 |
+| Q-51 | Follow: how do you find someone to follow? | answered (Jackkie, 2026-12-03): (a) a unique username, like Instagram → SOC-03 |
+| Q-52 | Username rules. | answered (Jackkie, 2026-12-03): Instagram-like, change anytime, no display name → SOC-04 |
+| Q-53 | Feed: what does each row show? | answered (Jackkie, 2026-12-03): the current overall streak only → SOC-05 |
+| Q-54 | Feed: today mark, order, frozen streak. | answered (Jackkie, 2026-12-03): no today mark; highest streak first; frozen = 🧊 + length → SOC-06 |
+| Q-55 | Social: follow notices, follower lists. | answered (Jackkie, 2026-12-03): in-app Activity list, push later (B-29) → SOC-07; lists with counts, only you see yours → SOC-08 |
+| Q-56 | Social: "show all the streaks… just the name and the count"; unfollow. | answered (Jackkie, 2026-12-03): (c) a profile page with overall + Best on top, each track's streak below → SOC-10; unfollow is silent → SOC-09 |
+| Q-57 | Profile details. | answered (Jackkie, 2026-12-03): anyone can open it; removed tracks hidden; only the overall Best; frozen = 🧊 → SOC-11 |
+| Q-47 | Accounts: must the email be verified before the app opens? | answered (Jackkie, 2026-12-03): (a) yes → ID-04 |
 | Q-10 | Target users: only Jackkie at first, or public? | answered: v1 only Jackkie → 00-vision.md |
 | Q-11 | User-provided content: private or shareable? | answered: Public/Private per set, Private by default → QB-01..05 |
 | Q-13 | Name for a user's collection of questions? | answered: Quiz Set |

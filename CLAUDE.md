@@ -101,6 +101,11 @@ Always ask (write it in `docs/domain/open-questions.md`, keep working on what is
 ## Work plan
 - Online app: `docs/plan.md`. Offline app: `docs/offline/` (start with its `README.md`, then `plan.md`). Stop at each checkpoint and let Jackkie review before moving on — except during a **continuous run** (below).
 
+## Offline track is paused: hands off
+- Do not read, edit, create or delete anything in `docs/offline/` or `apps/offline/` unless Jackkie directly asks for work on the offline app in his current message.
+- This includes "helpful" side edits: stale text, progress boxes, renames, lint or formatting fixes. Note what you found in your reply instead.
+- If a change elsewhere (e.g. a new rule in `packages/domain`) will affect the offline app, say so in your reply; do not update the offline files yourself.
+
 ## Continuous run
 When a plan says a stretch is a continuous run (none is active now; the last one, 6e.1 → 6f.1, finished in November 2026):
 - Don't stop to ask. For a behaviour question, build the recommended choice, log it in `docs/domain/open-questions.md` as `provisional, built: <what>`, and keep going. Jackkie reviews these later.

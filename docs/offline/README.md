@@ -14,7 +14,7 @@ except what belongs to the whole domain: rules in `docs/domain/contexts/`, ADR-0
 ## Where it stands (paused 2026-12-02)
 - O0 done (Self-check 15 / 15 on the iPhone).
 - O1 built: domain and use cases moved to `packages/domain` and `packages/application`; the API runs them.
-  Branch `offline/o1-packages`, not pushed, not merged.
+  The work is on `main` (commits `bc8638d`..`9f97e4b`); there is no separate branch.
 - Checkpoint O1: items 1–3 verified by Claude (2026-12-02); items 4–5 below are open.
 - Paused to work on new domain logic first.
 

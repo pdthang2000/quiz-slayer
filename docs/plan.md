@@ -1,6 +1,6 @@
 # QuizSlayer — build plan
 
-Status (2026-12-02): Phases 0–6 built and tagged (`phase-0` … `phase-6f.1`). Open: Checkpoint 4 and Checkpoint 6 (a week of real use each, plus the tags `phase-4` and `phase-6`) and Phase 7 (later). Whether the offline app's Checkpoint O6 replaces Checkpoints 4 and 6 is waiting for Jackkie (`docs/offline/README.md`).
+Status (2026-12-02): Phases 0–6 built and tagged (`phase-0` … `phase-6f.1`). Open: Checkpoint 4 and Checkpoint 6 (a week of real use each, plus the tags `phase-4` and `phase-6`) and Phase 7 (later). Next (2026-12-03): Phases 8–10, accounts, QCoins and social (modelled 2026-12-02..03, plan below); Phase 8 starts after Checkpoint 8.0. Whether the offline app's Checkpoint O6 replaces Checkpoints 4 and 6 is waiting for Jackkie (`docs/offline/README.md`).
 Offline app (`apps/offline`, one user, SQLite on the phone): separate plan and notes in `docs/offline/` (in progress since 2026-12-01; paused 2026-12-02 at Checkpoint O1).
 Sizes are rough effort, not dates: S = a sitting, M = a few sittings, L = a week or more of evenings.
 
@@ -10,6 +10,8 @@ Order: finish Card Library end-to-end first (small, fully modelled), then model 
 Phase 0 Setup ─► 1 Card domain ─► 2 Persistence ─► 3 API ─► 4 Frontend
                                                                 │
               7 Ingestion ◄─ 6 Daily Practice code ◄─ 5 Daily Practice model
+
+8.0 Gate ─► 8 Accounts (Firebase) ─► 9 QCoins, Freeze, Unfreeze ─► 10 Social (follow, feed, profile)
 ```
 
 ---
@@ -145,5 +147,75 @@ The import feature (B-17: JSON file + media, re-import by id, draft → reviewed
 
 ---
 
+## Phases 8–10 — Accounts, QCoins and social (modelled 2026-12-02..03)
+Source: `contexts/identity.md` (ID-01..ID-04), `contexts/daily-practice.md` (DP-72..DP-84), `contexts/social.md` (SOC-01..SOC-11), ADR-019. Each phase needs the one before it: QCoins need a real login (DP-79), and the feed needs usernames and QCoins' frozen state (SOC-06).
+
+Every slice ends the usual way: tests (named by rule ID), lint, tsc, `rules:coverage` → stage → `/ddd-review` → commit → tag. Stop at each 🔍 checkpoint for Jackkie. No continuous run unless Jackkie starts one.
+
+The offline app is paused and is not touched by these phases (CLAUDE.md "Offline track is paused"). Phase 9 adds rules to `packages/domain`; when the offline track resumes, it decides what to do with them (it has no sign-in, so no QCoins, DP-79).
+
+### Phase 8.0 — Gate: finish the model and the designs (S, docs only)
+Nothing in Phase 8 is built until these are settled.
+- ~~**Wording** (Q-46)~~ done 2026-12-03: W1..W24 in the context files.
+- ~~**Glossary**~~ done 2026-12-03: QCoin, Check-in, Invite list, Follow, Feed, Username, Profile confirmed.
+- **ADR-020 QCoins design** (proposed by Claude, reviewed by Jackkie): where QCoins live (inside Daily Practice, or a new context that reacts to its events); the aggregates, for example a `QCoinWallet` per user with a ledger of earnings and spendings, and how unfrozen days reach the streak computation (DP-69's "computed, nothing stored" now needs the paid 🧊 days); how earnings react to `DailySessionFinished` through the outbox (once per user and day, idempotent); the check-in command (DP-80); Unfreeze as one command and one transaction (DP-78, DP-84).
+- **ADR-021 Social design** (proposed by Claude, reviewed by Jackkie): aggregates (`Profile` with the username, `Follow`, `ActivityItem`); how the feed and profiles read streaks from Daily Practice (a public query, never its tables); username uniqueness in the database (lower-case unique index, SOC-04).
+
+🔍 **Checkpoint 8.0**
+- [x] Q-46 answered (W1..W24, 2026-12-03); Q-58 answered (DP-85).
+- [x] Glossary terms confirmed (2026-12-03; Coin → QCoin, Daily login → Check-in).
+- [ ] ADR-020 and ADR-021 accepted.
+- [ ] Jackkie has a Firebase project with Email/Password sign-in turned on (steps in 8a).
+
+### Phase 8 — Accounts with Firebase (M–L)
+Rules: ID-01..ID-04, SOC-03, SOC-04, ADR-019. Until slice 8e the API keeps working for the demo user, so the installed app keeps working during the whole phase.
+
+- **8a Firebase spike in Expo Go (S)** — like Phase O0: prove it on the iPhone before building on it. A throw-away screen in `apps/mobile` signs up, receives the verification email, signs in, survives an app restart (Firebase JS SDK with React Native persistence), signs out, and sends a reset-password email. Jackkie's steps, written in the slice: create the Firebase project, turn on Email/Password, copy the app config into `apps/mobile/.env`, create a service-account key for the API and keep it outside git. Check the free-plan limits and write them in ADR-019. → tag `phase-8a`, 🔍 Jackkie runs the spike on his phone.
+- **8b Identity domain + API guard (M)** — `packages/domain/src/identity`: `Invitation` (email, optional preset `userId` for ID-02), `User` (our `userId`, Firebase id, email). `packages/application`: `SignIn` (verified email on the invite list → existing or new `userId`; ID-03, ID-04), a `TokenVerifier` port. `apps/api`: Firebase implementation of `TokenVerifier` (`firebase-admin`), a fake for tests, a Nest guard, and `CurrentUser` reading the checked user. A switch `AUTH_MODE=demo|firebase` (default `demo`) keeps today's behaviour until 8e. Prisma: `users`, `invitations` (adds tables only). Errors: `EmailNotInvited` → 403, `EmailNotVerified` → 403, missing or bad token → 401. Tests: ID-01..ID-04 by rule ID, e2e with the fake verifier. → tag `phase-8b`
+- **8c Username (S–M)** — `Username` value object in the Social domain (SOC-04: characters, lower case, 3–30, dots); `Profile` aggregate; `ChooseUsername` / `ChangeUsername` use cases (unique, old name freed); a lower-case unique index. `GET /me` says whether a username is still needed. Tests SOC-03, SOC-04. → tag `phase-8c`
+- **8d Mobile sign-in flow (M)** — screens: Sign in, Sign up, "Check your inbox" with Resend and "I've verified" (ID-04), Forgot password, Choose username (SOC-04), Sign out in Settings. The API client sends `Authorization: Bearer <token>` on every call and refreshes it. The 401 / 403 errors map to i18n texts (Q-46). The app shows only the sign-in screens without an account (ID-01). → tag `phase-8d`
+- **8e Switch on, and Jackkie takes over the demo data (S)** — Jackkie's email goes on the invite list with the demo `userId` preset (ID-02); he signs in on the new app; the API is switched to `AUTH_MODE=firebase`. Before the switch: a database backup (`pg_dump`). After: all ~800 cards, tracks and streaks are his; a second test account (a friend's or a spare email) sees an empty app. → tag `phase-8e`
+
+🔍 **Checkpoint 8**
+- [ ] On the iPhone: sign up with a spare email that is not invited → "not invited"; invite it → verify → choose a username → empty app.
+- [ ] Jackkie's account shows all his old data (card count, tag count, streak as before).
+- [ ] Forgot password works end to end; the reset email arrives.
+- [ ] An old app build without a token gets 401 after the switch (expected; noted for friends).
+- [ ] `rules:coverage`: ID-01..ID-04, SOC-03, SOC-04 covered. Tag `phase-8`.
+
+### Phase 9 — QCoins, Freeze and Unfreeze (M–L)
+Rules: DP-06 (changed), DP-72..DP-85; design ADR-020.
+
+- **9a Domain (M)** — constants X = 5, Y = 10, I = 2, U = 150 (DP-76, DP-81, DP-77). The wallet aggregate (name from ADR-020): earn the check-in once per user and day (DP-80), Y for the first finished set and I for each further set of the day, for the session's day (DP-75, DP-76, DP-85), never below 0. Streak: a gap of 1–2 missed days is frozen, 3+ resets (DP-72, DP-73); a started set is finished first (DP-83); the day of return is the last chance (DP-82); price = U × months rounded up × missed days, from the longest frozen streak (DP-77, DP-78, DP-84); one Unfreeze saves every frozen streak (DP-78); paid days count in the streak and in Best (DP-69) but are not finished days (DP-23). Every example in DP-72..DP-84 becomes a test. → tag `phase-9a`
+- **9b Persistence + earning by events (M)** — Prisma tables from ADR-020 (adds tables only). Earning reacts to `DailySessionFinished` through the outbox, idempotent (a repeat delivery earns nothing). Integration tests: crash between commit and delivery loses no QCoins; two deliveries earn once. → tag `phase-9b`
+- **9c API (S–M)** — `POST /qcoins/check-in` (DP-80; `X-Time-Zone`; a repeat that day returns +0), `GET /practice/today` gains the balance and the frozen state with its price (DP-84), `POST /practice/unfreeze` with the price the user saw (if it changed meanwhile → 409, the app reloads). Old app builds ignore the new fields (backward compatible). e2e tests. → tag `phase-9c`
+- **9d Mobile (M)** — 🪙 balance in the Today header; check-in once a day on app open (remembered on the phone, the server decides); 🧊 streak and the Unfreeze banner, greyed when short, confirm before paying; 🧊 days in History (DP-84). → tag `phase-9d`
+
+🔍 **Checkpoint 9**
+- [ ] Scenarios on the phone with a test clock or test account: earn 5 + 10 + 2 in one day; miss 1 day → 🧊 + Unfreeze for the right price; miss 2 days → two prices; miss 3 → reset; a started set unfinished → "Finish yesterday's set" first, no Unfreeze yet.
+- [ ] Real use for a week: QCoins add up as expected.
+- [ ] `rules:coverage`: DP-72..DP-85 covered. Tag `phase-9`.
+
+### Phase 10 — Social: follow, feed, profile (M)
+Rules: SOC-01..SOC-11; design ADR-021.
+
+- **10a Domain + persistence (M)** — `Follow` (one way, no approval, no follow of yourself, SOC-01, SOC-02), remove a follower, silent unfollow (SOC-09), `ActivityItem` "followed you" (SOC-07). Tables and indexes from ADR-021. Tests by rule ID. → tag `phase-10a`
+- **10b Queries + API (M)** — username search; feed: followed users with their current overall streak, 🧊 when frozen, highest first (SOC-05, SOC-06); profile: overall streak + Best, active tracks with their streaks, removed tracks hidden (SOC-10, SOC-11); my followers and following with counts, only for me (SOC-08); activity list with unread state (SOC-07). Streaks come from a Daily Practice public query, never its tables. e2e tests. → tag `phase-10b`
+- **10c Mobile (M)** — Feed screen, Search, Profile, my lists with [Remove] / [Unfollow], 🔔 Activity with a dot. → tag `phase-10c`
+
+🔍 **Checkpoint 10**
+- [ ] Two accounts on two phones (or one phone, signing in and out): follow, feed order, 🧊 shown, profile shows tracks, remove follower, unfollow silently, activity dot.
+- [ ] A friend uses it for a week.
+- [ ] `rules:coverage`: SOC-01..SOC-11 covered. Tag `phase-10`.
+
+### Top risks
+1. **Firebase in Expo Go** (sign-in kept after an app restart, the verification-email flow). Mitigation: slice 8a proves it on the iPhone first.
+2. **Losing the demo data at the switch** (ID-02). Mitigation: `pg_dump` before 8e; the switch is a setting, so it can be turned back.
+3. **Streaks stop being "computed, nothing stored"**: paid 🧊 days must enter `streakLength` and Best without breaking DP-19, DP-65 and DP-69. Mitigation: ADR-020 decides it; every existing streak test stays green.
+4. **QCoins earned twice** by repeated outbox delivery. Mitigation: earnings keyed by user, day and reason; integration test.
+5. **Older app builds** stop working at the switch (8e). Acceptable with a handful of users; friends are told to update.
+
+---
+
 ## Decisions still needed for this plan
-None blocking. Provisional choices during the continuous run are logged in `open-questions.md`.
+Phases 8–10: everything in Checkpoint 8.0 (ADR-020, ADR-021). Earlier phases: none blocking.
