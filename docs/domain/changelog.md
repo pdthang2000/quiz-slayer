@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 — Slice 8c: Username built
+- No rule changed. SOC-03, SOC-04 built and tested: `packages/domain/src/social` (`Username`, `Profile`, events `UsernameChosen` / `UsernameChanged`), use cases `ChooseUsername`, `ChangeUsername`, `GetMyProfile`, Prisma `profile` table (unique lower-case username), `GET /me`, `POST /me/username`, `PATCH /me/username` (If-Match).
+- The API does not refuse other calls before a username is chosen; the app asks for it first (SOC-04, slice 8d).
+
 ## 2026-12-03 — Slice 8b: Identity built (sign-in off until 8e)
 - No rule changed. ID-01..ID-04 built and tested: `packages/domain/src/identity` (`User`, `Email`, `Invitation`), `SignIn` use case with a `TokenVerifier` port, `IdentityModule` in the API (Prisma `app_user` and `invitation` tables, a global `AuthGuard`, `IdentityErrorFilter`: 401 NotSignedIn, 403 EmailNotInvited / EmailNotVerified).
 - `AUTH_MODE=demo` stays the default, so the installed app keeps working; e2e tests run `firebase` mode with a fake verifier. `firebase-admin` v13 (Node 20).

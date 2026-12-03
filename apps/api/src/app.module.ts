@@ -6,6 +6,7 @@ import { HealthController } from './health.controller';
 import { IdentityModule } from './identity/identity.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SharedModule } from './shared/shared.module';
+import { SocialModule } from './social/social.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { SharedModule } from './shared/shared.module';
     CardLibraryModule,
     QuestionBankModule,
     DailyPracticeModule,
+    SocialModule,
   ],
   controllers: [HealthController],
 })

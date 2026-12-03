@@ -20,3 +20,8 @@ export async function resetPracticeDb(prisma: PrismaService): Promise<void> {
 export async function resetIdentityDb(prisma: PrismaService): Promise<void> {
   await prisma.db.$executeRaw`TRUNCATE app_user, invitation`;
 }
+
+/** Empties the Social tables. Test setup only. */
+export async function resetSocialDb(prisma: PrismaService): Promise<void> {
+  await prisma.db.$executeRaw`TRUNCATE profile`;
+}

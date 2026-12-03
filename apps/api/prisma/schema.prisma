@@ -282,3 +282,17 @@ model Invitation {
 
   @@map("invitation")
 }
+
+// ---------- Social (ADR-021) ----------
+
+/// SOC-03, SOC-04: one per user, created when the username is chosen. `username` is stored
+/// lower case, so the unique index also catches @Minh vs @minh. SOC-07: `activitySeenAt`.
+model Profile {
+  userId         String    @id @map("user_id") @db.Uuid
+  username       String    @unique
+  activitySeenAt DateTime? @map("activity_seen_at")
+  version        Int       @default(0)
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  @@map("profile")
+}

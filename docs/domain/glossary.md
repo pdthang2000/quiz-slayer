@@ -78,6 +78,7 @@ Names confirmed 2026-10-22. How each error is handled: card-library.md → Error
 | Feed | The list of streaks of the users you follow (SOC-01). | confirmed |
 | Username | A user's unique public name, e.g. `@minh_hsk`; how others find and see them (SOC-03). | confirmed |
 | Profile | A user's page that others can open: overall streak, Best streak and each track's streak (SOC-10). | confirmed |
+| `UsernameChosen` / `UsernameChanged` | Social events: the first username, and a change that frees the old one (SOC-03, SOC-04). No listener yet. | provisional (Q-60) |
 
 ### Daily Practice design terms (ADR-013)
 | Term | Meaning | Status |

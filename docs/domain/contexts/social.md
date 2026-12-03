@@ -2,6 +2,9 @@
 
 Each user is a simple social account. Users follow each other and see the streaks of the people they follow in a feed. This context reads streaks from Daily Practice (DP-19, DP-69) and never changes them. Context name "Social": draft.
 
+## Events (ADR-021)
+`UsernameChosen` (SOC-03), `UsernameChanged` (SOC-04). No listener yet.
+
 ## Rules
 - **SOC-01** `confirmed` — Users **follow** each other, one way (not mutual friends): following someone shows their streak in your **feed**; they do not see yours unless they follow you back. (Q-49, Jackkie, 2026-12-03: "treat each user as a simple social account, we have follow feature, which display each other streak on each other feed")
 ```
