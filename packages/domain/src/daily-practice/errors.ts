@@ -141,3 +141,38 @@ export class PracticeChanged extends DomainError {
     super(`The ${what} was changed meanwhile`);
   }
 }
+
+/** DP-84: Unfreeze with nothing frozen (an outdated screen). */
+export class NothingToUnfreeze extends DomainError {
+  readonly code = 'NothingToUnfreeze';
+  constructor() {
+    super('No streak is frozen today');
+  }
+}
+
+/** DP-84, W18: the price changed since the user confirmed it. */
+export class UnfreezePriceChanged extends DomainError {
+  readonly code = 'UnfreezePriceChanged';
+  constructor(readonly price: number) {
+    super(`The Unfreeze price is now ${price}`);
+  }
+}
+
+/** DP-84, W16: the balance is lower than the price. */
+export class NotEnoughQCoins extends DomainError {
+  readonly code = 'NotEnoughQCoins';
+  constructor(
+    readonly price: number,
+    readonly balance: number,
+  ) {
+    super(`Unfreeze costs ${price} QCoins, the balance is ${balance}`);
+  }
+}
+
+/** CONFLICT-01 style: two changes to one wallet at the same moment; the later one retries. */
+export class QCoinWalletChanged extends DomainError {
+  readonly code = 'QCoinWalletChanged';
+  constructor() {
+    super('The QCoin wallet changed meanwhile');
+  }
+}

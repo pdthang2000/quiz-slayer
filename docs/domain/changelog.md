@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 — Slice 9a: QCoins domain built
+- No rule changed. DP-72..DP-78, DP-80..DP-85 tested in `packages/domain/src/daily-practice`: `QCOINS` constants, `frozenStreak` (Freeze computed from counted and started days), `unfreezePrice`, and the `QCoinWallet` aggregate (check-in, earnings for finished sets, Unfreeze with the confirmed price, never below 0). DP-79 (signed-in users only) is built in 9c.
+- Provisional (continuous run): Q-61, the missed days of an Unfreeze = the distinct days missed by any frozen streak.
+
 ## 2026-12-03 — Slice 8c: Username built
 - No rule changed. SOC-03, SOC-04 built and tested: `packages/domain/src/social` (`Username`, `Profile`, events `UsernameChosen` / `UsernameChanged`), use cases `ChooseUsername`, `ChangeUsername`, `GetMyProfile`, Prisma `profile` table (unique lower-case username), `GET /me`, `POST /me/username`, `PATCH /me/username` (If-Match).
 - The API does not refuse other calls before a username is chosen; the app asks for it first (SOC-04, slice 8d).

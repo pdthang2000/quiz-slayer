@@ -173,7 +173,8 @@ Status: `open` / `answered` (move the answer into the context file, then mark an
 | Q-48 | Freeze vs DP-52: is a started, unfinished day missed at once? | answered (Jackkie, 2026-12-03): (a) no, it can still be finished the next day; missed only after that → DP-83 |
 | Q-58 | Coins and DP-52: which day does a set finished late earn Y / I for? | answered (Jackkie, 2026-12-03): (a) the session's day → DP-85 |
 | Q-59 | Feed and profile: whose timezone for another user's streak? | answered (Jackkie, 2026-12-03): (a) theirs, their last known timezone → SOC-12, ADR-021 |
-| Q-60 | Glossary terms named during the continuous run of Phases 8–10: **User** (an account; code `User`, `UserId`) in slice 8b; the events **UsernameChosen** / **UsernameChanged** in slice 8c. Keep, or rename (e.g. "Account")? | provisional, built: `User`, `UsernameChosen`, `UsernameChanged` (continuous run) |
+| Q-60 | Glossary terms named during the continuous run of Phases 8–10: **User** (an account; code `User`, `UserId`) in slice 8b; the events **UsernameChosen** / **UsernameChanged** in slice 8c. **QCoin wallet** (`QCoinWallet`) in slice 9a. Keep, or rename (e.g. "Account")? | provisional, built: `User`, `UsernameChosen`, `UsernameChanged`, `QCoinWallet` (continuous run) |
+| Q-61 | DP-78 + DP-84: frozen streaks with different gaps. Example: overall missed only Mon (HSK4 done Tue), TOEIC missed Mon + Tue. One Unfreeze, price per missed day: how many days? (a) the distinct missed days of all frozen streaks (Mon, Tue → 2); (b) the missed days of the longest streak only. | provisional, built: (a) (continuous run, slice 9a) |
 
 ## Offline app (docs/offline/plan.md, ADR-015..017)
 Asked 2026-11-28. Jackkie asked Claude to choose (2026-11-28); the answers are provisional until he confirms. Jackkie decided the same day: logic shared in `packages/domain`, SQLite wrapper only in `apps/offline`, data forked from Postgres after the one-time import.

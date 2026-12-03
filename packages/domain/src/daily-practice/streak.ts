@@ -8,7 +8,8 @@ import { LocalDate } from './local-date';
  *   Mon ✓ Tue — Wed ✓ (today Wed) → 1
  *   Sun ✓ Mon 3/10 (today Tue)    → 0
  * Per track: that track's finished days. Overall: days with any finished set.
- * Computed from finished sessions, not stored (ADR-013).
+ * Computed from finished sessions, not stored (ADR-013). Since ADR-020 the caller passes the
+ * counted days: finished days plus the days unfrozen for this streak (DP-73).
  */
 export function streakLength(
   finishedDays: Iterable<string>,
