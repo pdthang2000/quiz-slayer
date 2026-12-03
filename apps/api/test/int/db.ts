@@ -15,3 +15,8 @@ export async function resetPracticeDb(prisma: PrismaService): Promise<void> {
   await prisma.db
     .$executeRaw`TRUNCATE outbox_event, question_note, quiz_progress, daily_session, track, quiz_tag, question, quiz, quiz_set`;
 }
+
+/** Empties the Identity tables. Test setup only. */
+export async function resetIdentityDb(prisma: PrismaService): Promise<void> {
+  await prisma.db.$executeRaw`TRUNCATE app_user, invitation`;
+}

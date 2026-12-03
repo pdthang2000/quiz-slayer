@@ -6,7 +6,7 @@ import { builtinModules } from 'node:module';
 import tseslint from 'typescript-eslint';
 
 // Prisma stays in infrastructure/.
-const CONTEXTS = ['card-library', 'daily-practice', 'question-bank'];
+const CONTEXTS = ['card-library', 'daily-practice', 'identity', 'question-bank', 'social'];
 
 const outsideInfrastructure = [
   {

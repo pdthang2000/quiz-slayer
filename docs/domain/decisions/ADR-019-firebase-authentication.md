@@ -33,6 +33,8 @@ Identity is a generic subdomain (`subdomains.md`): it gives no advantage to buil
 - `CurrentUser` changes from "always the demo user" to "the user of the checked token". Every use case and controller stays as it is.
 - A new Nest module in `apps/api` for identity: the token guard, the Firebase-to-`userId` mapping, and the Firebase Admin credentials (a service-account key kept out of git).
 - `apps/mobile` gets sign-up, sign-in, verify-email and forgot-password screens built on the Firebase SDK, and sends the token on every call. Older app builds without a token stop working once the API requires one; how and when that switch happens is part of the plan.
+- `firebase-admin` is pinned to v13: v14 needs Node 22, and the API runs on Node 20 (2026-12-03). Moving to Node 22 later allows v14.
+- Until slice 8e the API runs with `AUTH_MODE=demo` (every request is the demo user); `AUTH_MODE=firebase` turns sign-in on. Routes marked `@Public()` (the health check) need no sign-in.
 - The Firebase free-plan limits (active users, emails per day) must be checked when the project is set up; ours is a handful of users.
 - The offline app (`apps/offline`) has no server and no sign-in, so by DP-79 it has no QCoins. This ADR does not change it.
 - If the app is ever published on the App Store with Google sign-in, Apple's rules also require Sign in with Apple, which needs a paid Apple developer account. Email and password alone do not trigger that rule.

@@ -259,3 +259,26 @@ model OutboxEvent {
   @@index([deliveredAt, nextAttemptAt])
   @@map("outbox_event")
 }
+
+// ---------- Identity (ADR-019) ----------
+
+/// ID-01..ID-04: an account. `id` is our own user id, stored by every context; the
+/// provider's id (Firebase uid) links it to the sign-in account. "user" is a Postgres word.
+model AppUser {
+  id             String   @id @db.Uuid
+  providerUserId String   @unique @map("provider_user_id")
+  email          String
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("app_user")
+}
+
+/// ID-03: the invite list. Jackkie adds rows by hand (a table, so friends' addresses never go
+/// into git). ID-02: his own row presets the demo user's id. `email` is stored lower case.
+model Invitation {
+  email        String   @id
+  presetUserId String?  @map("preset_user_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("invitation")
+}

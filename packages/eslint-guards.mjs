@@ -4,7 +4,7 @@
 import { builtinModules } from 'node:module';
 
 /** Bounded contexts. A file in one context must not import another context's domain. */
-export const CONTEXTS = ['card-library', 'daily-practice', 'question-bank'];
+export const CONTEXTS = ['card-library', 'daily-practice', 'identity', 'question-bank', 'social'];
 
 const frameworks = {
   group: [

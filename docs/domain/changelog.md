@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 — Slice 8b: Identity built (sign-in off until 8e)
+- No rule changed. ID-01..ID-04 built and tested: `packages/domain/src/identity` (`User`, `Email`, `Invitation`), `SignIn` use case with a `TokenVerifier` port, `IdentityModule` in the API (Prisma `app_user` and `invitation` tables, a global `AuthGuard`, `IdentityErrorFilter`: 401 NotSignedIn, 403 EmailNotInvited / EmailNotVerified).
+- `AUTH_MODE=demo` stays the default, so the installed app keeps working; e2e tests run `firebase` mode with a fake verifier. `firebase-admin` v13 (Node 20).
+
 ## 2026-12-03 — Social: follow and a streak feed
 - New context `contexts/social.md` (name draft). Confirmed by Jackkie: SOC-01 one-way follow, streaks shown in a feed (no friend list); SOC-02 no approval, the followed user is told and can remove a follower; SOC-03 a unique username, emails never shown; SOC-04 Instagram-like username rules (a–z 0–9 . _, lowercase, 3–30, change anytime, no display name); SOC-05 the feed shows only the current overall streak; SOC-06 no today mark, highest first, frozen = 🧊.
 - Then: SOC-07 follow notices in an in-app Activity list (push later, B-29); SOC-08 follower / following lists with counts, seen only by their owner; SOC-09 silent unfollow; SOC-10 a profile with overall streak, Best and each track's streak (track names visible there, the feed stays minimal); SOC-11 anyone can open a profile, removed tracks hidden, only the overall Best, frozen = 🧊.
