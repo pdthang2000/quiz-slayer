@@ -52,6 +52,10 @@ Lan (not a follower) opens @jackkie:
   HSK4   🔥40
   TOEIC  🧊12        (HSK3, removed, not shown)
 ```
+- **SOC-12** `confirmed` — Another user's streak (feed, profile) is counted with **their** last known timezone (the one of their latest session), so everyone sees the same number as their own Today screen. (Q-59 (a), Jackkie, 2026-12-03)
+```
+Minh in Hanoi finishes Mon 23:30 → his Today 🔥45 → Jackkie's feed: @minh_hsk 🔥45
+```
 
 ## Texts (Q-46, Jackkie, 2026-12-03: all accepted)
 | # | Where | Text |

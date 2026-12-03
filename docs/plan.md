@@ -158,13 +158,13 @@ The offline app is paused and is not touched by these phases (CLAUDE.md "Offline
 Nothing in Phase 8 is built until these are settled.
 - ~~**Wording** (Q-46)~~ done 2026-12-03: W1..W24 in the context files.
 - ~~**Glossary**~~ done 2026-12-03: QCoin, Check-in, Invite list, Follow, Feed, Username, Profile confirmed.
-- **ADR-020 QCoins design** (proposed by Claude, reviewed by Jackkie): where QCoins live (inside Daily Practice, or a new context that reacts to its events); the aggregates, for example a `QCoinWallet` per user with a ledger of earnings and spendings, and how unfrozen days reach the streak computation (DP-69's "computed, nothing stored" now needs the paid 🧊 days); how earnings react to `DailySessionFinished` through the outbox (once per user and day, idempotent); the check-in command (DP-80); Unfreeze as one command and one transaction (DP-78, DP-84).
-- **ADR-021 Social design** (proposed by Claude, reviewed by Jackkie): aggregates (`Profile` with the username, `Follow`, `ActivityItem`); how the feed and profiles read streaks from Daily Practice (a public query, never its tables); username uniqueness in the database (lower-case unique index, SOC-04).
+- **ADR-020 QCoins design** (accepted 2026-12-03): where QCoins live (inside Daily Practice, or a new context that reacts to its events); the aggregates, for example a `QCoinWallet` per user with a ledger of earnings and spendings, and how unfrozen days reach the streak computation (DP-69's "computed, nothing stored" now needs the paid 🧊 days); how earnings react to `DailySessionFinished` through the outbox (once per user and day, idempotent); the check-in command (DP-80); Unfreeze as one command and one transaction (DP-78, DP-84).
+- **ADR-021 Social design** (accepted 2026-12-03): aggregates (`Profile` with the username, `Follow`, `ActivityItem`); how the feed and profiles read streaks from Daily Practice (a public query, never its tables); username uniqueness in the database (lower-case unique index, SOC-04).
 
 🔍 **Checkpoint 8.0**
 - [x] Q-46 answered (W1..W24, 2026-12-03); Q-58 answered (DP-85).
 - [x] Glossary terms confirmed (2026-12-03; Coin → QCoin, Daily login → Check-in).
-- [ ] ADR-020 and ADR-021 accepted.
+- [x] ADR-020 and ADR-021 accepted (Jackkie, 2026-12-03).
 - [ ] Jackkie has a Firebase project with Email/Password sign-in turned on (steps in 8a).
 
 ### Phase 8 — Accounts with Firebase (M–L)
@@ -218,4 +218,4 @@ Rules: SOC-01..SOC-11; design ADR-021.
 ---
 
 ## Decisions still needed for this plan
-Phases 8–10: everything in Checkpoint 8.0 (ADR-020, ADR-021). Earlier phases: none blocking.
+Phases 8–10: only the Firebase project (Checkpoint 8.0, last box). Earlier phases: none blocking.

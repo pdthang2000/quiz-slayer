@@ -172,6 +172,7 @@ Status: `open` / `answered` (move the answer into the context file, then mark an
 | Q-42 | Frozen streak on the user's own screens. | answered (Jackkie, 2026-12-03): all recommended (🧊 + banner, greyed when short, confirm, 🧊 in History, one price per missed day (changed from one price for the gap, same day), balance in the Today header, quiet end) → DP-84 |
 | Q-48 | Freeze vs DP-52: is a started, unfinished day missed at once? | answered (Jackkie, 2026-12-03): (a) no, it can still be finished the next day; missed only after that → DP-83 |
 | Q-58 | Coins and DP-52: which day does a set finished late earn Y / I for? | answered (Jackkie, 2026-12-03): (a) the session's day → DP-85 |
+| Q-59 | Feed and profile: whose timezone for another user's streak? | answered (Jackkie, 2026-12-03): (a) theirs, their last known timezone → SOC-12, ADR-021 |
 
 ## Offline app (docs/offline/plan.md, ADR-015..017)
 Asked 2026-11-28. Jackkie asked Claude to choose (2026-11-28); the answers are provisional until he confirms. Jackkie decided the same day: logic shared in `packages/domain`, SQLite wrapper only in `apps/offline`, data forked from Postgres after the one-time import.
