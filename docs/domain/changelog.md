@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05 — Slice 8d: sign-in screens; Q-62..Q-65 answered
+- New rules (Jackkie): ID-05 "Sign out" on the "Check your inbox" and not-invited screens, Resend adds no message (Q-64); ID-06 the password is typed once, with a show/hide eye (Q-65). New texts W25..W27 sign-up errors (Q-62), W28, W29 Forgot password (Q-63).
+- Q-66 (on the iPhone): the password switch is the words "Show" / "Hide" (W30); Sign in links to Sign up and back (W31, W32).
+- ID-03 changed (Jackkie, Q-67): sign-up is open to anyone with the app; the invite list is retired (glossary) and removed in slice 8f.
+- Built in `apps/mobile`: Welcome (Sign in / Sign up), Sign in, Sign up, Forgot password, Check your inbox, not invited, Choose a username, Sign out in Settings. The API client sends `Authorization: Bearer <token>` and, after a 401, retries once with a fresh token. The 8a spike screen is removed.
+
 ## 2026-12-05 — Slice 8a: Firebase spike passed on the iPhone
 - No rule changed. Firebase project `quizslayer-18072000` created with Email/Password sign-in (Checkpoint 8.0 done). A throw-away Settings → Firebase spike screen proved the Firebase JS SDK in Expo Go: sign-up, verification email, sign-in kept after a restart, ID token, sign-out, wrong password, reset email. Free-plan limits recorded in ADR-019. The Mac moved to Node 24 (Expo SDK 58 needs 22.13+).
 

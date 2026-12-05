@@ -1,3 +1,4 @@
+import { setTokenProvider } from './auth-token';
 import { ApiError, REQUEST_TIMEOUT_MS, request, toQueryString } from './client';
 
 const fetchMock = jest.fn();
@@ -11,7 +12,10 @@ function respond(status: number, body?: unknown) {
   });
 }
 
-beforeEach(() => fetchMock.mockReset());
+beforeEach(() => {
+  fetchMock.mockReset();
+  setTokenProvider(null);
+});
 
 describe('API client', () => {
   it('CONFLICT-01: sends the version the screen showed in If-Match', async () => {
@@ -73,9 +77,9 @@ describe('API client', () => {
       );
       const result = request('GET', '/cards').catch((e: unknown) => e);
       expect(REQUEST_TIMEOUT_MS).toBe(15_000);
-      jest.advanceTimersByTime(14_999);
+      await jest.advanceTimersByTimeAsync(14_999);
       expect(fetchMock.mock.calls[0][1].signal.aborted).toBe(false);
-      jest.advanceTimersByTime(1);
+      await jest.advanceTimersByTimeAsync(1);
       expect(await result).toMatchObject({ status: 0, code: 'Network' });
     } finally {
       jest.useRealTimers();
@@ -91,5 +95,36 @@ describe('API client', () => {
     const error = await request('GET', '/cards').catch((e: unknown) => e);
     expect(error).toBeInstanceOf(ApiError);
     expect(error).toMatchObject({ status: 502, code: 'Http502' });
+  });
+
+  it('signed in (ADR-019) → every call sends Authorization: Bearer <token>', async () => {
+    setTokenProvider(async () => 'token-1');
+    respond(200, { items: [] });
+    await request('GET', '/cards');
+    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBe('Bearer token-1');
+  });
+
+  it('ID-01: signed out → no Authorization header', async () => {
+    respond(200, { items: [] });
+    await request('GET', '/cards');
+    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBeUndefined();
+  });
+
+  it('a 401 (ADR-019) gets a fresh token from Firebase and the call is tried once more', async () => {
+    const provider = jest.fn(async (force: boolean) => (force ? 'fresh' : 'expired'));
+    setTokenProvider(provider);
+    respond(401, { error: 'NotSignedIn', message: 'token expired' });
+    respond(200, { username: 'minh' });
+    await expect(request('GET', '/me')).resolves.toEqual({ username: 'minh' });
+    expect(provider).toHaveBeenLastCalledWith(true);
+    expect(fetchMock.mock.calls[1][1].headers.Authorization).toBe('Bearer fresh');
+  });
+
+  it('a second 401 (ADR-019) is returned, not retried forever', async () => {
+    setTokenProvider(async () => 'bad');
+    respond(401, { error: 'NotSignedIn', message: 'no' });
+    respond(401, { error: 'NotSignedIn', message: 'no' });
+    await expect(request('GET', '/me')).rejects.toMatchObject({ status: 401, code: 'NotSignedIn' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

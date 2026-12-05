@@ -62,6 +62,11 @@ const KNOWN = new Set([
   'DailySessionNotFound',
   'TrackNotFound',
   'QuestionTagNotFound',
+  // Social (social.md W13, W14)
+  'UsernameTaken',
+  'InvalidUsername.characters',
+  'InvalidUsername.length',
+  'InvalidUsername.dots',
 ]);
 
 /**

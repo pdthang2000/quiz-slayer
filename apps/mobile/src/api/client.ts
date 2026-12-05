@@ -1,4 +1,5 @@
 import { config } from '../config';
+import { getToken } from './auth-token';
 
 /**
  * A failed API call. `code` is the server's error code (card-library.md → Error handling),
@@ -56,28 +57,15 @@ export async function request<T>(
   if (options.version !== undefined) headers['If-Match'] = `"${options.version}"`;
   Object.assign(headers, options.headers);
 
-  // AbortController + setTimeout rather than AbortSignal.timeout, which React Native lacks.
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
-  let response: Response;
-  let text: string;
-  try {
-    response = await fetch(
-      `${config.apiUrl}${path}${toQueryString(options.query)}`,
-      {
-        method,
-        headers,
-        body:
-          options.body === undefined ? undefined : JSON.stringify(options.body),
-        signal: controller.signal,
-      },
-    );
-    text = await response.text();
-  } catch {
-    throw new ApiError(0, 'Network', {});
-  } finally {
-    clearTimeout(timer);
+  // ADR-019: every call carries the Firebase ID token when someone is signed in. A 401 means the
+  // token expired or was revoked meanwhile: ask Firebase for a fresh one and try once more.
+  let token = await getToken(false);
+  let sent = await send(method, path, options, headers, token);
+  if (sent.response.status === 401 && token) {
+    token = await getToken(true);
+    if (token) sent = await send(method, path, options, headers, token);
   }
+  const { response, text } = sent;
 
   let body: unknown;
   try {
@@ -94,4 +82,35 @@ export async function request<T>(
     throw new ApiError(response.status, code, data);
   }
   return body as T;
+}
+
+async function send(
+  method: string,
+  path: string,
+  options: RequestOptions,
+  baseHeaders: Record<string, string>,
+  token: string | null,
+): Promise<{ response: Response; text: string }> {
+  const headers = token ? { ...baseHeaders, Authorization: `Bearer ${token}` } : baseHeaders;
+  // AbortController + setTimeout rather than AbortSignal.timeout, which React Native lacks.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(
+      `${config.apiUrl}${path}${toQueryString(options.query)}`,
+      {
+        method,
+        headers,
+        body:
+          options.body === undefined ? undefined : JSON.stringify(options.body),
+        signal: controller.signal,
+      },
+    );
+    const text = await response.text();
+    return { response, text };
+  } catch {
+    throw new ApiError(0, 'Network', {});
+  } finally {
+    clearTimeout(timer);
+  }
 }

@@ -1,12 +1,14 @@
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../auth/session';
 import { AppearancePicker } from '../../features/settings/AppearancePicker';
 import { spacing, useTheme } from '../../theme';
 
 export default function SettingsScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const auth = useAuth();
   return (
     <ScrollView
       contentInsetAdjustmentBehavior="automatic"
@@ -24,15 +26,14 @@ export default function SettingsScreen() {
         <Text style={{ color: colors.textMuted }}>›</Text>
       </Pressable>
       <AppearancePicker />
-      {/* Slice 8a, throw-away: the Firebase spike. Removed in 8d. */}
+      {/* W10, ID-05 */}
       <Pressable
-        onPress={() => router.push('/dev/firebase-spike')}
+        onPress={() => void auth.signOut()}
         accessibilityRole="button"
-        testID="settings-firebase-spike"
+        testID="settings-sign-out"
         style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}
       >
-        <Text style={[styles.label, { color: colors.text }]}>{t('spike.title')}</Text>
-        <Text style={{ color: colors.textMuted }}>›</Text>
+        <Text style={[styles.label, { color: colors.danger }]}>{t('auth.signOut')}</Text>
       </Pressable>
     </ScrollView>
   );

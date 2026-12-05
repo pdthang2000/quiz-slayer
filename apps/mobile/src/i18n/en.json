@@ -79,7 +79,13 @@
     "PracticeChanged": "Changed on another device. Refresh.",
     "DailySessionNotFound": "Not found. Refresh.",
     "TrackNotFound": "Not found. Refresh.",
-    "QuestionTagNotFound": "Not found. Refresh."
+    "QuestionTagNotFound": "Not found. Refresh.",
+    "UsernameTaken": "This username is taken.",
+    "InvalidUsername": {
+      "characters": "Use only a–z, 0–9, . and _",
+      "length": "3 to 30 characters",
+      "dots": "No dot at the start or end, and no two dots in a row"
+    }
   },
   "settings": {
     "appearance": "Appearance",
@@ -244,19 +250,36 @@
     "removeAction": "Remove",
     "removed": "Track removed"
   },
-  "spike": {
-    "title": "Firebase spike",
-    "notConfigured": "Firebase is not set up: fill EXPO_PUBLIC_FIREBASE_* in apps/mobile/.env, then restart Expo.",
-    "signedIn": "Signed in: {{email}} (email verified: {{verified}})",
-    "signedOut": "Signed out",
+  "auth": {
+    "appName": "QuizSlayer",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
     "email": "Email",
     "password": "Password",
-    "signUp": "Sign up",
-    "signIn": "Sign in",
-    "checkVerified": "I've verified",
-    "resend": "Resend email",
-    "token": "Get token",
-    "reset": "Reset password",
-    "signOut": "Sign out"
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "show": "Show",
+    "hide": "Hide",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "No account?",
+    "haveAccount": "Have an account?",
+    "resetTitle": "Reset password",
+    "sendResetLink": "Send reset link",
+    "resetSent": "We sent a reset link to {{email}}.",
+    "checkInbox": "Check your inbox: we sent a link to {{email}}",
+    "resend": "Resend",
+    "verified": "I've verified",
+    "notInvited": "This email is not invited.",
+    "signOut": "Sign out",
+    "chooseUsername": "Choose a username",
+    "usernameHint": "a–z, 0–9, . and _ · 3 to 30 characters",
+    "errors": {
+      "wrongCredentials": "Email or password is wrong.",
+      "tooManyTries": "Too many tries. Try again in a few minutes.",
+      "notVerifiedYet": "Not verified yet. Open the link in the email first.",
+      "emailInUse": "This email already has an account. Sign in instead.",
+      "weakPassword": "Use at least 6 characters.",
+      "invalidEmail": "Enter a valid email."
+    }
   }
 }
