@@ -273,16 +273,6 @@ model AppUser {
   @@map("app_user")
 }
 
-/// Unused since slice 8f: sign-up is open (ID-03 changed), so nothing reads the invite list.
-/// Kept until Jackkie agrees to drop it, because dropping it deletes its rows.
-model Invitation {
-  email        String   @id
-  presetUserId String?  @map("preset_user_id") @db.Uuid
-  createdAt    DateTime @default(now()) @map("created_at")
-
-  @@map("invitation")
-}
-
 // ---------- Social (ADR-021) ----------
 
 /// SOC-03, SOC-04: one per user, created when the username is chosen. `username` is stored
