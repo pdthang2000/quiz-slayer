@@ -1,5 +1,5 @@
 import type { Email } from './email';
-import type { ProviderUserId } from './ids';
+import type { ProviderUserId, UserId } from './ids';
 import type { Invitation } from './invitation';
 import type { User } from './user';
 
@@ -7,6 +7,8 @@ import type { User } from './user';
 
 export interface UserRepository {
   findByProviderUserId(id: ProviderUserId): Promise<User | null>;
+  /** DP-79: does this user id belong to a real account? */
+  exists(id: UserId): Promise<boolean>;
   /** Two first requests at once for the same account: the later one fails (UserExists). */
   add(user: User): Promise<void>;
 }

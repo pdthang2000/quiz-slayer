@@ -36,6 +36,7 @@ function setup(invited: Invitation[], { race = false } = {}) {
     {
       findByProviderUserId: (id) =>
         Promise.resolve(users.find((u) => u.providerUserId === id) ?? null),
+      exists: (id) => Promise.resolve(users.some((u) => u.id === id)),
       add: (user) => {
         if (users.some((u) => u.providerUserId === user.providerUserId))
           return Promise.reject(new UserExists());

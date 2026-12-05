@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-03 — Slice 9b: QCoins stored, earned through the outbox
+- No rule changed. `PrismaQCoinWalletRepository` stores the wallet, its ledger lines and unfrozen days (migration `qcoins` only adds tables; partial unique indexes back up one check-in and one first set per user and day). `EarnQCoinsForFinishedSet` reacts to `DailySessionFinished` (DP-75, DP-76, DP-85), idempotent per session; it asks Identity's public `HasAccount` first (DP-79: the demo user earns nothing).
+
 ## 2026-12-03 — Slice 9a: QCoins domain built
 - No rule changed. DP-72..DP-78, DP-80..DP-85 tested in `packages/domain/src/daily-practice`: `QCOINS` constants, `frozenStreak` (Freeze computed from counted and started days), `unfreezePrice`, and the `QCoinWallet` aggregate (check-in, earnings for finished sets, Unfreeze with the confirmed price, never below 0). DP-79 (signed-in users only) is built in 9c.
 - Provisional (continuous run): Q-61, the missed days of an Unfreeze = the distinct days missed by any frozen streak.

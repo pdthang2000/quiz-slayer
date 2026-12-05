@@ -8,6 +8,7 @@ import type {
 } from './ids';
 import type { LocalDate } from './local-date';
 import type { QuestionNote } from './question-note';
+import type { QCoinWallet } from './qcoin-wallet';
 import type { QuizProgress } from './quiz-progress';
 import type { Track } from './track';
 
@@ -61,4 +62,16 @@ export interface QuestionNoteRepository {
   save(note: QuestionNote): Promise<void>;
   /** DP-51: every user's notes on these questions. */
   deleteOfQuestions(questionIds: readonly QuestionId[]): Promise<void>;
+}
+
+export interface QCoinWalletRepository {
+  /**
+   * The user's wallet with the ledger lines from `sinceDay` on (ADR-020: only recent days are
+   * needed by the once-a-day rules). Null before the user's first QCoin.
+   */
+  find(userId: UserId, sinceDay: LocalDate): Promise<QCoinWallet | null>;
+  /** The first QCoin: a wallet stored at the same moment by another request → QCoinWalletChanged. */
+  add(wallet: QCoinWallet): Promise<void>;
+  /** Appends the new ledger lines and unfrozen days; a moved version → QCoinWalletChanged. */
+  save(wallet: QCoinWallet): Promise<void>;
 }

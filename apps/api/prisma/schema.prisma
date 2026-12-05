@@ -296,3 +296,44 @@ model Profile {
 
   @@map("profile")
 }
+
+// ---------- QCoins (Daily Practice, ADR-020) ----------
+
+/// DP-72..DP-85: one per user, created with the first QCoin. The balance is updated in the same
+/// transaction as its ledger lines.
+model QCoinWallet {
+  userId    String   @id @map("user_id") @db.Uuid
+  balance   Int
+  version   Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("qcoin_wallet")
+}
+
+/// The wallet's history: +5 check-in, +10 first set, +2 extra set, −price Unfreeze.
+/// Backstops for the once-a-day rules: one line per session, and (partial unique indexes in the
+/// migration) one check-in and one first set per user and day.
+model QCoinLedgerEntry {
+  id        String   @id @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  day       DateTime @db.Date
+  reason    String
+  amount    Int
+  sessionId String?  @map("session_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([userId, sessionId])
+  @@index([userId, day])
+  @@map("qcoin_ledger_entry")
+}
+
+/// DP-73, DP-78: a day paid for with an Unfreeze, per streak (`overall` or a track id). It counts
+/// in that streak (and Best) but is not a finished day (DP-23).
+model UnfrozenDay {
+  userId String   @map("user_id") @db.Uuid
+  scope  String
+  day    DateTime @db.Date
+
+  @@id([userId, scope, day])
+  @@map("unfrozen_day")
+}

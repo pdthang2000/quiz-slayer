@@ -31,6 +31,10 @@ export class PrismaUserRepository implements UserRepository {
       : null;
   }
 
+  async exists(id: UserId): Promise<boolean> {
+    return (await this.prisma.db.appUser.count({ where: { id } })) > 0;
+  }
+
   async add(user: User): Promise<void> {
     try {
       await this.prisma.db.appUser.create({

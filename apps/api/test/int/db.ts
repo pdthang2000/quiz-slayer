@@ -25,3 +25,8 @@ export async function resetIdentityDb(prisma: PrismaService): Promise<void> {
 export async function resetSocialDb(prisma: PrismaService): Promise<void> {
   await prisma.db.$executeRaw`TRUNCATE profile`;
 }
+
+export async function resetQCoinDb(prisma: PrismaService): Promise<void> {
+  await prisma.db
+    .$executeRaw`TRUNCATE outbox_event, qcoin_wallet, qcoin_ledger_entry, unfrozen_day`;
+}

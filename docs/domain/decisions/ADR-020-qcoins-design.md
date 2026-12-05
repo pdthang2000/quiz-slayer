@@ -14,7 +14,7 @@ QCoins are earned (check-in, finished sets) and spent on an Unfreeze (DP-72..DP-
 ### Where QCoins live: inside Daily Practice
 All QCoin rules are DP rules, and the Unfreeze price and window depend on Daily Practice's streaks and sessions. A separate context would have to copy or query those streaks for every decision. If QCoins later earn from other places (cards, social), they can move to their own context, which reacts to events.
 
-Code: `packages/domain/src/daily-practice/qcoins/`, use cases in `packages/application/src/daily-practice/`.
+Code: `packages/domain/src/daily-practice/` (`qcoins.ts`, `freeze.ts`, `qcoin-wallet.ts`), use cases in `packages/application/src/daily-practice/`.
 
 ### One aggregate: `QCoinWallet` (one per user)
 | Holds | Why |
@@ -65,7 +65,7 @@ Only the wallet changes, so this is one transaction without an exception ADR.
 - **Balance computed from the ledger on every read.** No balance column to keep in step, but every Today read sums the whole history. The stored balance is updated in the same transaction as its ledger entry, so it cannot drift.
 
 ## Consequences
-- New tables: `qcoin_wallets` (user, balance, version), `qcoin_ledger_entries`, `unfrozen_days` (user, scope, day). The migration only adds tables.
+- New tables (singular, like every other table): `qcoin_wallet` (user, balance, version), `qcoin_ledger_entry`, `unfrozen_day` (user, scope, day). The once-a-day keys are partial unique indexes: one `check-in` and one `first-set` line per user and day. The migration only adds tables.
 - `streak.ts` changes its input from "finished days" to "counted days". Every existing DP-19, DP-65 and DP-69 test must stay green with no unfrozen days.
 - `DailySessionFinished` gets its first real handler; the integration tests of ADR-014 (repeat delivery, crash, failing handler) are repeated for it.
 - The offline app shares `packages/`, so it gets the code too, but it has no sign-in and does not wire it (DP-79).

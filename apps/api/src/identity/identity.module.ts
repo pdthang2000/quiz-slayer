@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { HasAccount } from '@quizslayer/application/identity/has-account';
 import { SignIn } from '@quizslayer/application/identity/sign-in';
 import { useCase } from '../shared/use-case.provider';
 import { ID_GENERATOR, TRANSACTION_RUNNER } from '../shared/shared.tokens';
@@ -39,8 +40,10 @@ function authMode(): AuthMode {
       INVITATION_REPOSITORY,
       ID_GENERATOR,
     ]),
+    useCase(HasAccount, [USER_REPOSITORY]),
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_FILTER, useClass: IdentityErrorFilter },
   ],
+  exports: [HasAccount],
 })
 export class IdentityModule {}
