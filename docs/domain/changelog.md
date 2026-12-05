@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 — Slice 8e: sign-in switched on
+- No rule changed. The API runs with `AUTH_MODE=firebase`. Jackkie's email was put on the invite list with the demo user's id (ID-02); his first sign-in linked his Firebase account to it, so all existing data (username `thangfkphan`) is his. A second email gets "This email is not invited." until slice 8f opens sign-up (ID-03 changed). Database backup taken first.
+
 ## 2026-12-05 — Slice 8d: sign-in screens; Q-62..Q-65 answered
 - New rules (Jackkie): ID-05 "Sign out" on the "Check your inbox" and not-invited screens, Resend adds no message (Q-64); ID-06 the password is typed once, with a show/hide eye (Q-65). New texts W25..W27 sign-up errors (Q-62), W28, W29 Forgot password (Q-63).
 - Q-66 (on the iPhone): the password switch is the words "Show" / "Hide" (W30); Sign in links to Sign up and back (W31, W32).
