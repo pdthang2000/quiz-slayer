@@ -154,12 +154,14 @@ Every slice ends the usual way: tests (named by rule ID), lint, tsc, `rules:cove
 
 The offline app is paused and is not touched by these phases (CLAUDE.md "Offline track is paused"). Phase 9 adds rules to `packages/domain`; when the offline track resumes, it decides what to do with them (it has no sign-in, so no QCoins, DP-79).
 
-### Continuous run: backend of Phases 8–10 without Firebase (paused after 9b, 2026-12-05)
+### Continuous run: backend of Phases 8–10 without Firebase (paused after 9b, restarted 2026-12-05 after Phase 8)
 Jackkie, 2026-12-03: build what does not need Firebase or the phone first, as one continuous run (CLAUDE.md "Continuous run").
 Order: **8b** Identity (fake token verifier; the `firebase-admin` adapter written but off, `AUTH_MODE=demo` stays the default) → **8c** Username → **9a** QCoins domain → **9b** QCoins persistence + earning → **9c** QCoins API → **10a + 10b** Social domain, persistence, queries, API.
 Stops after 10b, or earlier for anything irreversible or destructive, or tests that can't be made green. Left for later (Firebase or the phone): 8a, 8d, 8e, 9d, 10c.
 
 **Paused 2026-12-05 by Jackkie after 9b** (`phase-9b`), to set up Firebase first. Checkpoint 8.0 and slice 8a done 2026-12-05. Not built yet from this run: 9c, 10a + 10b. They resume only when Jackkie restarts the run; until then the normal rule applies (stop at each checkpoint).
+
+**Restarted 2026-12-05 by Jackkie ("go")**, after Phase 8 was finished (`phase-8`). Left in this run: **9c → 10a → 10b**; it stops after 10b. 9d and 10c (the phone) come after, with their checkpoints.
 
 ### Phase 8.0 — Gate: finish the model and the designs (S, docs only)
 Nothing in Phase 8 is built until these are settled.

@@ -107,7 +107,7 @@ Always ask (write it in `docs/domain/open-questions.md`, keep working on what is
 - If a change elsewhere (e.g. a new rule in `packages/domain`) will affect the offline app, say so in your reply; do not update the offline files yourself.
 
 ## Continuous run
-When a plan says a stretch is a continuous run (none active now: the backend run of Phases 8–10 was paused by Jackkie after 9b on 2026-12-05 to set up Firebase, see `docs/plan.md`; the one before, 6e.1 → 6f.1, finished in November 2026):
+When a plan says a stretch is a continuous run (active now: the backend run of Phases 8–10, restarted by Jackkie on 2026-12-05 for 9c → 10a → 10b, see `docs/plan.md`; the one before, 6e.1 → 6f.1, finished in November 2026):
 - Don't stop to ask. For a behaviour question, build the recommended choice, log it in `docs/domain/open-questions.md` as `provisional, built: <what>`, and keep going. Jackkie reviews these later.
 - Never record a provisional choice as `confirmed`.
 - Each slice: tests, lint, tsc, rules coverage → stage → `/ddd-review` → commit → tag → next slice. `git pull` first; don't push.
