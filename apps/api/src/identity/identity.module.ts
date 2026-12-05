@@ -10,14 +10,10 @@ import { FirebaseTokenVerifier } from './firebase-token-verifier';
 import {
   AUTH_MODE,
   type AuthMode,
-  INVITATION_REPOSITORY,
   TOKEN_VERIFIER,
   USER_REPOSITORY,
 } from './identity.tokens';
-import {
-  PrismaInvitationRepository,
-  PrismaUserRepository,
-} from './infrastructure/prisma-identity.repositories';
+import { PrismaUserRepository } from './infrastructure/prisma-identity.repositories';
 
 function authMode(): AuthMode {
   const mode = process.env.AUTH_MODE ?? 'demo';
@@ -31,13 +27,11 @@ function authMode(): AuthMode {
   providers: [
     { provide: AUTH_MODE, useFactory: authMode },
     { provide: USER_REPOSITORY, useClass: PrismaUserRepository },
-    { provide: INVITATION_REPOSITORY, useClass: PrismaInvitationRepository },
     { provide: TOKEN_VERIFIER, useClass: FirebaseTokenVerifier },
     useCase(SignIn, [
       TRANSACTION_RUNNER,
       TOKEN_VERIFIER,
       USER_REPOSITORY,
-      INVITATION_REPOSITORY,
       ID_GENERATOR,
     ]),
     useCase(HasAccount, [USER_REPOSITORY]),

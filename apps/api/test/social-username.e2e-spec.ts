@@ -11,7 +11,6 @@ describe('Username (e2e, SOC-03, SOC-04)', () => {
   beforeEach(async () => {
     await resetIdentityDb(t.prisma);
     await resetSocialDb(t.prisma);
-    await t.invite('minh', 'lan');
   });
   afterAll(() => t.close());
 

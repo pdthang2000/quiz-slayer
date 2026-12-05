@@ -104,9 +104,6 @@ function AppStack() {
       <Stack.Protected guard={gate === 'verifyEmail'}>
         <Stack.Screen name="verify-email" options={{ title: '' }} />
       </Stack.Protected>
-      <Stack.Protected guard={gate === 'notInvited'}>
-        <Stack.Screen name="not-invited" options={{ title: '' }} />
-      </Stack.Protected>
       <Stack.Protected guard={gate === 'chooseUsername'}>
         <Stack.Screen name="choose-username" options={{ title: '' }} />
       </Stack.Protected>

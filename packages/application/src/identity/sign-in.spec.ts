@@ -1,12 +1,10 @@
 import { Email } from '@quizslayer/domain/identity/email';
 import {
-  EmailNotInvited,
   EmailNotVerified,
   UserExists,
 } from '@quizslayer/domain/identity/errors';
 import { ProviderUserId, UserId } from '@quizslayer/domain/identity/ids';
-import type { Invitation } from '@quizslayer/domain/identity/invitation';
-import type { User } from '@quizslayer/domain/identity/user';
+import { User } from '@quizslayer/domain/identity/user';
 import { NotSignedIn } from './errors';
 import { SignIn } from './sign-in';
 import type { VerifiedToken } from './token-verifier';
@@ -14,8 +12,7 @@ import type { VerifiedToken } from './token-verifier';
 const DEMO_ID = '00000000-0000-4000-8000-000000000001';
 
 /** Tokens are "uid|email|verified"; anything else is a bad token. */
-function setup(invited: Invitation[], { race = false } = {}) {
-  const users: User[] = [];
+function setup({ race = false, users = [] as User[] } = {}) {
   let next = 0;
   const signIn = new SignIn(
     { run: (work) => work() },
@@ -50,10 +47,6 @@ function setup(invited: Invitation[], { race = false } = {}) {
       },
     },
     {
-      findByEmail: (email) =>
-        Promise.resolve(invited.find((i) => i.email.equals(email)) ?? null),
-    },
-    {
       newId: () =>
         `00000000-0000-4000-8000-${String(++next).padStart(12, '9')}`,
     },
@@ -61,14 +54,9 @@ function setup(invited: Invitation[], { race = false } = {}) {
   return { signIn, users };
 }
 
-const invite = (email: string, presetUserId: string | null = null) => ({
-  email: Email.create(email),
-  presetUserId: presetUserId ? UserId(presetUserId) : null,
-});
-
 describe('SignIn', () => {
   it('ID-01: no token, or a token the provider refuses, is not signed in', async () => {
-    const { signIn } = setup([]);
+    const { signIn } = setup();
     await expect(signIn.execute({ token: undefined })).rejects.toThrow(
       NotSignedIn,
     );
@@ -77,8 +65,8 @@ describe('SignIn', () => {
     );
   });
 
-  it('ID-03: the first sign-in of an invited email creates its user once', async () => {
-    const { signIn, users } = setup([invite('minh@gmail.com')]);
+  it('ID-03: the first sign-in of any verified email creates its user once', async () => {
+    const { signIn, users } = setup();
     const first = await signIn.execute({
       token: 'uid-minh|Minh@gmail.com|yes',
     });
@@ -89,34 +77,41 @@ describe('SignIn', () => {
     expect(users).toHaveLength(1);
   });
 
-  it('ID-03: an email that is not invited gets nothing stored', async () => {
-    const { signIn, users } = setup([invite('minh@gmail.com')]);
-    await expect(
-      signIn.execute({ token: 'uid-x|random@mail.com|yes' }),
-    ).rejects.toThrow(EmailNotInvited);
-    expect(users).toHaveLength(0);
+  it("ID-03: a stranger's verified email gets a new, empty account of its own", async () => {
+    const { signIn, users } = setup();
+    const id = await signIn.execute({ token: 'uid-x|random@mail.com|yes' });
+    expect(id).not.toBe(DEMO_ID);
+    expect(users.map((u) => u.email.value)).toEqual(['random@mail.com']);
   });
 
   it('ID-04: an unverified email is refused, before and after the account exists', async () => {
-    const { signIn } = setup([invite('minh@gmail.com')]);
+    const { signIn, users } = setup();
     await expect(
       signIn.execute({ token: 'uid-minh|minh@gmail.com|no' }),
     ).rejects.toThrow(EmailNotVerified);
+    expect(users).toHaveLength(0);
     await signIn.execute({ token: 'uid-minh|minh@gmail.com|yes' });
     await expect(
       signIn.execute({ token: 'uid-minh|minh@gmail.com|no' }),
     ).rejects.toThrow(EmailNotVerified);
   });
 
-  it("ID-02: Jackkie's first sign-in gets the demo user's id", async () => {
-    const { signIn } = setup([invite('jackkie@example.com', DEMO_ID)]);
+  it("ID-02: Jackkie's account, linked to the demo user once (8e), keeps the demo user's id", async () => {
+    const jackkie = User.signUp({
+      newId: UserId(DEMO_ID),
+      providerUserId: ProviderUserId('uid-j'),
+      email: Email.create('jackkie@example.com'),
+      emailVerified: true,
+    });
+    const { signIn, users } = setup({ users: [jackkie] });
     expect(
       await signIn.execute({ token: 'uid-j|jackkie@example.com|yes' }),
     ).toBe(DEMO_ID);
+    expect(users).toHaveLength(1);
   });
 
   it('ID-03: two first requests at once end with one user and the same id', async () => {
-    const { signIn, users } = setup([invite('minh@gmail.com')], { race: true });
+    const { signIn, users } = setup({ race: true });
     const id = await signIn.execute({ token: 'uid-minh|minh@gmail.com|yes' });
     expect(users).toHaveLength(1);
     expect(id).toBe(users[0].id);

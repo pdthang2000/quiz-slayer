@@ -1,10 +1,7 @@
 import { Email } from '@quizslayer/domain/identity/email';
 import { UserExists } from '@quizslayer/domain/identity/errors';
 import { UserId } from '@quizslayer/domain/identity/ids';
-import type {
-  InvitationRepository,
-  UserRepository,
-} from '@quizslayer/domain/identity/repositories';
+import type { UserRepository } from '@quizslayer/domain/identity/repositories';
 import { User } from '@quizslayer/domain/identity/user';
 import type { IdGenerator } from '../shared/id-generator';
 import type { TransactionRunner } from '../shared/transaction-runner';
@@ -13,18 +10,18 @@ import type { TokenVerifier, VerifiedToken } from './token-verifier';
 
 /**
  * Who is calling (ADR-019), on every API request: checks the token, then returns our own
- * user id. The first request of an account creates the user (ID-02, ID-03, ID-04).
+ * user id. The first request of an account creates the user (ID-03, ID-04).
  *   no or bad token            → NotSignedIn (ID-01)
  *   known account, verified    → its user id
  *   known account, unverified  → EmailNotVerified (ID-04)
- *   new account                → User.signUp: invite list and verification checked
+ *   known account, linked to the demo user's id (ID-02, slice 8e) → that id
+ *   new account                → User.signUp: verification checked, a new empty account
  */
 export class SignIn {
   constructor(
     private readonly transactions: TransactionRunner,
     private readonly verifier: TokenVerifier,
     private readonly users: UserRepository,
-    private readonly invitations: InvitationRepository,
     private readonly ids: IdGenerator,
   ) {}
 
@@ -56,13 +53,11 @@ export class SignIn {
 
   private signUp(verified: VerifiedToken): Promise<UserId> {
     return this.transactions.run(async () => {
-      const email = Email.create(verified.email);
       const user = User.signUp({
         newId: UserId(this.ids.newId()),
         providerUserId: verified.providerUserId,
-        email,
+        email: Email.create(verified.email),
         emailVerified: verified.emailVerified,
-        invitation: await this.invitations.findByEmail(email),
       });
       await this.users.add(user);
       return user.id;

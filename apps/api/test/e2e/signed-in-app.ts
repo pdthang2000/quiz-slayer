@@ -44,12 +44,7 @@ export async function createSignedInTestApp() {
     app,
     prisma,
     http: () => request(app.getHttpServer()),
-    /** ID-03: put these people on the invite list. */
-    invite: (...names: string[]) =>
-      prisma.db.invitation.createMany({
-        data: names.map((name) => ({ email: `${name}@example.com` })),
-      }),
-    /** A verified, invited person's Authorization header, e.g. as('minh'). */
+    /** A verified person's Authorization header, e.g. as('minh'). ID-03: anyone may sign up. */
     as: (name: string) => `Bearer uid-${name}|${name}@example.com|yes`,
     close: () => app.close(),
   };

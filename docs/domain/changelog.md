@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — Slice 8f: open sign-up
+- No rule changed (ID-03 was changed on 2026-12-05). `User.signUp` no longer checks an invite list: any verified email gets its own new, empty account. Removed: `Invitation`, `InvitationRepository`, `EmailNotInvited` (403), the not-invited screen and its text (W7). ID-02 needs no invite list either: Jackkie's account is already linked to the demo user's id in `app_user` (8e).
+- The `invitation` table stays in the database, unused, until Jackkie agrees to drop it (dropping it deletes its one row).
+
 ## 2026-12-05 — Slice 8e: sign-in switched on
 - No rule changed. The API runs with `AUTH_MODE=firebase`. Jackkie's email was put on the invite list with the demo user's id (ID-02); his first sign-in linked his Firebase account to it, so all existing data (username `thangfkphan`) is his. A second email gets "This email is not invited." until slice 8f opens sign-up (ID-03 changed). Database backup taken first.
 

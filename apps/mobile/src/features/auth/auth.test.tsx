@@ -8,7 +8,6 @@ import { fakeApi, Providers } from '../../test/harness';
 import {
   ChooseUsernameScreen,
   ForgotPasswordScreen,
-  NotInvitedScreen,
   SignInScreen,
   SignUpScreen,
   StartErrorScreen,
@@ -62,9 +61,11 @@ describe('gate', () => {
     expect(gateFor(minh, { error: refused, isPending: false })).toBe('verifyEmail');
   });
 
-  it('ID-03: an email that is not invited gets the not-invited screen', () => {
-    const refused = new ApiError(403, 'EmailNotInvited', {});
-    expect(gateFor(minh, { error: refused, isPending: false })).toBe('notInvited');
+  it('ID-03: a new, verified email with no username yet goes on to "Choose a username", no invite check', () => {
+    const stranger = { email: 'random@mail.com', emailVerified: true };
+    expect(gateFor(stranger, { data: { username: null, version: null }, error: null, isPending: false })).toBe(
+      'chooseUsername',
+    );
   });
 
   it('SOC-04: no username yet → "Choose a username" before the app opens', () => {
@@ -172,14 +173,6 @@ describe('screens', () => {
     await waitFor(() => expect(session.resendVerification).toHaveBeenCalled());
     expect(screen.queryByTestId('auth-error')).toBeNull();
     await fireEvent.press(screen.getByTestId('sign-out'));
-    await waitFor(() => expect(session.signOut).toHaveBeenCalled());
-  });
-
-  it('ID-03, ID-05: the not-invited screen shows W7 and Sign out', async () => {
-    const session = fakeSession();
-    await renderWith(<NotInvitedScreen />, session);
-    expect(screen.getByText('This email is not invited.')).toBeTruthy();
-    await fireEvent.press(screen.getByText('Sign out'));
     await waitFor(() => expect(session.signOut).toHaveBeenCalled());
   });
 

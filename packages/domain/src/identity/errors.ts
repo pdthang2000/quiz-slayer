@@ -16,14 +16,6 @@ export class InvalidEmail extends DomainError {
   }
 }
 
-/** ID-03: only an email on the invite list gets in. */
-export class EmailNotInvited extends DomainError {
-  readonly code = 'EmailNotInvited';
-  constructor(readonly email: string) {
-    super(`${email} is not invited`);
-  }
-}
-
 /** ID-04: the email must be verified before the app opens. */
 export class EmailNotVerified extends DomainError {
   readonly code = 'EmailNotVerified';

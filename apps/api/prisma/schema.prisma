@@ -273,8 +273,8 @@ model AppUser {
   @@map("app_user")
 }
 
-/// ID-03: the invite list. Jackkie adds rows by hand (a table, so friends' addresses never go
-/// into git). ID-02: his own row presets the demo user's id. `email` is stored lower case.
+/// Unused since slice 8f: sign-up is open (ID-03 changed), so nothing reads the invite list.
+/// Kept until Jackkie agrees to drop it, because dropping it deletes its rows.
 model Invitation {
   email        String   @id
   presetUserId String?  @map("preset_user_id") @db.Uuid

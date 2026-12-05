@@ -73,7 +73,7 @@ Names confirmed 2026-10-22. How each error is handled: card-library.md → Error
 | Freeze | The state of a streak cut off by 1 or 2 missed days (DP-72): not lost yet, it can still be unfrozen. A gap of 3+ days is no freeze: the streak is gone (DP-06). | confirmed |
 | Unfreeze | The action of paying QCoins on a frozen streak so it continues; no quizzes are answered for the missed days (DP-73, DP-77). | confirmed |
 | Check-in | The first app open of the day while signed in; earns X QCoins once a day (DP-80). Code: `checkIn`. Renamed from "Daily login": nothing is typed (Jackkie, 2026-12-03). | confirmed |
-| Invite list | Emails allowed to sign up (ID-03). Code: `Invitation` (one email on the list). | retired 2026-12-05 by Jackkie (sign-up is open, ID-03); the code goes in slice 8f |
+| Invite list | Emails allowed to sign up (ID-03). Code: `Invitation` (one email on the list). | retired 2026-12-05 by Jackkie (sign-up is open, ID-03); the code went in slice 8f; the unused `invitation` table is dropped once Jackkie agrees |
 | User | An account: our own user id, linked to the sign-in provider's account and its email (ID-01..ID-04, ADR-019). Code: `User`, `UserId`. | provisional (Q-60) |
 | Follow | One user subscribes to another's streak; one way (SOC-01). | confirmed |
 | Feed | The list of streaks of the users you follow (SOC-01). | confirmed |

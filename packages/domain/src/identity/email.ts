@@ -1,8 +1,8 @@
 import { InvalidEmail } from './errors';
 
 /**
- * An email address as the invite list and the sign-in provider compare it (ID-03):
- * trimmed and lower case, so "Minh@Gmail.com " and "minh@gmail.com" are the same person.
+ * An email address as the sign-in provider gives it: trimmed and lower case, so
+ * "Minh@Gmail.com " and "minh@gmail.com" are stored the same way.
  */
 export class Email {
   private constructor(readonly value: string) {}

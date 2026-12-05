@@ -1,6 +1,6 @@
 /**
  * Slice 8d: the screens shown before the app opens (identity.md ID-01..ID-06, social.md SOC-04).
- * Firebase decides passwords and emails, the API decides invited / verified / username;
+ * Firebase decides passwords and emails, the API decides verified / username;
  * these screens only show the answers with the confirmed texts (W1..W14, W25..W29).
  */
 import { useState } from 'react';
@@ -194,19 +194,6 @@ export function VerifyEmailScreen() {
         testID="verify-resend"
       />
       <Button label={t('auth.signOut')} kind="link" onPress={() => run(() => auth.signOut())} testID="sign-out" />
-    </AuthScreen>
-  );
-}
-
-/** ID-03, ID-05: W7 and a way out. */
-export function NotInvitedScreen() {
-  const { t } = useTranslation();
-  const auth = useAuth();
-  const { run } = useAction();
-  return (
-    <AuthScreen testID="not-invited">
-      <Body>{t('auth.notInvited')}</Body>
-      <Button label={t('auth.signOut')} kind="secondary" onPress={() => run(() => auth.signOut())} testID="sign-out" />
     </AuthScreen>
   );
 }

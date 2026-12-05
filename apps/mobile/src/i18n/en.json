@@ -269,7 +269,6 @@
     "checkInbox": "Check your inbox: we sent a link to {{email}}",
     "resend": "Resend",
     "verified": "I've verified",
-    "notInvited": "This email is not invited.",
     "signOut": "Sign out",
     "chooseUsername": "Choose a username",
     "usernameHint": "a–z, 0–9, . and _ · 3 to 30 characters",

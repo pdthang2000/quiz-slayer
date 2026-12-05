@@ -13,7 +13,7 @@ Today: user 00000000-…-0001 (demo) owns ~800 cards
 After: Jackkie signs in with his email → the same userId → the same ~800 cards
 ```
 
-- **ID-03** `confirmed` — **Changed 2026-12-05 (Jackkie): sign-up is open.** Anyone who has the app can sign up; once the email is verified (ID-04) they get their own empty account. There is no invite list any more. Built in slice 8f; until then the API still checks the invite list. (Was, from Q-45 (b), 2026-12-03: sign-up by invitation only.)
+- **ID-03** `confirmed` — **Changed 2026-12-05 (Jackkie): sign-up is open.** Anyone who has the app can sign up; once the email is verified (ID-04) they get their own empty account. There is no invite list any more. Built in slice 8f. (Was, from Q-45 (b), 2026-12-03: sign-up by invitation only.)
 ```
 random@mail.com signs up → verifies the email → choose a username → an empty app
 demonvng's account → the demo user's data (ID-02, linked once in slice 8e)
@@ -23,7 +23,7 @@ demonvng's account → the demo user's data (ID-02, linked once in slice 8e)
 Sign up friend@gmail.com → "Check your inbox: we sent a link to friend@gmail.com" [Resend] [I've verified]
 → link clicked → the app opens
 ```
-- **ID-05** `confirmed` — A user who cannot go on can always sign out: the "Check your inbox" screen (W8) and, until slice 8f removes it, the "This email is not invited." screen (W7) both show "Sign out" (W10); so does the start error screen ("Try again") when the API cannot be reached or refuses the sign-in (Claude, 2026-12-05, from this rule's first sentence), which goes back to Sign in / Sign up. Resend shows W8's text again, with no extra message. (Q-64, Jackkie, 2026-12-05)
+- **ID-05** `confirmed` — A user who cannot go on can always sign out: the "Check your inbox" screen (W8) shows "Sign out" (W10) (so did the not-invited screen, W7, until slice 8f removed it); so does the start error screen ("Try again") when the API cannot be reached or refuses the sign-in (Claude, 2026-12-05, from this rule's first sentence), which goes back to Sign in / Sign up. Resend shows W8's text again, with no extra message. (Q-64, Jackkie, 2026-12-05)
 ```
 Sign up minh@gmial.com (typo) → "Check your inbox: we sent a link to minh@gmial.com" [Resend] [I've verified] [Sign out]
 → Sign out → Sign up minh@gmail.com
@@ -39,7 +39,7 @@ Sign up minh@gmial.com (typo) → "Check your inbox: we sent a link to minh@gmia
 | W4 | Reset sent | "We sent a reset link to minh@gmail.com." |
 | W5 | Wrong email or password | "Email or password is wrong." |
 | W6 | Too many tries | "Too many tries. Try again in a few minutes." |
-| W7 | Not invited (ID-03; removed in slice 8f, sign-up is open) | "This email is not invited." |
+| W7 | Not invited (ID-03). **Removed in slice 8f**: sign-up is open | ~~"This email is not invited."~~ |
 | W8 | Verify screen (ID-04) | "Check your inbox: we sent a link to minh@gmail.com" · "Resend" · "I've verified" |
 | W9 | "I've verified" tapped too early | "Not verified yet. Open the link in the email first." |
 | W10 | Settings | "Sign out" |

@@ -4,11 +4,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { Email } from '@quizslayer/domain/identity/email';
 import { UserExists } from '@quizslayer/domain/identity/errors';
 import { ProviderUserId, UserId } from '@quizslayer/domain/identity/ids';
-import type { Invitation } from '@quizslayer/domain/identity/invitation';
-import type {
-  InvitationRepository,
-  UserRepository,
-} from '@quizslayer/domain/identity/repositories';
+import type { UserRepository } from '@quizslayer/domain/identity/repositories';
 import { User } from '@quizslayer/domain/identity/user';
 
 const isUniqueViolation = (e: unknown) =>
@@ -48,22 +44,5 @@ export class PrismaUserRepository implements UserRepository {
       if (isUniqueViolation(e)) throw new UserExists();
       throw e;
     }
-  }
-}
-
-@Injectable()
-export class PrismaInvitationRepository implements InvitationRepository {
-  constructor(private readonly prisma: PrismaService) {}
-
-  async findByEmail(email: Email): Promise<Invitation | null> {
-    const row = await this.prisma.db.invitation.findUnique({
-      where: { email: email.value },
-    });
-    return row
-      ? {
-          email: Email.create(row.email),
-          presetUserId: row.presetUserId ? UserId(row.presetUserId) : null,
-        }
-      : null;
   }
 }

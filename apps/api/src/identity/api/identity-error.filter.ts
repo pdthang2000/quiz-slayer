@@ -10,10 +10,9 @@ import { DomainError } from '@quizslayer/domain/identity/errors';
 
 type Mapping = { status: HttpStatus; bug?: boolean };
 
-/** Identity errors (identity.md, ADR-019). The app turns `error` into W5..W9. */
+/** Identity errors (identity.md, ADR-019). The app turns `error` into W5, W6, W8, W9. */
 const MAPPINGS: Record<string, Mapping> = {
   NotSignedIn: { status: HttpStatus.UNAUTHORIZED }, // ID-01: show Sign in
-  EmailNotInvited: { status: HttpStatus.FORBIDDEN }, // ID-03: W7
   EmailNotVerified: { status: HttpStatus.FORBIDDEN }, // ID-04: "Check your inbox" (W8)
   InvalidEmail: { status: HttpStatus.FORBIDDEN, bug: true },
 };

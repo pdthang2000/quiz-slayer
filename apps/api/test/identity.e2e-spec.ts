@@ -54,11 +54,13 @@ describe('Sign-in with AUTH_MODE=firebase (e2e, fake verifier)', () => {
   beforeEach(async () => {
     await resetDb(prisma);
     await resetIdentityDb(prisma);
-    await prisma.db.invitation.createMany({
-      data: [
-        { email: 'minh@gmail.com' },
-        { email: 'jackkie@example.com', presetUserId: DEMO_USER_ID },
-      ],
+    // ID-02: Jackkie's account was linked to the demo user once, by hand (slice 8e).
+    await prisma.db.appUser.create({
+      data: {
+        id: DEMO_USER_ID,
+        providerUserId: 'uid-j',
+        email: 'jackkie@example.com',
+      },
     });
   });
 
@@ -74,21 +76,25 @@ describe('Sign-in with AUTH_MODE=firebase (e2e, fake verifier)', () => {
     await http().get('/health').expect(200);
   });
 
-  it('ID-03: an email that is not invited is refused and nothing is stored for it', async () => {
+  it("ID-03: a stranger's verified email signs up on its own and gets an empty app", async () => {
     const res = await http()
       .get('/cards')
       .set('Authorization', bearer('uid-x', 'random@mail.com'))
-      .expect(403);
-    expect(res.body).toMatchObject({ error: 'EmailNotInvited' });
-    expect(await prisma.db.appUser.count()).toBe(0);
+      .expect(200);
+    expect((res.body as { items: unknown[] }).items).toEqual([]);
+    const stranger = await prisma.db.appUser.findUniqueOrThrow({
+      where: { providerUserId: 'uid-x' },
+    });
+    expect(stranger.id).not.toBe(DEMO_USER_ID);
   });
 
-  it('ID-04: an invited email that is not verified yet is refused', async () => {
+  it('ID-04: an email that is not verified yet is refused and nothing is stored for it', async () => {
     const res = await http()
       .get('/cards')
       .set('Authorization', bearer('uid-minh', 'minh@gmail.com', 'no'))
       .expect(403);
     expect(res.body).toMatchObject({ error: 'EmailNotVerified' });
+    expect(await prisma.db.appUser.count()).toBe(1);
   });
 
   it("ID-02: Jackkie's account owns the demo user's data; a friend starts with an empty app", async () => {

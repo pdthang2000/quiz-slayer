@@ -2,7 +2,8 @@ import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
 
 /**
  * Q-09, ID-02: the demo user that owns today's data. In demo mode (AUTH_MODE, the default)
- * every request is this user; in firebase mode Jackkie's invitation presets this id.
+ * every request is this user; in firebase mode Jackkie's account was linked to this id once
+ * (slice 8e, a row in `app_user`).
  */
 export const DEMO_USER_ID =
   process.env.DEMO_USER_ID ?? '00000000-0000-4000-8000-000000000001';
