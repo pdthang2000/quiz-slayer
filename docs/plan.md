@@ -187,9 +187,9 @@ Rules: ID-01..ID-04, SOC-03, SOC-04, ADR-019. Until slice 8e the API keeps worki
 🔍 **Checkpoint 8**
 - [x] On the iPhone (after 8f): sign up with a spare email → verify → choose a username → empty app. (Jackkie, 2026-12-05)
 - [x] Jackkie's account shows all his old data (card count, tag count, streak as before). (8e, 2026-12-05)
-- [ ] Forgot password works end to end; the reset email arrives.
+- [x] Forgot password works end to end; the reset email arrives. (Jackkie, 2026-12-05; then asked for W33, a Sign in button after W4)
 - [x] An old app build without a token gets 401 after the switch (expected; noted for friends). (checked with curl in 8e: `/me` without a token → 401)
-- [x] `rules:coverage`: ID-01..ID-06, SOC-03, SOC-04 covered. Tag `phase-8`.
+- [x] `rules:coverage`: ID-01..ID-07, SOC-03, SOC-04 covered (ID-07 added after the checkpoint, Q-68). Tag `phase-8`.
 
 ### Phase 9 — QCoins, Freeze and Unfreeze (M–L)
 Rules: DP-06 (changed), DP-72..DP-85; design ADR-020.

@@ -12,6 +12,7 @@ import { errorMessageKey } from '../../api/errors';
 import { meApi } from '../../api/me';
 import { authErrorKey } from '../../auth/auth-errors';
 import { meKey } from '../../auth/gate';
+import { matchingEmails, useRecentEmails } from '../../auth/recent-emails';
 import { useAuth } from '../../auth/session';
 import { spacing } from '../../theme';
 import {
@@ -23,6 +24,7 @@ import {
   Field,
   Hint,
   PasswordField,
+  RecentEmails,
   SwitchLink,
   Title,
 } from './AuthUi';
@@ -66,23 +68,30 @@ export function WelcomeScreen() {
   );
 }
 
-/** W1..W3, W5, W6, W31. Success needs no navigation: the gate opens the next screen. */
+/** W1..W3, W5, W6, W31, ID-07. Success needs no navigation: the gate opens the next screen. */
 export function SignInScreen() {
   const { t } = useTranslation();
   const auth = useAuth();
+  const recent = useRecentEmails();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { busy, errorKey, run } = useAction();
   return (
     <AuthScreen>
       <EmailField value={email} onChangeText={setEmail} />
+      <RecentEmails emails={matchingEmails(recent.emails, email)} onPick={setEmail} onRemove={recent.forget} />
       <PasswordField value={password} onChangeText={setPassword} />
       <ErrorText message={errorKey && t(errorKey)} />
       <Button
         label={t('auth.signIn')}
         busy={busy}
         disabled={!email.trim() || !password}
-        onPress={() => run(() => auth.signIn(email, password))}
+        onPress={() =>
+          run(async () => {
+            await auth.signIn(email, password);
+            recent.remember(email); // ID-07: only after a successful sign-in
+          })
+        }
         testID="sign-in-submit"
       />
       <Button
@@ -130,7 +139,7 @@ export function SignUpScreen() {
   );
 }
 
-/** W28, W29, then W4. */
+/** W28, W29, then W4 with a way back to Sign in (W33). */
 export function ForgotPasswordScreen() {
   const { t } = useTranslation();
   const auth = useAuth();
@@ -157,6 +166,15 @@ export function ForgotPasswordScreen() {
         }
         testID="reset-submit"
       />
+      {/* W33: back to the Sign in screen under it, or a new one if it is not there. */}
+      {sentTo ? (
+        <Button
+          label={t('auth.signIn')}
+          kind="secondary"
+          onPress={() => router.dismissTo('/sign-in')}
+          testID="reset-to-sign-in"
+        />
+      ) : null}
     </AuthScreen>
   );
 }

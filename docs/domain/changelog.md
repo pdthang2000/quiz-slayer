@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — Checkpoint 8 passed; W33; ID-07 remembered emails
+- New rule (Jackkie, Q-68): ID-07, the Sign in screen lists the emails that signed in on this phone (at most 3, newest first, × removes, W34). Kept in AsyncStorage on the phone only.
+- New text (Jackkie, on the iPhone): W33, after "We sent a reset link to …" (W4) the Forgot password screen shows a "Sign in" button that goes back to Sign in. Forgot password tested end to end. Checkpoint 8 is done: tag `phase-8`.
+
 ## 2026-12-05 — Slice 8f: open sign-up
 - No rule changed (ID-03 was changed on 2026-12-05). `User.signUp` no longer checks an invite list: any verified email gets its own new, empty account. Removed: `Invitation`, `InvitationRepository`, `EmailNotInvited` (403), the not-invited screen and its text (W7). ID-02 needs no invite list either: Jackkie's account is already linked to the demo user's id in `app_user` (8e).
 - The `invitation` table is dropped (migration `20261205084949_drop_invitation`, with Jackkie's OK; backup taken first). Jackkie signed up with a second email on the iPhone: an empty app, as ID-03 says.

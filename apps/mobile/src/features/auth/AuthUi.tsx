@@ -148,6 +148,54 @@ export function PasswordField(props: {
   );
 }
 
+/** ID-07: saved emails under the email field; tap one to fill it in, × removes it (W34). */
+export function RecentEmails({
+  emails,
+  onPick,
+  onRemove,
+}: {
+  emails: string[];
+  onPick: (email: string) => void;
+  onRemove: (email: string) => void;
+}) {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  if (emails.length === 0) return null;
+  return (
+    <View style={[styles.recentList, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+      {emails.map((email, i) => (
+        <View
+          key={email}
+          style={[
+            styles.recentRow,
+            i > 0 && { borderTopColor: colors.border, borderTopWidth: StyleSheet.hairlineWidth },
+          ]}
+        >
+          <Pressable
+            onPress={() => onPick(email)}
+            accessibilityRole="button"
+            style={{ flex: 1, paddingVertical: spacing.md }}
+            testID={`recent-email-${i}`}
+          >
+            <Text style={{ color: colors.text, fontSize: 16 }} numberOfLines={1}>
+              {email}
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => onRemove(email)}
+            accessibilityRole="button"
+            accessibilityLabel={t('auth.removeEmail', { email })}
+            hitSlop={12}
+            testID={`recent-email-remove-${i}`}
+          >
+            <Text style={{ color: colors.textMuted, fontSize: 18 }}>×</Text>
+          </Pressable>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 /** W31, W32: "No account? Sign up" — a question and a link. */
 export function SwitchLink({
   question,
@@ -245,4 +293,6 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
   },
   buttonText: { fontSize: 16, fontWeight: '600' },
+  recentList: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 12, paddingHorizontal: spacing.md },
+  recentRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 });

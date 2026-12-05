@@ -260,6 +260,7 @@
     "hidePassword": "Hide password",
     "show": "Show",
     "hide": "Hide",
+    "removeEmail": "Remove {{email}}",
     "forgotPassword": "Forgot password?",
     "noAccount": "No account?",
     "haveAccount": "Have an account?",

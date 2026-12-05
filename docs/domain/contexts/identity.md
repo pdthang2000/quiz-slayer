@@ -29,6 +29,14 @@ Sign up minh@gmial.com (typo) → "Check your inbox: we sent a link to minh@gmia
 → Sign out → Sign up minh@gmail.com
 ```
 - **ID-06** `confirmed` — Sign up asks for the password once, with a show/hide switch (W30, the words "Show" / "Hide", Q-66); there is no "Confirm password" field. A typo is fixed with "Forgot password?". (Q-65, Jackkie, 2026-12-05)
+- **ID-07** `confirmed` — The Sign in screen remembers the emails that signed in on this phone: under the email field it lists them, newest first, at most 3. Tap one to fill it in; "×" removes it from the phone (W34). An email is saved only after a successful sign-in, and only on the phone, never on the server. Typing narrows the list to the emails that start with the typed text. (Q-68, Jackkie, 2026-12-05; the 3, the order and the narrowing are Claude's proposal Jackkie picked)
+```
+Signed in as demonvng@gmail.com, later as billjackkie1807@gmail.com, then signed out
+Sign in → Email [        ]
+            billjackkie1807@gmail.com  ×
+            demonvng@gmail.com         ×
+type "de" → only demonvng@gmail.com · tap it → the field holds it, the list hides
+```
 
 ## Texts (Q-46, Jackkie, 2026-12-03: all accepted)
 | # | Where | Text |
@@ -51,6 +59,8 @@ Sign up minh@gmial.com (typo) → "Check your inbox: we sent a link to minh@gmia
 | W30 | Password field, show / hide the password (Q-66, ID-06) | "Show" · "Hide" |
 | W31 | Sign in screen, under the form (Q-66) | "No account? Sign up" ("Sign up" is the link) |
 | W32 | Sign up screen, under the form (Q-66) | "Have an account? Sign in" ("Sign in" is the link) |
+| W33 | Forgot password, after W4 (Jackkie, 2026-12-05, on the iPhone) | a "Sign in" button that goes back to the Sign in screen |
+| W34 | Remembered email, the "×" (ID-07; read out by VoiceOver) | "Remove demonvng@gmail.com" |
 
 ## Open
 Q-45 and later in `open-questions.md`.

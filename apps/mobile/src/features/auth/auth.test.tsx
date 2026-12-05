@@ -1,8 +1,10 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { ApiError } from '../../api/client';
 import { authErrorKey } from '../../auth/auth-errors';
 import { gateFor } from '../../auth/gate';
+import { matchingEmails, RECENT_EMAILS_KEY, withRecentEmail } from '../../auth/recent-emails';
 import { type AuthSession, AuthSessionProvider, type SessionUser } from '../../auth/session';
 import { fakeApi, Providers } from '../../test/harness';
 import {
@@ -18,8 +20,15 @@ import {
 // The screens get a fake session; the real Firebase never loads in tests.
 jest.mock('../../auth/firebase', () => ({ firebaseAuth: jest.fn() }));
 jest.mock('firebase/auth', () => ({}));
+jest.mock('@react-native-async-storage/async-storage', () =>
+  jest.requireActual('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
+
+beforeEach(async () => {
+  await AsyncStorage.clear();
+});
 jest.mock('expo-router', () => ({
-  router: { push: jest.fn(), back: jest.fn(), replace: jest.fn() },
+  router: { push: jest.fn(), back: jest.fn(), replace: jest.fn(), dismissTo: jest.fn() },
   useLocalSearchParams: () => ({}),
 }));
 
@@ -155,6 +164,16 @@ describe('screens', () => {
     expect(session.sendPasswordReset).toHaveBeenCalledWith('minh@gmail.com');
   });
 
+  it('W33: after the reset link is sent, a Sign in button goes back to Sign in', async () => {
+    const { router } = jest.requireMock('expo-router') as { router: { dismissTo: jest.Mock } };
+    await renderWith(<ForgotPasswordScreen />, fakeSession({ user: null }));
+    expect(screen.queryByTestId('reset-to-sign-in')).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('auth-email'), 'minh@gmail.com');
+    await fireEvent.press(screen.getByText('Send reset link'));
+    await fireEvent.press(await screen.findByTestId('reset-to-sign-in'));
+    expect(router.dismissTo).toHaveBeenCalledWith('/sign-in');
+  });
+
   it('ID-04: "Check your inbox" names the email; "I\'ve verified" too early shows W9', async () => {
     const session = fakeSession({
       user: { email: 'minh@gmail.com', emailVerified: false },
@@ -232,5 +251,64 @@ describe('screens', () => {
     expect(retry).toHaveBeenCalled();
     await fireEvent.press(screen.getByText('Sign out'));
     await waitFor(() => expect(session.signOut).toHaveBeenCalled());
+  });
+});
+
+describe('remembered emails (ID-07)', () => {
+  const savedEmails = async () => JSON.parse((await AsyncStorage.getItem(RECENT_EMAILS_KEY)) ?? '[]');
+
+  it('ID-07: newest first, at most 3; signing in again moves an email to the top', () => {
+    let list = withRecentEmail([], 'a@x.com');
+    list = withRecentEmail(list, 'b@x.com');
+    list = withRecentEmail(list, 'c@x.com');
+    list = withRecentEmail(list, ' A@x.com ');
+    expect(list).toEqual(['a@x.com', 'c@x.com', 'b@x.com']);
+    expect(withRecentEmail(list, 'd@x.com')).toEqual(['d@x.com', 'a@x.com', 'c@x.com']);
+  });
+
+  it('ID-07: typing narrows the list; a full saved email hides it', () => {
+    const list = ['demonvng@gmail.com', 'billjackkie1807@gmail.com'];
+    expect(matchingEmails(list, '')).toEqual(list);
+    expect(matchingEmails(list, 'Bill')).toEqual(['billjackkie1807@gmail.com']);
+    expect(matchingEmails(list, 'demonvng@gmail.com')).toEqual([]);
+  });
+
+  it('ID-07: Sign in lists the saved emails; tapping one fills the field', async () => {
+    await AsyncStorage.setItem(RECENT_EMAILS_KEY, JSON.stringify(['demonvng@gmail.com', 'lan@gmail.com']));
+    await renderWith(<SignInScreen />, fakeSession({ user: null }));
+    await fireEvent.press(await screen.findByText('lan@gmail.com'));
+    expect(screen.getByTestId('auth-email').props.value).toBe('lan@gmail.com');
+    expect(screen.queryByText('demonvng@gmail.com')).toBeNull();
+  });
+
+  it('ID-07, W34: × removes an email from this phone', async () => {
+    await AsyncStorage.setItem(RECENT_EMAILS_KEY, JSON.stringify(['demonvng@gmail.com', 'lan@gmail.com']));
+    await renderWith(<SignInScreen />, fakeSession({ user: null }));
+    await fireEvent.press(await screen.findByLabelText('Remove lan@gmail.com'));
+    expect(screen.queryByText('lan@gmail.com')).toBeNull();
+    await waitFor(async () => expect(await savedEmails()).toEqual(['demonvng@gmail.com']));
+  });
+
+  it('ID-07: an email is saved only after a successful sign-in', async () => {
+    const failing = fakeSession({
+      user: null,
+      signIn: jest.fn(async () => {
+        throw firebaseError('auth/invalid-credential');
+      }),
+    });
+    await renderWith(<SignInScreen />, failing);
+    await fireEvent.changeText(screen.getByTestId('auth-email'), 'Minh@Gmail.com ');
+    await fireEvent.changeText(screen.getByTestId('auth-password'), 'nope');
+    await fireEvent.press(screen.getByTestId('sign-in-submit'));
+    await screen.findByText('Email or password is wrong.');
+    expect(await savedEmails()).toEqual([]);
+  });
+
+  it('ID-07: after a successful sign-in the email is saved, trimmed and lower case', async () => {
+    await renderWith(<SignInScreen />, fakeSession({ user: null }));
+    await fireEvent.changeText(screen.getByTestId('auth-email'), 'Minh@Gmail.com ');
+    await fireEvent.changeText(screen.getByTestId('auth-password'), 'secret1');
+    await fireEvent.press(screen.getByTestId('sign-in-submit'));
+    await waitFor(async () => expect(await savedEmails()).toEqual(['minh@gmail.com']));
   });
 });

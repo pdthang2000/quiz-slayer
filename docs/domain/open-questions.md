@@ -181,6 +181,7 @@ Status: `open` / `answered` (move the answer into the context file, then mark an
 | Q-65 | Slice 8d, Sign up: type the password once (with a show/hide eye) or twice ("Confirm password")? Proposed: once, with the eye. | answered (Jackkie, 2026-12-05): once, with a show/hide eye → ID-06 (identity.md) |
 | Q-66 | Slice 8d, seen on the iPhone: the eye icon, and no way from Sign in to Sign up. Options: Ionicons eye, SF Symbols eye, or the words "Show" / "Hide"; a link "No account? Sign up" (and back), a "Sign up" link only, or none. | answered (Jackkie, 2026-12-05): the words "Show" / "Hide" (W30); "No account? Sign up" and "Have an account? Sign in" (W31, W32) |
 | Q-67 | Open sign-up instead of the invite list? | answered (Jackkie, 2026-12-05): yes, anyone with the app can sign up → ID-03 changed, slice 8f |
+| Q-68 | Remember emails on the Sign in screen: a list of past emails, pre-fill the last one, or only iOS suggestions? | answered (Jackkie, 2026-12-05): a list of past emails, at most 3, newest first, × removes → ID-07 |
 
 ## Offline app (docs/offline/plan.md, ADR-015..017)
 Asked 2026-11-28. Jackkie asked Claude to choose (2026-11-28); the answers are provisional until he confirms. Jackkie decided the same day: logic shared in `packages/domain`, SQLite wrapper only in `apps/offline`, data forked from Postgres after the one-time import.
