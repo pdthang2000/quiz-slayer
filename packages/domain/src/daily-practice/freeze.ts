@@ -74,7 +74,7 @@ export function frozenStreak(
  *   🔥40 (2 months), Mon missed       → 150 × 2 × 1 = 300
  *   🔥40, Mon + Tue missed            → 150 × 2 × 2 = 600
  *   🔥120 (4 months), Mon + Tue missed → 1200
- * Missed days = the distinct days missed by any frozen streak (provisional, Q-61).
+ * Missed days = the distinct days missed by any frozen streak (DP-78, Q-61 (a), Jackkie).
  */
 export function unfreezePrice(frozen: readonly FrozenStreak[]): number {
   if (frozen.length === 0) return 0;

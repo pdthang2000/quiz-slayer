@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05 — Q-60, Q-61 confirmed
+- Q-60 (Jackkie): the names `User`, `UsernameChosen`, `UsernameChanged` and `QCoinWallet` are kept; their glossary rows are confirmed.
+- Q-61 (a) (Jackkie): one Unfreeze pays for the distinct days missed by any frozen streak (DP-78 gains an example). Both match the code built in the continuous run, so no behaviour changed; a DP-78 test now pins the Q-61 example.
+
 ## 2026-12-05 — Checkpoint 8 passed; W33; ID-07 remembered emails
 - New rule (Jackkie, Q-68): ID-07, the Sign in screen lists the emails that signed in on this phone (at most 3, newest first, × removes, W34). Kept in AsyncStorage on the phone only.
 - New text (Jackkie, on the iPhone): W33, after "We sent a reset link to …" (W4) the Forgot password screen shows a "Sign in" button that goes back to Sign in. Forgot password tested end to end. Checkpoint 8 is done: tag `phase-8`.

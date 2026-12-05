@@ -69,17 +69,17 @@ Names confirmed 2026-10-22. How each error is handled: card-library.md → Error
 | Best streak | The longest run of consecutive finished days ever, the current run included; per track and overall; computed (DP-69). | confirmed |
 | Streak | Consecutive days with a finished daily set: one per track, plus one overall (any track) (DP-19, DP-23). | confirmed |
 | QCoin | QuizSlayer's in-app currency (🪙). Earned by a check-in (X = 5), the first finished set of the day (Y = 10) and each further set (I = 2); spent to unfreeze a streak (DP-72..DP-85). Renamed from "Coin" (Jackkie, 2026-12-03). | confirmed |
-| QCoin wallet | A user's QCoins: the balance and the ledger of earnings and Unfreezes (ADR-020). Code: `QCoinWallet`. | provisional (Q-60) |
+| QCoin wallet | A user's QCoins: the balance and the ledger of earnings and Unfreezes (ADR-020). Code: `QCoinWallet`. | confirmed (Q-60, Jackkie, 2026-12-05) |
 | Freeze | The state of a streak cut off by 1 or 2 missed days (DP-72): not lost yet, it can still be unfrozen. A gap of 3+ days is no freeze: the streak is gone (DP-06). | confirmed |
 | Unfreeze | The action of paying QCoins on a frozen streak so it continues; no quizzes are answered for the missed days (DP-73, DP-77). | confirmed |
 | Check-in | The first app open of the day while signed in; earns X QCoins once a day (DP-80). Code: `checkIn`. Renamed from "Daily login": nothing is typed (Jackkie, 2026-12-03). | confirmed |
 | Invite list | Emails allowed to sign up (ID-03). Code: `Invitation` (one email on the list). | retired 2026-12-05 by Jackkie (sign-up is open, ID-03); the code and the `invitation` table went in slice 8f |
-| User | An account: our own user id, linked to the sign-in provider's account and its email (ID-01..ID-04, ADR-019). Code: `User`, `UserId`. | provisional (Q-60) |
+| User | An account: our own user id, linked to the sign-in provider's account and its email (ID-01..ID-04, ADR-019). Code: `User`, `UserId`. | confirmed (Q-60, Jackkie, 2026-12-05) |
 | Follow | One user subscribes to another's streak; one way (SOC-01). | confirmed |
 | Feed | The list of streaks of the users you follow (SOC-01). | confirmed |
 | Username | A user's unique public name, e.g. `@minh_hsk`; how others find and see them (SOC-03). | confirmed |
 | Profile | A user's page that others can open: overall streak, Best streak and each track's streak (SOC-10). | confirmed |
-| `UsernameChosen` / `UsernameChanged` | Social events: the first username, and a change that frees the old one (SOC-03, SOC-04). No listener yet. | provisional (Q-60) |
+| `UsernameChosen` / `UsernameChanged` | Social events: the first username, and a change that frees the old one (SOC-03, SOC-04). No listener yet. | confirmed (Q-60, Jackkie, 2026-12-05) |
 
 ### Daily Practice design terms (ADR-013)
 | Term | Meaning | Status |

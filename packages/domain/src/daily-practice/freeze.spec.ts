@@ -108,4 +108,12 @@ describe('Unfreeze price', () => {
       ]),
     ).toBe(600);
   });
+
+  it('DP-78: pays for the distinct days missed by any frozen streak (Q-61)', () => {
+    const toeic = TrackId('22222222-2222-4222-8222-222222222222');
+    // Overall 🔥100 missed Mon (HSK4 done Tue) · TOEIC 🔥100 missed Mon + Tue → Mon, Tue → 2 × 600
+    expect(
+      unfreezePrice([streak(100, [MON]), streak(100, [MON, TUE], toeic)]),
+    ).toBe(1200);
+  });
 });

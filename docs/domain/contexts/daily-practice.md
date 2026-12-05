@@ -266,6 +266,11 @@ HSK4 🔥40 · TOEIC 🔥100 · Overall 🔥100; Mon missed on every track
 Mon HSK4 ✓, only TOEIC missed (overall safe, DP-19)
   → TOEIC frozen; Unfreeze: 150 × 4 = 600
 ```
+  The missed days paid for (DP-84) are the **distinct days missed by any frozen streak**. (Q-61 (a), Jackkie, 2026-12-05)
+```
+Overall 🔥100 missed Mon (HSK4 done Tue) · TOEIC 🔥100 missed Mon + Tue
+  → missed days Mon, Tue = 2 → 2 × 600 = 1200
+```
 
 ## Aggregates (ADR-013)
 - **Track** (unique per user and tag name): kinds, daily size, Active/Removed. DP-11, DP-12, DP-15.
