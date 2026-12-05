@@ -243,5 +243,20 @@
     "removeConfirm": "Remove #{{name}}? Its history is kept.",
     "removeAction": "Remove",
     "removed": "Track removed"
+  },
+  "spike": {
+    "title": "Firebase spike",
+    "notConfigured": "Firebase is not set up: fill EXPO_PUBLIC_FIREBASE_* in apps/mobile/.env, then restart Expo.",
+    "signedIn": "Signed in: {{email}} (email verified: {{verified}})",
+    "signedOut": "Signed out",
+    "email": "Email",
+    "password": "Password",
+    "signUp": "Sign up",
+    "signIn": "Sign in",
+    "checkVerified": "I've verified",
+    "resend": "Resend email",
+    "token": "Get token",
+    "reset": "Reset password",
+    "signOut": "Sign out"
   }
 }

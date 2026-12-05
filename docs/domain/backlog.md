@@ -32,3 +32,4 @@ Ideas agreed for later. Not v1 unless moved.
 | B-27 | Offline app: delete a quiz set and its media files on the phone (if QI-06 says later) | Offline app | 2026-11-28 (QI-06) |
 | B-28 | "QnA tab" (details from Jackkie to come) | ? | 2026-12-02 (coins interview) |
 | B-29 | Push notification "@lan.toeic followed you" (with B-22's push setup) | Social | 2026-12-03 (Q-55) |
+| B-30 | Upgrade `firebase-admin` to v14 (possible since the Mac moved to Node 24) | Identity (API) | 2026-12-05 (slice 8a) |

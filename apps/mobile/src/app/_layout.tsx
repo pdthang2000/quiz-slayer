@@ -80,6 +80,7 @@ export default function RootLayout() {
                 <Stack.Screen name="tracks/index" options={{ title: t('tracks.title') }} />
                 <Stack.Screen name="tracks/add" options={{ title: t('tracks.addTitle') }} />
                 <Stack.Screen name="tracks/[id]" options={{ title: '' }} />
+                <Stack.Screen name="dev/firebase-spike" options={{ title: t('spike.title') }} />
                 <Stack.Screen
                   name="study"
                   options={{ presentation: 'fullScreenModal', headerShown: false }}

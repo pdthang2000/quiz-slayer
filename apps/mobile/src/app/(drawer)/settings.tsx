@@ -24,6 +24,16 @@ export default function SettingsScreen() {
         <Text style={{ color: colors.textMuted }}>›</Text>
       </Pressable>
       <AppearancePicker />
+      {/* Slice 8a, throw-away: the Firebase spike. Removed in 8d. */}
+      <Pressable
+        onPress={() => router.push('/dev/firebase-spike')}
+        accessibilityRole="button"
+        testID="settings-firebase-spike"
+        style={[styles.row, { backgroundColor: colors.surface, borderColor: colors.border }]}
+      >
+        <Text style={[styles.label, { color: colors.text }]}>{t('spike.title')}</Text>
+        <Text style={{ color: colors.textMuted }}>›</Text>
+      </Pressable>
     </ScrollView>
   );
 }

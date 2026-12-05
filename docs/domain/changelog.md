@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 — Slice 8a: Firebase spike passed on the iPhone
+- No rule changed. Firebase project `quizslayer-18072000` created with Email/Password sign-in (Checkpoint 8.0 done). A throw-away Settings → Firebase spike screen proved the Firebase JS SDK in Expo Go: sign-up, verification email, sign-in kept after a restart, ID token, sign-out, wrong password, reset email. Free-plan limits recorded in ADR-019. The Mac moved to Node 24 (Expo SDK 58 needs 22.13+).
+
 ## 2026-12-03 — Slice 9b: QCoins stored, earned through the outbox
 - No rule changed. `PrismaQCoinWalletRepository` stores the wallet, its ledger lines and unfrozen days (migration `qcoins` only adds tables; partial unique indexes back up one check-in and one first set per user and day). `EarnQCoinsForFinishedSet` reacts to `DailySessionFinished` (DP-75, DP-76, DP-85), idempotent per session; it asks Identity's public `HasAccount` first (DP-79: the demo user earns nothing).
 

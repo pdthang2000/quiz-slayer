@@ -33,8 +33,23 @@ Identity is a generic subdomain (`subdomains.md`): it gives no advantage to buil
 - `CurrentUser` changes from "always the demo user" to "the user of the checked token". Every use case and controller stays as it is.
 - A new Nest module in `apps/api` for identity: the token guard, the Firebase-to-`userId` mapping, and the Firebase Admin credentials (a service-account key kept out of git).
 - `apps/mobile` gets sign-up, sign-in, verify-email and forgot-password screens built on the Firebase SDK, and sends the token on every call. Older app builds without a token stop working once the API requires one; how and when that switch happens is part of the plan.
-- `firebase-admin` is pinned to v13: v14 needs Node 22, and the API runs on Node 20 (2026-12-03). Moving to Node 22 later allows v14.
+- `firebase-admin` is pinned to v13: v14 needs Node 22, and the API ran on Node 20 (2026-12-03). On 2026-12-05 the Mac moved to Node 24 (the repo's `.nvmrc`), because Expo SDK 58 needs Node 22.13 or later; upgrading to v14 is now possible (backlog B-30).
+- The app uses the Firebase JS SDK v13 with React Native persistence (AsyncStorage). Slice 8a proved it in Expo Go on the iPhone on 2026-12-05: sign-up, verification email, sign-in kept after an app restart, ID token, sign-out, wrong password, password-reset email.
 - Until slice 8e the API runs with `AUTH_MODE=demo` (every request is the demo user); `AUTH_MODE=firebase` turns sign-in on. Routes marked `@Public()` (the health check) need no sign-in.
-- The Firebase free-plan limits (active users, emails per day) must be checked when the project is set up; ours is a handful of users.
+- The Firebase free-plan limits were checked on 2026-12-05 (see below); ours is a handful of users.
 - The offline app (`apps/offline`) has no server and no sign-in, so by DP-79 it has no QCoins. This ADR does not change it.
 - If the app is ever published on the App Store with Google sign-in, Apple's rules also require Sign in with Apple, which needs a paid Apple developer account. Email and password alone do not trigger that rule.
+
+## Free-plan limits (Spark plan, checked 2026-12-05)
+From https://firebase.google.com/docs/auth/limits and https://firebase.google.com/pricing. Google says these can change without notice.
+
+| Limit | Spark (free) |
+|---|---|
+| Monthly active users | 50,000 at no cost |
+| Registered accounts | unlimited |
+| Verification emails | 1,000 per day |
+| Password reset emails | 150 per day |
+| New accounts | 100 per hour from one IP address |
+| Billing | none: Spark caps usage, it never charges |
+
+The tightest limit is 150 password-reset emails a day, far above what a handful of users need. The Firebase SDK's per-account slowdown after repeated wrong passwords is not listed as a number on those pages.
