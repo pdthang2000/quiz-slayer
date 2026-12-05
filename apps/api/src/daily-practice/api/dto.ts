@@ -63,3 +63,10 @@ export class AnswerDto {
   @IsInt({ each: true })
   choices!: number[];
 }
+
+/** DP-84, W17: the price the user confirmed. */
+export class UnfreezeDto {
+  @Type(() => Number)
+  @IsInt()
+  expectedPrice!: number;
+}

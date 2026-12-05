@@ -31,6 +31,11 @@ const MAPPINGS: Record<string, Mapping> = {
   DailySessionNotFound: { status: HttpStatus.NOT_FOUND },
   TrackNotFound: { status: HttpStatus.NOT_FOUND },
   QuestionTagNotFound: { status: HttpStatus.NOT_FOUND },
+  // ADR-020: the app reloads Today on a 409 and shows W18 for a changed price.
+  NothingToUnfreeze: { status: HttpStatus.CONFLICT },
+  UnfreezePriceChanged: { status: HttpStatus.CONFLICT },
+  QCoinWalletChanged: { status: HttpStatus.CONFLICT },
+  NotEnoughQCoins: { status: HttpStatus.UNPROCESSABLE_ENTITY },
 };
 
 /** Maps Daily Practice errors to HTTP; the app turns `error` into a message. */

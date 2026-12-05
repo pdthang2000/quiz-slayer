@@ -21,6 +21,7 @@ import {
   ListTrackOptions,
   ListTracks,
 } from '@quizslayer/application/daily-practice/queries';
+import { Unfreeze } from '@quizslayer/application/daily-practice/qcoin-commands';
 import { SaveQuestionAsCard } from '@quizslayer/application/daily-practice/save-question-as-card';
 import { StartDailySession } from '@quizslayer/application/daily-practice/start-daily-session';
 import { WriteQuestionNote } from '@quizslayer/application/daily-practice/write-question-note';
@@ -42,6 +43,7 @@ import {
   NoteDto,
   SaveAsCardDto,
   TrackSettingsDto,
+  UnfreezeDto,
 } from './dto';
 import { TimeZone } from './time-zone.decorator';
 
@@ -62,12 +64,34 @@ export class PracticeController {
     private readonly addTrack: AddTrack,
     private readonly removeTrack: RemoveTrack,
     private readonly changeTrackSettings: ChangeTrackSettings,
+    private readonly unfreezeStreaks: Unfreeze,
   ) {}
 
   /** G-5, DP-09, DP-19: tracks with today's progress and streaks. */
   @Get('today')
   today(@CurrentUser() user: string, @TimeZone() timeZone?: string) {
     return this.getToday.execute({ userId: UserId(user), timeZone });
+  }
+
+  /**
+   * DP-78, DP-84: one Unfreeze for every frozen streak, at the price the user saw (W17).
+   * Returns the Today screen with the saved streaks. 409 UnfreezePriceChanged (W18), 422
+   * NotEnoughQCoins (W16), 409 NothingToUnfreeze.
+   */
+  @Post('unfreeze')
+  @HttpCode(200)
+  async unfreeze(
+    @CurrentUser() user: string,
+    @Body() body: UnfreezeDto,
+    @TimeZone() timeZone?: string,
+  ) {
+    const userId = UserId(user);
+    await this.unfreezeStreaks.execute({
+      userId,
+      timeZone,
+      expectedPrice: body.expectedPrice,
+    });
+    return this.getToday.execute({ userId, timeZone });
   }
 
   /** DP-31 Start; DP-22 resumes today's set if it exists. */

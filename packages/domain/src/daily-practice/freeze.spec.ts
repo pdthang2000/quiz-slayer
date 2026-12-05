@@ -1,4 +1,9 @@
-import { frozenStreak, unfreezePrice, type FrozenStreak } from './freeze';
+import {
+  frozenStreak,
+  unfreezeOffer,
+  unfreezePrice,
+  type FrozenStreak,
+} from './freeze';
 import { TrackId } from './ids';
 import { LocalDate } from './local-date';
 import { bestStreak, streakLength } from './streak';
@@ -115,5 +120,13 @@ describe('Unfreeze price', () => {
     expect(
       unfreezePrice([streak(100, [MON]), streak(100, [MON, TUE], toeic)]),
     ).toBe(1200);
+  });
+
+  it('DP-84: the banner shows the longest frozen streak, the missed days and the price', () => {
+    const toeic = TrackId('22222222-2222-4222-8222-222222222222');
+    expect(unfreezeOffer([])).toBeNull();
+    expect(
+      unfreezeOffer([streak(100, [MON]), streak(40, [MON, TUE], toeic)]),
+    ).toEqual({ streakDays: 100, missedDays: 2, price: 1200 });
   });
 });

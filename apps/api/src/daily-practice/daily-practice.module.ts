@@ -10,6 +10,11 @@ import { PrismaQCoinWalletRepository } from './infrastructure/prisma-qcoin-walle
 import { type OutboxHandlers } from '@quizslayer/application/shared/outbox';
 import { OUTBOX_HANDLERS } from '../shared/shared.tokens';
 import { PracticeController } from './api/practice.controller';
+import { QCoinsController } from './api/qcoins.controller';
+import {
+  CheckIn,
+  Unfreeze,
+} from '@quizslayer/application/daily-practice/qcoin-commands';
 import { PracticeErrorFilter } from './api/practice-error.filter';
 import { AnswerQuiz } from '@quizslayer/application/daily-practice/answer-quiz';
 import { ApplyQuizAnswered } from '@quizslayer/application/daily-practice/apply-quiz-answered';
@@ -66,7 +71,7 @@ import { CreateCard } from '@quizslayer/application/card-library/create-card';
 /** Daily Practice (core). ADR-013. Uses Question Bank (pools) and Card Library (createCard). */
 @Module({
   imports: [QuestionBankModule, CardLibraryModule, IdentityModule],
-  controllers: [PracticeController],
+  controllers: [PracticeController, QCoinsController],
   providers: [
     { provide: TRACK_REPOSITORY, useClass: PrismaTrackRepository },
     {
@@ -141,7 +146,25 @@ import { CreateCard } from '@quizslayer/application/card-library/create-card';
       TRACK_REPOSITORY,
       OUTBOX,
     ]),
-    useCase(GetToday, [DAILY_PRACTICE_QUERIES, CLOCK]),
+    useCase(GetToday, [
+      DAILY_PRACTICE_QUERIES,
+      CLOCK,
+      QCOIN_WALLET_REPOSITORY,
+      ACCOUNT_CHECK,
+    ]),
+    useCase(CheckIn, [
+      TRANSACTION_RUNNER,
+      QCOIN_WALLET_REPOSITORY,
+      ACCOUNT_CHECK,
+      CLOCK,
+    ]),
+    useCase(Unfreeze, [
+      TRANSACTION_RUNNER,
+      QCOIN_WALLET_REPOSITORY,
+      DAILY_PRACTICE_QUERIES,
+      ACCOUNT_CHECK,
+      CLOCK,
+    ]),
     useCase(GetDailySession, [DAILY_SESSION_REPOSITORY, CLOCK, SessionReader]),
     useCase(GetTrackBestStreak, [DAILY_PRACTICE_QUERIES, TRACK_REPOSITORY]),
     useCase(ListTrackHistory, [

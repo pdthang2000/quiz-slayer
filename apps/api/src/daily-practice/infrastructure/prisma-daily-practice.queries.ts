@@ -3,6 +3,8 @@ import { PrismaService } from '../../prisma/prisma.service';
 import type {
   DailyPracticeQueries,
   FinishedDay,
+  StartedDay,
+  UnfrozenDay,
 } from '@quizslayer/application/daily-practice/daily-practice-queries';
 import type { DailySession } from '@quizslayer/domain/daily-practice/daily-session';
 import { TrackId, type UserId } from '@quizslayer/domain/daily-practice/ids';
@@ -29,6 +31,27 @@ export class PrismaDailyPracticeQueries implements DailyPracticeQueries {
     });
     return rows.map((r) => ({
       trackId: TrackId(r.trackId),
+      day: toLocalDate(r.day).value,
+    }));
+  }
+
+  async startedDays(userId: UserId): Promise<StartedDay[]> {
+    const rows = await this.prisma.db.dailySession.findMany({
+      where: { userId, finishedAt: null },
+      select: { trackId: true, day: true },
+    });
+    return rows.map((r) => ({
+      trackId: TrackId(r.trackId),
+      day: toLocalDate(r.day).value,
+    }));
+  }
+
+  async unfrozenDays(userId: UserId): Promise<UnfrozenDay[]> {
+    const rows = await this.prisma.db.unfrozenDay.findMany({
+      where: { userId },
+    });
+    return rows.map((r) => ({
+      scope: r.scope === 'overall' ? 'overall' : TrackId(r.scope),
       day: toLocalDate(r.day).value,
     }));
   }

@@ -77,8 +77,27 @@ export function frozenStreak(
  * Missed days = the distinct days missed by any frozen streak (DP-78, Q-61 (a), Jackkie).
  */
 export function unfreezePrice(frozen: readonly FrozenStreak[]): number {
-  if (frozen.length === 0) return 0;
-  const longest = Math.max(...frozen.map((f) => f.length));
+  return unfreezeOffer(frozen)?.price ?? 0;
+}
+
+/** DP-84, W15: what the Unfreeze banner shows; null when nothing is frozen. */
+export type UnfreezeOffer = {
+  /** The longest frozen streak: the one the price is computed from (DP-78). */
+  streakDays: number;
+  /** The distinct days missed by any frozen streak (Q-61). */
+  missedDays: number;
+  price: number;
+};
+
+export function unfreezeOffer(
+  frozen: readonly FrozenStreak[],
+): UnfreezeOffer | null {
+  if (frozen.length === 0) return null;
+  const streakDays = Math.max(...frozen.map((f) => f.length));
   const missedDays = new Set(frozen.flatMap((f) => f.missedDays)).size;
-  return QCOINS.UNFREEZE_PER_MONTH * streakMonths(longest) * missedDays;
+  return {
+    streakDays,
+    missedDays,
+    price: QCOINS.UNFREEZE_PER_MONTH * streakMonths(streakDays) * missedDays,
+  };
 }

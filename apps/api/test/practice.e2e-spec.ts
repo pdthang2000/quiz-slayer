@@ -566,7 +566,7 @@ describe('Daily Practice (e2e)', () => {
       const best = await http()
         .get(`/practice/tracks/${track}/best-streak`)
         .expect(200);
-      expect(best.body).toEqual({ bestStreak: 2 });
+      expect(best.body).toEqual({ bestStreak: 2, unfrozenDays: [] });
     });
 
     it('DP-69: a removed and re-added track keeps its best streak', async () => {

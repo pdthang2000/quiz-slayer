@@ -26,8 +26,8 @@ const useCaseProviders = [
 );
 
 describe('use case wiring', () => {
-  it('has a factory provider for each of the 45 use cases', () => {
-    expect(useCaseProviders).toHaveLength(45);
+  it('has a factory provider for each of the 47 use cases', () => {
+    expect(useCaseProviders).toHaveLength(47);
   });
 
   it('builds every use case with its dependencies', async () => {

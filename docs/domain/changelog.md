@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 — Slice 9c: QCoins API
+- No rule changed. Built DP-80 (check-in, `POST /qcoins/check-in`), DP-84 (Today shows the balance, 🧊 streaks and the Unfreeze price), DP-73/DP-78 (`POST /practice/unfreeze`: one payment, every frozen streak continues; unfrozen days count in the streak and in Best, DP-69). DP-79: without an account, no QCoins and no Freeze. Details of the response shapes in ADR-020.
+
 ## 2026-12-05 — Q-60, Q-61 confirmed
 - Q-60 (Jackkie): the names `User`, `UsernameChosen`, `UsernameChanged` and `QCoinWallet` are kept; their glossary rows are confirmed.
 - Q-61 (a) (Jackkie): one Unfreeze pays for the distinct days missed by any frozen streak (DP-78 gains an example). Both match the code built in the continuous run, so no behaviour changed; a DP-78 test now pins the Q-61 example.

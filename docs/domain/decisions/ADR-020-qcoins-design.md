@@ -56,6 +56,7 @@ Only the wallet changes, so this is one transaction without an exception ADR.
 - `POST /qcoins/check-in` (sends `X-Time-Zone`) → `{ earned, balance }`.
 - `GET /practice/today` gains `qcoins: { balance }` and `frozen: { streakDays, missedDays, price } | null`. Older apps ignore the new fields.
 - `POST /practice/unfreeze { expectedPrice }` → 200 with the new streaks, or 409 `UnfreezePriceChanged`, or 422 `NotEnoughQCoins`.
+- Built in slice 9c (2026-12-05), with these details: Today also has `overallFrozenStreak` and, per track, `frozenStreak` (the 🧊 length, null when not frozen); `qcoins` and `frozen` are null without an account (DP-79), and a check-in without an account answers `{ earned: 0, balance: 0 }`. `POST /practice/unfreeze` answers with the Today screen; nothing frozen → 409 `NothingToUnfreeze`; a wallet changed meanwhile → 409 `QCoinWalletChanged`. `GET /practice/tracks/:id/best-streak` gains `unfrozenDays` (newest first) for the 🧊 days in History. Streaks and Best count the unfrozen days of their own scope.
 
 ## Options considered
 - **A separate QCoins context reacting to events.** Clean boundaries, but every Unfreeze would need Daily Practice's streak data copied or queried across contexts. More moving parts for no gain today.
